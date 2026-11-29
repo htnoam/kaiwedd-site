@@ -3062,9 +3062,16 @@ if(M&&T){T.addEventListener('click',function(){M.classList.contains('I_VSKP')?cl
   if(ul){ul.style.display=o?'none':'block';ul.style.opacity=o?'0':'1'}})});}
 /* desktop dropdown keyboard/touch */
 qa('.wixui-horizontal-menu__item [aria-haspopup="true"]').forEach(function(b){b.addEventListener('click',function(){b.closest('li').classList.toggle('kai-open')})});
-/* forms: backend comes next; for now block the submit */
-qa('form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault()});
- qa('button[type=submit],[data-testid="buttonElement"]',f).forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();if(f.reportValidity())alert('Test copy: form sending is not connected yet.')})})});
+/* forms -> Google Apps Script (Sheet + email to htnoam@gmail.com) */
+var LEADS='https://script.google.com/macros/s/AKfycbwZ1-ooNy5xLTPk2Pvdji6R8fbxPRf0Ho6gLYecYK5JOjTq1YoPMAF1emL4LKTlXg8lYQ/exec';
+function send(f,btn){if(f.__busy)return;if(!f.reportValidity())return;f.__busy=true;
+ var d=new URLSearchParams();d.append('_page',location.pathname.split('/').pop()||'index.html');d.append('_form',f.id);
+ qa('input,textarea,select',f).forEach(function(i){var k=i.name||i.getAttribute('placeholder')||i.id;if(i.type==='checkbox'||i.type==='radio'){if(i.checked)d.append(k,i.value)}else if(i.value)d.append(k,i.value)});
+ var lbl=btn&&(btn.querySelector('.wixui-button__label')||btn),old=lbl&&lbl.textContent;if(lbl)lbl.textContent='...';
+ fetch(LEADS,{method:'POST',mode:'no-cors',body:d}).then(function(){f.reset();if(lbl)lbl.textContent='תודה! נחזור אליכם בקרוב';setTimeout(function(){if(lbl)lbl.textContent=old;f.__busy=false},6000)})
+ .catch(function(){if(lbl)lbl.textContent=old;f.__busy=false;alert('השליחה נכשלה, נסו שוב או פנו בוואטסאפ')})}
+qa('form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();send(f,q('[data-testid="buttonElement"]',f))});
+ qa('button[type=submit],[data-testid="buttonElement"]',f).forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();send(f,b)})})});
 /* hero video */
 qa('video[autoplay]').forEach(function(v){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){})});
 })();</script></body></html>
