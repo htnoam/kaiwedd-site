@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Device preview</title>
+<style>html,body{margin:0;background:#e9e7e3;font:13px system-ui}#bar{padding:8px 12px}iframe{display:block;margin:0 auto 20px;border:0;background:#fff;box-shadow:0 0 0 1px #ccc}</style></head>
+<body><div id="bar"></div><iframe id="f"></iframe>
+<script>
+var p=new URLSearchParams(location.search),w=+p.get('w')||390,h=+p.get('h')||844,f=document.getElementById('f');
+f.style.width=w+'px';f.style.height=h+'px';f.src=p.get('src');document.getElementById('bar').textContent=w+' × '+h+' — '+p.get('src');
+</script></body></html>
