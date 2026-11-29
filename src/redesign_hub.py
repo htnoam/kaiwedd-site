@@ -44,13 +44,20 @@ RESEARCH = [  # name, country, url, screenshots, observations, lesson
  ('Aman (hotel group)', 'Hospitality', 'https://www.aman.com', ['aman-1', 'aman-2'],
   'Warm stone background (#F3EEE7), Lyon serif headings at 31px, tiny uppercase eyebrows, "Menu" plus one solid "Reserve" button always in the header, and an asymmetric two-column photo grid with eyebrow, title and short text under each photo.',
   'The benchmark for understated luxury: one persistent call to action, captions under photos rather than on them, a warm neutral palette and no gold.'),
+ ('Six Senses (hotel group)', 'Hospitality', 'https://www.sixsenses.com', ['sixsenses-1', 'sixsenses-2'],
+  'Black video hero with a feeling rather than a feature as the headline ("Some places you visit. Others, you feel...") in Canto Roman at 58px, a "Play full video" control, and only two header buttons (Login, Book now). Below, a carousel that shows the edge of the next slide, with arrow buttons.',
+  'Lead with the feeling, give the visitor control over video, and keep the header to one booking action. The peeking carousel tells people there is more to swipe.'),
+ ('Marry Me in France', 'France', 'https://www.marrymeinfrance.com', ['mmif-1', 'mmif-2'],
+  'Venue-led planner (closest business model to KAI: venues plus planning). Four menu items split around a round monogram (Venues, Planning, Recent events, Contact), a hero of musicians performing, a 61px Suranna serif heading "The Venues", a "Watch showreel" button, and venue photos in circles. Cookie buttons are gold.',
+  'The four-item menu and the venues-first structure fit KAI almost exactly. Avoid the decorative watermark script, circular crops and gold.'),
+
 ]
 
 NOT_REACHED = [('Bruce Russell (UK)', 'the domain is a jewellery shop, not the wedding planner'),
                ('Alice Wilkes Design (UK)', 'site "under construction"'),
                ('Valentina Ricci (Italy)', 'shop unavailable'),
                ('Aneia Events (France)', 'error page'),
-               ('Le Sirenuse (hotel, Italy)', 'the browser connection dropped while the page was loading')]
+               ('Le Sirenuse (hotel, Italy)', 'the page froze the browser twice'), ('Borgo Egnazia (hotel, Italy)', 'blocked by a robot check'), ('Belmond (hotel group)', 'only the cookie screen loaded before the page froze')]
 
 AUDIT = [
  ('Brand name is inconsistent', 'The header says "KAI EVENTS", the intro says "KAI WEDDING PLANNERS", page titles say "Kai wedding" / "Kai Wedding planners" / "Portfolio | Kai wedding", and Facebook/Instagram now use "KAI Event Planners".',
