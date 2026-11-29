@@ -160,6 +160,72 @@ textarea{min-height:120px;resize:vertical}
 .ft a:hover{text-decoration:underline}
 .wa{position:fixed;bottom:18px;left:18px;z-index:60;width:56px;height:56px;border-radius:50%;background:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.2)}
 .wa svg{width:28px;height:28px;fill:#fff}
+
+/* v2 */
+.nav .dd{position:relative}
+.nav .dd>ul{display:none;position:absolute;top:100%;inset-inline-start:-16px;background:#fff;border:1px solid var(--line);list-style:none;padding:8px 0;margin:0;min-width:150px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.nav .dd>ul a{display:block;padding:8px 16px;border:0}.nav .dd>ul a:hover{background:var(--soft)}
+.nav .dd:hover>ul,.nav .dd:focus-within>ul{display:block}
+@media(max-width:860px){.nav .dd>ul{display:block;position:static;border:0;box-shadow:none;padding:0 16px 0 0}.nav .dd>ul a{font-size:16px;color:var(--mute)}}
+.hero2{position:relative;height:100svh;min-height:560px;max-height:980px;overflow:hidden;margin-top:-72px;color:#fff}
+.hero2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero2::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.62),rgba(0,0,0,.12) 55%,rgba(0,0,0,.28))}
+.hero2 .in{position:absolute;inset:auto 0 0 0;z-index:1;padding:0 max(5vw,20px) clamp(48px,9vh,96px);text-align:center}
+.hero2 h1{font-size:clamp(38px,6vw,72px);font-weight:300;margin-bottom:.25em;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.hero2 p{font-size:clamp(17px,2vw,21px);font-weight:300;max-width:640px;margin:0 auto 26px;opacity:.95}
+.hero2 .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn.light{background:#fff;color:var(--ink);border-color:#fff}.btn.light:hover{background:#eee}
+.btn.line{background:transparent;color:#fff;border-color:rgba(255,255,255,.8)}.btn.line:hover{background:rgba(255,255,255,.12)}
+.pg-index .hd{background:transparent;border-color:transparent;transition:background .3s,border-color .3s}
+.pg-index .hd .logo,.pg-index .hd .nav>li>a{color:#fff}.pg-index .hd .menu span{background:#fff}
+.pg-index .hd .btn{background:#fff;color:var(--ink);border-color:#fff}
+.pg-index .hd.solid{background:rgba(255,255,255,.97);border-color:var(--line)}
+.pg-index .hd.solid .logo,.pg-index .hd.solid .nav>li>a{color:var(--ink)}.pg-index .hd.solid .menu span{background:var(--ink)}
+.pg-index .hd.solid .btn{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media(max-width:860px){.pg-index .hd .nav.open>li>a{color:var(--ink)}.hero2{margin-top:-62px}}
+.places{border-bottom:1px solid var(--line);padding:18px 0;text-align:center;color:var(--mute);letter-spacing:.06em;font-size:15px}
+.places span+span::before{content:'·';margin:0 14px}
+.eyebrow{display:block;color:var(--mute);font-size:15px;margin-bottom:8px}
+.dest{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.dest a{position:relative;display:block;overflow:hidden;text-decoration:none;color:#fff;grid-column:span 2;aspect-ratio:4/5}
+.dest a.big{grid-column:span 3;aspect-ratio:16/11}
+.dest img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.dest a:hover img{transform:scale(1.04)}
+.dest a::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),transparent 55%)}
+.dest b{position:absolute;bottom:18px;inset-inline-start:20px;z-index:1;font-weight:300;font-size:clamp(22px,2.4vw,30px)}
+.dest small{position:absolute;bottom:22px;inset-inline-end:20px;z-index:1;font-size:14px;opacity:.9}
+@media(max-width:700px){.dest{grid-template-columns:1fr 1fr}.dest a,.dest a.big{grid-column:span 1;aspect-ratio:4/5}.dest a.big:first-child{grid-column:span 2;aspect-ratio:16/11}}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,3vw,40px);counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{border-top:1px solid var(--ink);padding-top:18px}
+.steps li::before{counter-increment:s;content:counter(s,decimal-leading-zero);display:block;font-size:14px;color:var(--mute);margin-bottom:10px}
+.steps h3{margin-bottom:8px}.steps p{color:#444;font-size:16px}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}@media(max-width:520px){.steps{grid-template-columns:1fr}}
+.quote{position:relative;min-height:clamp(420px,60vw,640px);display:grid;place-items:center;overflow:hidden;color:#fff;text-align:center}
+.quote img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.quote::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,.42)}
+.quote blockquote{position:relative;z-index:1;margin:0;max-width:820px;padding:0 24px;font-size:clamp(24px,3.2vw,40px);font-weight:300;line-height:1.35;text-wrap:balance}
+.quote cite{display:block;font-style:normal;font-size:16px;margin-top:18px;opacity:.85}
+.pending{border:1px dashed #bdbdb8;padding:28px;text-align:center;color:var(--mute);background:#fafaf8}
+.dark{background:#222;color:#f2f2f0}.dark h2{color:#fff}.dark p{color:#cfcfcb}
+.dark label{color:#bdbdb8}.dark input,.dark textarea,.dark select{background:#2c2c2c;border-color:#4a4a4a;color:#fff}
+.dark input:focus,.dark textarea:focus,.dark select:focus{border-color:#fff}
+.dark .btn{background:#fff;color:#222;border-color:#fff}.dark .btn:hover{background:#e9e9e6}
+.dark .btn.ghost{background:transparent;color:#fff;border-color:#777}
+.dark .ok{color:#fff}
+.btn.wide{width:100%}
+.formbox{max-width:760px;margin:0 auto}.formbox .row{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:16px 50%,22px 50%;background-size:6px 6px;background-repeat:no-repeat}
+.ft{padding:56px 0 24px}.ftg{display:grid!important;grid-template-columns:2fr 1fr 1fr;gap:32px;align-items:start!important}
+.ftg p{color:var(--mute);max-width:320px;margin-top:10px}.ft h4{font-weight:600;font-size:15px;margin:0 0 6px}
+.ft ul{flex-direction:column;gap:0!important}.ftb{margin-top:32px;padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media(max-width:700px){.ftg{grid-template-columns:1fr 1fr}.ftg>div:first-child{grid-column:span 2}}
+.mbar{display:none}
+@media(max-width:700px){
+ .wa{display:none}.mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;bottom:0;inset-inline:0;z-index:60;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+ .mbar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;text-decoration:none;font-size:16px}
+ .mbar a:last-child{background:var(--ink);color:#fff}.mbar svg{width:20px;height:20px;fill:currentColor}
+ body{padding-bottom:56px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 """
 
@@ -167,6 +233,7 @@ WA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0
 
 JS = r"""
 {
+const hd=document.querySelector('.hd');if(document.body.classList.contains('pg-index')){const t=()=>hd.classList.toggle('solid',scrollY>40||document.querySelector('.nav.open'));t();addEventListener('scroll',t,{passive:true});document.querySelector('.menu').addEventListener('click',()=>setTimeout(t))}
 const m=document.querySelector('.menu'),n=document.querySelector('.nav');
 m&&m.addEventListener('click',()=>{const o=n.classList.toggle('open');m.setAttribute('aria-expanded',o)});
 for(const f of document.querySelectorAll('form.lead')){f.addEventListener('submit',ev=>{ev.preventDefault();
@@ -188,28 +255,47 @@ for(const fb of document.querySelectorAll('.filters button')){fb.addEventListene
 }
 """
 
+DESC = {
+ 'index': 'KAI Wedding Planners – הפקת חתונות בחו"ל: יוון, קפריסין, איטליה, צרפת וישראל. ליווי אישי מהכרות ועד יום החתונה.',
+ 'galleries': 'גלריית חתונות של KAI בחו"ל – חתונות אמיתיות ביוון, קפריסין, טוסקנה, צרפת וישראל.',
+ 'greece': 'חתונה ביוון עם KAI – מלונות וחופים, טקס על הים והפקה מלאה מא׳ ועד ת׳.',
+ 'cyprus-hotels': 'חתונה בקפריסין עם KAI – מלונות לחתונה על החוף, בכפר או בספא, והפקה מלאה.',
+}
+OG_IMG = img('5696842646e54c50adb3041f05c7ee6c', 1200, 630)
+FAV = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%232b2b2b'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' fill='white' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E"
+
 def page(name, title, body, desc=''):
-    nav = ''.join(f'<li><a href="{k}.html"{" aria-current=page" if k == name else ""}>{v}</a></li>' for k, v in NAV)
-    nav += '<li class="navcta"><a class="btn" href="index.html#contact">צור קשר</a></li>'
+    cur = lambda k: ' aria-current="page"' if k == name else ''
+    nav = (f'<li><a href="index.html"{cur("index")}>ראשי</a></li>'
+           f'<li><a href="galleries.html"{cur("galleries")}>חתונות</a></li>'
+           f'<li class="dd"><a href="index.html#destinations">יעדים</a><ul>'
+           f'<li><a href="cyprus-hotels.html"{cur("cyprus-hotels")}>קפריסין</a></li><li><a href="greece.html"{cur("greece")}>יוון</a></li>'
+           f'<li><a href="album11.html">טוסקנה</a></li><li><a href="album17.html">צרפת</a></li><li><a href="galleries.html">ישראל</a></li></ul></li>'
+           f'<li class="navcta"><a class="btn" href="index.html#contact">צור קשר</a></li>')
     robots = '<meta name="robots" content="noindex,nofollow">' if NOINDEX else ''
-    canon = 'https://www.kaiwedd.com/' + ('' if name == 'index' else name)
+    canon = 'https://www.kaiwedd.com/' + ('' if name in ('index', 'v1') else name)
+    desc = desc or DESC.get(name, '')
     return f'''<!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title>{robots}<link rel="canonical" href="{canon}">
-{f'<meta name="description" content="{e(desc)}">' if desc else ''}
-<meta property="og:title" content="{e(title)}"><meta property="og:type" content="website">
+{f'<meta name="description" content="{e(desc)}"><meta property="og:description" content="{e(desc)}">' if desc else ''}
+<meta property="og:title" content="{e(title)}"><meta property="og:type" content="website"><meta property="og:image" content="{OG_IMG}"><meta property="og:locale" content="he_IL">
+<meta name="theme-color" content="#2b2b2b"><link rel="icon" href="{FAV}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://static.wixstatic.com">
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"></head><body>
+<link rel="stylesheet" href="style.css"></head><body class="pg-{name}">
 <a class="skip" href="#main">דלג לתוכן</a>
 <header class="hd"><div class="wrap"><a class="logo" href="index.html">KAI EVENTS</a>
 <button class="menu" aria-label="תפריט" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
 <ul class="nav" id="nav">{nav}</ul><a class="btn" href="index.html#contact">צור קשר</a></div></header>
 <main id="main">{body}</main>
-<footer class="ft"><div class="wrap"><a class="logo" href="index.html">KAI EVENTS</a>
-<ul><li><a href="galleries.html">גלריה</a></li><li><a href="greece.html">יוון</a></li><li><a href="cyprus-hotels.html">קפריסין</a></li>
-<li><a href="{IG}" rel="noopener">Instagram</a></li><li><a href="{WA}" rel="noopener">WhatsApp</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul></div></footer>
+<footer class="ft"><div class="wrap ftg">
+<div><a class="logo" href="index.html">KAI EVENTS</a><p>הפקת חתונות בחו"ל – יוון, קפריסין, איטליה, צרפת וישראל.</p></div>
+<div><h4>האתר</h4><ul><li><a href="index.html">ראשי</a></li><li><a href="galleries.html">חתונות</a></li><li><a href="cyprus-hotels.html">קפריסין</a></li><li><a href="greece.html">יוון</a></li></ul></div>
+<div><h4>דברו איתנו</h4><ul><li><a href="{WA}" rel="noopener">WhatsApp</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{IG}" rel="noopener">Instagram</a></li></ul></div>
+</div><div class="wrap ftb"><span>© KAI Events</span></div></footer>
 <a class="wa" href="{WA}" rel="noopener" aria-label="שלחו לנו הודעה בוואטסאפ">{WA_SVG}</a>
+<nav class="mbar" aria-label="יצירת קשר מהירה"><a href="{WA}" rel="noopener">{WA_SVG}<span>WhatsApp</span></a><a href="index.html#contact">צור קשר</a></nav>
 <script>{JS}</script></body></html>'''
 
 def lead_form(full=False):
@@ -219,12 +305,13 @@ def lead_form(full=False):
 <div><label for="q-tel">טלפון</label><input id="q-tel" name="טלפון" type="tel" autocomplete="tel" inputmode="tel" required></div>
 <button class="btn" type="submit">שלח</button><p class="ok" role="status">תודה! ההודעה נפתחת בוואטסאפ – לחצו שם על שליחה.</p></form>'''
     return '''<form class="lead" aria-label="טופס יצירת קשר">
-<div class="row"><div><label for="c-name">שם מלא</label><input id="c-name" name="שם" autocomplete="name" required></div>
-<div><label for="c-tel">טלפון</label><input id="c-tel" name="טלפון" type="tel" autocomplete="tel" inputmode="tel" required></div></div>
-<div class="row" style="margin-top:14px"><div><label for="c-mail">אימייל</label><input id="c-mail" name="אימייל" type="email" autocomplete="email"></div>
-<div><label for="c-dest">יעד מבוקש</label><input id="c-dest" name="יעד"></div></div>
-<div style="margin-top:14px"><label for="c-msg">הודעה</label><textarea id="c-msg" name="הודעה"></textarea></div>
-<div style="margin-top:18px;text-align:center"><button class="btn" type="submit">שלח</button></div>
+<div class="row"><div><label for="c-name">שם מלא *</label><input id="c-name" name="שם" autocomplete="name" required></div>
+<div><label for="c-tel">טלפון *</label><input id="c-tel" name="טלפון" type="tel" autocomplete="tel" inputmode="tel" required></div></div>
+<div class="row" style="margin-top:14px"><div><label for="c-dest">יעד מבוקש</label><select id="c-dest" name="יעד"><option value="">עדיין לא החלטנו</option><option>קפריסין</option><option>יוון</option><option>איטליה</option><option>צרפת</option><option>ישראל</option><option>אחר</option></select></div>
+<div><label for="c-date">מועד משוער</label><input id="c-date" name="מועד" type="month"></div>
+<div><label for="c-guests">מספר אורחים משוער</label><input id="c-guests" name="אורחים" type="number" inputmode="numeric" min="2" step="1"></div></div>
+<div style="margin-top:14px"><label for="c-msg">ספרו לנו קצת על החלום שלכם</label><textarea id="c-msg" name="הודעה"></textarea></div>
+<div style="margin-top:18px"><button class="btn wide" type="submit">שלח</button></div>
 <p class="ok" role="status">תודה! ההודעה נפתחת בוואטסאפ – לחצו שם על שליחה.</p></form>'''
 
 def album_card(a, cls=''):
@@ -300,6 +387,69 @@ home = f'''
 <div class="contact-alt"><a class="btn ghost" href="{WA}" rel="noopener">WhatsApp</a><a class="btn ghost" href="mailto:{EMAIL}">{EMAIL}</a></div>
 </div></section>'''
 
+
+# ---------- HOME v2 ----------
+STEPS = [
+ ('הכרות', 'הדרך המשותפת שלנו מתחילה בהכרות בה נלמד על החלומות שלכם, העדפותיכם, סגנון האירוע, מספר האורחים והתקציב.'),
+ ('יעד ולוקיישן', 'נמליץ לכם על מספר יעדים ולוקיישנים שיענו על הציפיות שלכם – ריזורטים, וילות, מלונות פאר ומלונות בוטיק.'),
+ ('תכנון וספקים', 'מבחירת המלון, דרך עיצוב ייחודי ועד בחירת הספקים – צוות המומחים שלנו יעבוד יחד אתכם כדי להפוך את החזון שלכם למציאות.'),
+ ('הפקה בפועל', 'הצוות המקצועי שלנו נוכח לכל אורך החופשה, כדי שהכל יתנהל בצורה חלקה ואתם תוכלו ליהנות מכל רגע.'),
+]
+steps = ''.join(f'<li><h3>{t}</h3><p>{d}</p></li>' for t, d in STEPS)
+DEST = [('greece.html', 'יוון', 'ae2a79684c9a42d1bf8595f41dbeb5bc', 'מלונות וחתונות', True),
+        ('cyprus-hotels.html', 'קפריסין', 'f7f31101c93040c8a9ec41bbb3e3afa2', 'מלונות וחתונות', True),
+        ('album11.html', 'טוסקנה', 'd4f8718d7b9041f586938d564254a056', 'חתונה בווילה', False),
+        ('album17.html', 'צרפת', 'deab291248f1439c8a91561d2d03de54', 'חתונה בשאטו', False),
+        ('galleries.html', 'ישראל', '3fa3da7e48a045529dd9eb00afccb49a', 'חתונות בארץ', False)]
+dest = ''.join(f'<a href="{h}" class="{"big" if big else ""}">{pic(i, 900 if big else 600, 620 if big else 750, n, sizes="(max-width:700px) 50vw,33vw")}<b>{n}</b><small>{sm}</small></a>' for h, n, i, sm, big in DEST)
+featured2 = ''.join(album_card(A[p]) for p in ('album12', 'album18', 'album16'))
+home2 = f'''
+<section class="hero2">{pic('5696842646e54c50adb3041f05c7ee6c', 1920, 1080, 'שדרת טקס חתונה עם פרחים לבנים על חוף הים בשקיעה', eager=True)}
+<div class="in"><h1>חולמים על חתונה מושלמת בחו"ל?</h1>
+<p>ברוכים הבאים ל-KAI WEDDING PLANNERS הבית שלכם לחתונה בלתי נשכחת מעבר לים.</p>
+<div class="btns"><a class="btn light" href="#contact">צור קשר</a><a class="btn line" href="galleries.html">החתונות שלנו</a></div></div></section>
+<div class="places"><span>יוון</span><span>קפריסין</span><span>איטליה</span><span>צרפת</span><span>ישראל</span></div>
+<section class="band"><div class="wrap intro">
+<p class="lead">אנו מתמחים בהפקת חתונות בלתי נשכחות במדינות כמו יוון, קפריסין, איטליה, צרפת ובכל מקום בעולם שבו אתם חולמים לחגוג את האהבה שלכם.</p>
+<p>עם ניסיון עשיר בתחום האירועים מסביב לעולם, אנו נלווה אתכם ונעניק לכם את כל הכלים הדרושים להפקת חופשת חתונה מושלמת. עם רקע מקומי וניסיון רב, נוודא שהכל יתנהל בצורה חלקה ושהאורחים שלכם יהנו מחוויה ייחודית בסביבה עוצרת נשימה.</p>
+</div></section>
+<section class="band" id="destinations" style="padding-top:0"><div class="wrap">
+<div class="sec-head"><div><span class="eyebrow">היעדים שלנו</span><h2>איפה תתחתנו?</h2></div><a class="link" href="galleries.html">כל החתונות</a></div>
+<div class="dest">{dest}</div></div></section>
+<hr class="rule">
+<section class="band"><div class="wrap">
+<div class="sec-head"><div><span class="eyebrow">חתונות אמיתיות</span><h2>מחפשים השראה לחתונה המושלמת?</h2>
+<p>בגלריות שלנו תמצאו את הרגעים המרגשים והמיוחדים ביותר שיצרנו עבור הזוגות שלנו.</p></div>
+<a class="link" href="galleries.html">גלריות נוספות</a></div>
+<div class="cards c3">{featured2}</div></div></section>
+<section class="band" style="background:var(--soft)"><div class="wrap">
+<div class="sec-head"><div><span class="eyebrow">איך זה עובד</span><h2>חתונה מעבר לים</h2>
+<p>השירות אותו אנו מציעים הוא שרות מלא מא' ועד ת' – ליווי צמוד ואישי לכל אורך הדרך.</p></div>
+<a class="btn" href="#contact">בואו נתחיל</a></div>
+<ol class="steps">{steps}</ol></div></section>
+<section class="band"><div class="wrap split">
+<div><span class="eyebrow">מה אנחנו עושים</span><h2>השירותים שאנו מציעים</h2>
+<p style="color:#444">ב-KAI WEDDING PLANNERS, אנו מתמחים בתכנון חופשות חתונה חלומיות בכל רחבי העולם. צוות המומחים שלנו כאן כדי להגשים את החלום שלכם ולהעניק לכם את כל השירותים הנדרשים לבניית חופשת חתונה מושלמת:</p>
+<ul class="svc">{svc}</ul></div>
+<div class="svc-img">{pic('714c00c2ba224a239f172a663f9a65e8', 700, 875, 'עריכת שולחן חתונה עם נרות ופרחים מול הים', sizes='(max-width:860px) 100vw,50vw')}</div>
+</div></section>
+<section class="quote">{pic('51c15d92a7074a129a2dcdd264798fd8', 1920, 1080, 'טקס חתונה על צוק מעל הים', sizes='100vw')}
+<blockquote>התפקיד שלנו הוא להוביל וללוות אתכם לאירוע הגדול של חייכם. התפקיד שלכם הוא להיות רגועים ולהנות.<cite>KAI WEDDING PLANNERS</cite></blockquote></section>
+<section class="band"><div class="wrap about">
+<div class="txt"><span class="eyebrow">עלינו</span><h2>מי אנחנו</h2>
+<p>אחרי שנים רבות של עשייה וניסיון עשיר ומוצלח בהפקות אירועים בכל רחבי הארץ החלטנו לרתום את המוניטין שצברנו, הידע והניסיון ולהציע אירועים אטרקטיביים ומרגשים בלוקיישנים מדהימים מחוץ לגבולות ישראל.</p>
+<p>המטרה העיקרית שאנו רואים לנגד עינינו היא יצירת אירוע מותאם אישית המביא לידי ביטוי את טעמם, סגנונם ואישיותם של לקוחותינו. בין אם מדובר בחתונה מפוארת ומרובת משתתפים במלון אקסקלוסיבי על הים ובין אם מדובר בחתונה קטנה, אינטימית ומושקעת בוילה מפנקת, אנחנו מבטיחים ליצור את אירוע חייכם תוך שמירה והקפדה על סטנדרטים גבוהים במיוחד.</p></div>
+<div class="ph">{pic('c7564c4223f0425fba329748f8294a2c', 700, 875, 'שדרת טקס עם קשתות זהב ונברשות ליד הים', sizes='(max-width:860px) 100vw,50vw')}</div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+<div class="sec-head"><div><span class="eyebrow">מה הזוגות אומרים</span><h2>המלצות</h2></div></div>
+<div class="pending">כאן יופיעו 3 המלצות אמיתיות מזוגות (שם, יעד ומשפט אחד) – ממתין לתוכן ממך.</div></div></section>
+<section class="band dark" id="contact"><div class="wrap formbox">
+<div class="intro" style="margin-bottom:28px"><h2>בוא נדבר</h2><p>רוצים לשמוע עוד פרטים על חתונה בחו"ל? השאירו פרטים ונחזור אליכם בהקדם:</p></div>
+{lead_form(True)}
+<div class="contact-alt"><a class="btn ghost" href="{WA}" rel="noopener">WhatsApp</a><a class="btn ghost" href="mailto:{EMAIL}">{EMAIL}</a></div>
+</div></section>'''
+
 # ---------- DESTINATIONS ----------
 CY = dict(title='מלונות לחתונה בקפריסין | חתונה בקפריסין במלון | Kai Wedding', h1='חתונה קסומה בקפריסין', label='מלונות בקפריסין', hero='f7f31101c93040c8a9ec41bbb3e3afa2',
  intro=['מחפשים מקום קסום ומיוחד לחגוג את היום הגדול שלכם? קפריסין היא היעד המושלם לחתונה בלתי נשכחת! עם חופים מדהימים, נופים עוצרי נשימה ומזג אוויר מושלם לאורך כל השנה, קפריסין מציעה את כל מה שדרוש לחתונה חלומית.',
@@ -363,7 +513,8 @@ def write(name, s):
 
 os.makedirs(OUT, exist_ok=True)
 open(os.path.join(OUT, 'style.css'), 'w').write(CSS)
-write('index', page('index', 'חתונה בקפריסין וביוון | ארגון חתונות בחו״ל | KAI Wedding', home))
+write('index', page('index', 'חתונה בקפריסין וביוון | ארגון חתונות בחו״ל | KAI Wedding', home2))
+write('v1', page('v1', 'גרסה קודמת | KAI Wedding', home))
 dest('cyprus-hotels', CY, 'קפריסין')
 dest('greece', GR, 'יוון')
 
