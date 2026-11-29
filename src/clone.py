@@ -8,7 +8,7 @@ LIVE = 'https://www.kaiwedd.com'
 
 # Wix page path -> clone file (desktop). Mobile file = name with .m before .html
 PAGES = {'': 'index.html'}
-for _p in ['galleries', 'greece', 'cyprus-hotels', 'album50', 'album12', 'album13', 'album15', 'album16',
+for _p in ['galleries', 'greece', 'cyprus-hotels', 'album50', 'album12', 'album13', 'album15', 'album16', 'album11', 'album14', 'album17', 'album18', 'album34', 'album1', 'album33', 'album32', 'album30',
            'hotel1', 'hotel2', 'hotel3', 'hotel4', 'hotel5', 'hotel6', 'hotel20', 'hotel21', 'hotel24', 'hotel28',
            'hotel30', 'copy-of-kaminos', 'stav-and-tal', 'copy-2-of-gil-gal', 'gilandgal', 'inquiry-services-page']:
     PAGES[_p] = _p + '.html'

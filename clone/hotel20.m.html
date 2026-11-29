@@ -1688,7 +1688,7 @@ qa('wix-video[data-video-info]').forEach(function(w){var v=q('video',w);if(!v)re
  var p=v.play();if(p&&p.catch)p.catch(function(){})});
 /* gallery tiles open their album (Wix links these with JS) */
 var ALB={ae2a7968:'album50','5b92f91d':'album12',d4f8718d:'album11',fa845ebc:'album13','737b2ecf':'album14','7c69f8cf':'album18',deab2912:'album17',c3363544:'album16','6573f48f':'album15','6b1ba776':'album34','3fa3da7e':'album1',a8260d02:'album33',b5ef0c4d:'album32','2310e89d':'album30'};
-var LOCAL=['album12', 'album13', 'album15', 'album16', 'album50'];
+var LOCAL=['album1', 'album11', 'album12', 'album13', 'album14', 'album15', 'album16', 'album17', 'album18', 'album30', 'album32', 'album33', 'album34', 'album50'];
 document.addEventListener('click',function(e){var it=e.target.closest('[data-hook="item-container"]');if(!it)return;var im=q('img',it);if(!im)return;
  var m=(im.getAttribute('src')||'').match(/cb7da2_([0-9a-f]{8})/);var a=m&&ALB[m[1]];if(!a)return;
  e.preventDefault();e.stopImmediatePropagation();location.href=LOCAL.indexOf(a)>-1?(a+(MOB?'.m':'')):'https://www.kaiwedd.com/'+a},true);
