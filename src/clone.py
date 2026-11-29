@@ -10,7 +10,7 @@ LIVE = 'https://www.kaiwedd.com'
 PAGES = {'': 'index.html'}
 
 HEAD = '''<meta name="robots" content="noindex,nofollow">
-<script>(function(){var m=window.matchMedia('(max-width:767px)').matches,f=location.pathname.split('/').pop()||'index.html',isM=/\\.m\\.html$/.test(f);if(/[?&]stay/.test(location.search))return;
+<script>(function(){var m=Math.min(screen.width,screen.height)<768||/iPhone|iPod|Android.+Mobile|Mobi/i.test(navigator.userAgent),f=location.pathname.split('/').pop()||'index.html',isM=/\\.m\\.html$/.test(f);if(/[?&]stay/.test(location.search))return;
 if(m&&!isM)location.replace(f.replace(/\\.html$/,'.m.html')+location.search+location.hash);
 if(!m&&isM)location.replace(f.replace(/\\.m\\.html$/,'.html')+location.search+location.hash);})();</script>
 <style>
