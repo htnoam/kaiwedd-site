@@ -14,9 +14,11 @@ for _p in ['galleries', 'greece', 'cyprus-hotels', 'album50', 'album12', 'album1
     PAGES[_p] = _p + '.html'
 
 HEAD = '''<meta name="robots" content="noindex,nofollow">
-<script>(function(){var m=Math.min(screen.width,screen.height)<768||/iPhone|iPod|Android.+Mobile|Mobi/i.test(navigator.userAgent),f=location.pathname.split('/').pop()||'index.html',isM=/\\.m\\.html$/.test(f);if(/[?&]stay/.test(location.search))return;
-if(m&&!isM)location.replace(f.replace(/\\.html$/,'.m.html')+location.search+location.hash);
-if(!m&&isM)location.replace(f.replace(/\\.m\\.html$/,'.html')+location.search+location.hash);})();</script>
+<script>(function(){if(/[?&]stay/.test(location.search))return;
+var m=Math.min(screen.width,screen.height)<768||/iPhone|iPod|Android.+Mobile|Mobi/i.test(navigator.userAgent),
+f=location.pathname.split('/').pop().replace(/\\.html$/,'')||'index',isM=/\\.m$/.test(f),t=null;
+if(m&&!isM)t=f+'.m';if(!m&&isM){t=f.slice(0,-2);if(t==='index')t='./'}
+if(t)location.replace(t+location.search+location.hash);})();</script>
 <style>
 /* desktop dropdown (Wix opens it with JS) */
 .wixui-horizontal-menu__item{position:relative}
@@ -59,12 +61,19 @@ function send(f,btn){if(f.__busy)return;if(!f.reportValidity())return;f.__busy=t
 qa('form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();send(f,q('[data-testid="buttonElement"]',f))});
  qa('button[type=submit],[data-testid="buttonElement"]',f).forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();send(f,b)})})});
 /* background videos (some were captured before Wix loaded them) */
-var MOB=/\\.m\\.html$/.test(location.pathname);
+var MOB=/\\.m(\\.html)?$/.test(location.pathname);
 qa('wix-video[data-video-info]').forEach(function(w){var v=q('video',w);if(!v)return;try{var info=JSON.parse(w.getAttribute('data-video-info'))}catch(e){return}
  if(!v.getAttribute('src')&&info.qualities&&info.qualities.length){var ql=info.qualities,pick=ql[ql.length-1];
   ql.forEach(function(x){if(x.quality===(MOB?'480p':'1080p'))pick=x});v.src='https://video.wixstatic.com/'+pick.url}
  v.muted=true;v.loop=true;v.setAttribute('playsinline','');v.style.cssText+=';height:100%;width:100%;object-fit:cover;object-position:center center;opacity:1';
  var p=v.play();if(p&&p.catch)p.catch(function(){})});
+/* gallery tiles open their album (Wix links these with JS) */
+var ALB={ae2a7968:'album50','5b92f91d':'album12',d4f8718d:'album11',fa845ebc:'album13','737b2ecf':'album14','7c69f8cf':'album18',deab2912:'album17',c3363544:'album16','6573f48f':'album15','6b1ba776':'album34','3fa3da7e':'album1',a8260d02:'album33',b5ef0c4d:'album32','2310e89d':'album30'};
+var LOCAL=__LOCAL__;
+document.addEventListener('click',function(e){var it=e.target.closest('[data-hook="item-container"]');if(!it)return;var im=q('img',it);if(!im)return;
+ var m=(im.getAttribute('src')||'').match(/cb7da2_([0-9a-f]{8})/);var a=m&&ALB[m[1]];if(!a)return;
+ e.preventDefault();e.stopImmediatePropagation();location.href=LOCAL.indexOf(a)>-1?(a+(MOB?'.m':'')):'https://www.kaiwedd.com/'+a},true);
+qa('[data-hook="item-container"]').forEach(function(it){var im=q('img',it),m=im&&(im.getAttribute('src')||'').match(/cb7da2_([0-9a-f]{8})/);if(m&&ALB[m[1]])it.style.cursor='pointer'});
 /* gallery lightbox (Wix opens images full screen) */
 var LB=null,LI=[],LX=0;
 function big(s){return s.replace(/\\/v1\\/(fill|fit|crop)\\/[^/]+\\//,'/v1/fit/w_1920,h_1920,q_90/')}
@@ -92,24 +101,42 @@ def load(name):
 
 
 def fix_links(h, mobile):
+    """Point <a> links at copied pages, using the same extensionless addresses as Wix."""
     def rep(m):
-        url = m.group(1)
-        path = url[len(LIVE):].split('#')[0].strip('/')
+        url = m.group(2)
+        path = url[len(LIVE):].split('#')[0].split('?')[0].strip('/')
+        frag = '#' + url.split('#', 1)[1] if '#' in url else ''
         if path in PAGES:
-            f = PAGES[path]
+            base = PAGES[path][:-5]  # drop .html
             if mobile:
-                f = f.replace('.html', '.m.html')
-            return 'href="%s"' % f
+                f = base + '.m'
+            else:
+                f = './' if base == 'index' else base
+            return m.group(1) + 'href="%s%s"' % (f, frag)
         return m.group(0)  # not copied yet: keep live Wix link
-    return re.sub(r'href="(%s[^"]*)"' % re.escape(LIVE), rep, h)
+    return re.sub(r'(<a\b[^>]*?)href="(%s[^"]*)"' % re.escape(LIVE), rep, h)
+
+
+def seo_links(h, path, mobile):
+    """Separate mobile URLs: canonical on mobile points to desktop; desktop declares the mobile alternate."""
+    url = LIVE + ('/' + path if path else '')
+    h = re.sub(r'<link rel="canonical"[^>]*>', '', h)
+    tag = '<link rel="canonical" href="%s">' % url
+    if not mobile:
+        m = (path or 'index') + '.m'
+        tag += '<link rel="alternate" media="only screen and (max-width: 640px)" href="%s/%s">' % (LIVE, m)
+    return h.replace('<head>', '<head>\n' + tag, 1)
 
 
 def build(raw, out, html=None):
     mobile = out.endswith('.m.html')
     h = html if html is not None else load(raw)
     h = fix_links(h, mobile)
+    page = out.replace('.m.html', '.html')[:-5]
+    h = seo_links(h, '' if page == 'index' else page, mobile)
     h = h.replace('<head>', '<head>\n' + HEAD, 1)
-    h = h.replace('</body>', JS + '</body>', 1)
+    loc = sorted(k for k in PAGES if k.startswith('album'))
+    h = h.replace('</body>', JS.replace('__LOCAL__', repr(loc)) + '</body>', 1)
     open(os.path.join(ROOT, 'clone', out), 'w', encoding='utf-8').write(h)
     print(out, len(h))
 
