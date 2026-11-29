@@ -264,6 +264,9 @@ DESC = {
 OG_IMG = img('5696842646e54c50adb3041f05c7ee6c', 1200, 630)
 FAV = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%232b2b2b'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' fill='white' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E"
 
+import hashlib
+CSSV = hashlib.md5(CSS.encode()).hexdigest()[:8]
+
 def page(name, title, body, desc=''):
     cur = lambda k: ' aria-current="page"' if k == name else ''
     nav = (f'<li><a href="index.html"{cur("index")}>ראשי</a></li>'
@@ -283,7 +286,7 @@ def page(name, title, body, desc=''):
 <meta name="theme-color" content="#2b2b2b"><link rel="icon" href="{FAV}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://static.wixstatic.com">
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"></head><body class="pg-{name}">
+<link rel="stylesheet" href="style.css?v={CSSV}"></head><body class="pg-{name}">
 <a class="skip" href="#main">דלג לתוכן</a>
 <header class="hd"><div class="wrap"><a class="logo" href="index.html">KAI EVENTS</a>
 <button class="menu" aria-label="תפריט" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
