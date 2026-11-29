@@ -49,12 +49,12 @@ CSS_ALL = '''
 '''.replace('CHARCOAL', CHARCOAL)
 
 CSS_DESKTOP = '''
-/* P1-2 desktop header: 96px, one centre line, balanced gaps, single contact button */
+/* P1-2 desktop header: 96px, one centre line, menu centred between logo and button, single contact button */
 #SITE_HEADER [data-mesh-id="SITE_HEADERinlineContent"]{height:96px!important;min-height:96px!important}
 #SITE_HEADER [data-mesh-id="SITE_HEADERinlineContent-gridContainer"]{position:relative!important;display:block!important;height:96px!important;min-height:96px!important}
 #comp-m2lwb6yi,#comp-m2oenjv8,#comp-m2lwvh3s{position:absolute!important;top:50%!important;margin:0!important;transform:translateY(-50%)!important;grid-area:auto!important}
 #comp-m2lwb6yi{left:calc(50% - 490px)!important;right:auto!important}
-#comp-m2oenjv8{left:calc(50% - 490px + 258px)!important;right:auto!important;width:auto!important}
+#comp-m2oenjv8{left:50%!important;right:auto!important;width:auto!important;transform:translate(-50%,-50%)!important}
 #comp-m2lwvh3s{right:calc(50% - 490px)!important;left:auto!important;width:auto!important;height:auto!important}
 #comp-m2lwvh3s a{height:44px!important;width:auto!important;padding:0 28px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;background:CHARCOAL!important}
 #comp-m2lwvh3s a span{font-size:15px!important;color:#fff!important}
@@ -67,6 +67,7 @@ CSS_MOBILE = '''
 #comp-m2lwvh3s{position:absolute!important;top:50%!important;transform:translateY(-50%)!important;right:10px!important;left:auto!important;margin:0!important;width:auto!important;height:auto!important;grid-area:auto!important}
 #comp-m2lwvh3s a{height:32px!important;width:auto!important;min-width:76px!important;padding:0 12px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;background:CHARCOAL!important}
 #comp-m2lwvh3s a span{font-size:13px!important;color:#fff!important}
+#comp-m2lwb6yi{position:absolute!important;top:50%!important;left:146px!important;right:auto!important;margin:0!important;transform:translate(-50%,-50%)!important;grid-area:auto!important}
 /* P1-9 no fixed Phone/WhatsApp/Instagram bar */
 #QUICK_ACTION_BAR{display:none!important}
 /* P1-3 / P2-3 caption sizes on the 320px phone layout (≈ ×1.2 on a real phone) */
@@ -177,6 +178,7 @@ def apply(h, page, mobile, root):
     h = h.replace('LOERENE', 'LORENE')
     # P2-5 consistent link text
     h = h.replace('תמונות נוספות&gt;', 'תמונות נוספות &gt;').replace('תמונות נוספות>', 'תמונות נוספות >')
+    h = h.replace('תמונות נוספות &gt;', '<span style="white-space:nowrap">תמונות נוספות &gt;</span>')
     # P2-4 photo descriptions and Instagram link names
     n = [0]
     def alt_fix(m):
