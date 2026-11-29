@@ -8,6 +8,10 @@ LIVE = 'https://www.kaiwedd.com'
 
 # Wix page path -> clone file (desktop). Mobile file = name with .m before .html
 PAGES = {'': 'index.html'}
+for _p in ['galleries', 'greece', 'cyprus-hotels', 'album50', 'album12', 'album13', 'album15', 'album16',
+           'hotel1', 'hotel2', 'hotel3', 'hotel4', 'hotel5', 'hotel6', 'hotel20', 'hotel21', 'hotel24', 'hotel28',
+           'hotel30', 'copy-of-kaminos', 'stav-and-tal', 'copy-2-of-gil-gal', 'gilandgal', 'inquiry-services-page']:
+    PAGES[_p] = _p + '.html'
 
 HEAD = '''<meta name="robots" content="noindex,nofollow">
 <script>(function(){var m=Math.min(screen.width,screen.height)<768||/iPhone|iPod|Android.+Mobile|Mobi/i.test(navigator.userAgent),f=location.pathname.split('/').pop()||'index.html',isM=/\\.m\\.html$/.test(f);if(/[?&]stay/.test(location.search))return;
@@ -44,7 +48,7 @@ if(M&&T){T.addEventListener('click',function(){M.classList.contains('I_VSKP')?cl
   if(ul){ul.style.display=o?'none':'block';ul.style.opacity=o?'0':'1'}})});}
 /* desktop dropdown keyboard/touch */
 qa('.wixui-horizontal-menu__item [aria-haspopup="true"]').forEach(function(b){b.addEventListener('click',function(){b.closest('li').classList.toggle('kai-open')})});
-/* forms -> Google Apps Script (Sheet + email to htnoam@gmail.com) */
+/* forms -> Google Apps Script (Sheet + email to the owner) */
 var LEADS='https://script.google.com/macros/s/AKfycbwZ1-ooNy5xLTPk2Pvdji6R8fbxPRf0Ho6gLYecYK5JOjTq1YoPMAF1emL4LKTlXg8lYQ/exec';
 function send(f,btn){if(f.__busy)return;if(!f.reportValidity())return;f.__busy=true;
  var d=new URLSearchParams();d.append('_page',location.pathname.split('/').pop()||'index.html');d.append('_form',f.id);
@@ -77,9 +81,9 @@ def fix_links(h, mobile):
     return re.sub(r'href="(%s[^"]*)"' % re.escape(LIVE), rep, h)
 
 
-def build(raw, out):
+def build(raw, out, html=None):
     mobile = out.endswith('.m.html')
-    h = load(raw)
+    h = html if html is not None else load(raw)
     h = fix_links(h, mobile)
     h = h.replace('<head>', '<head>\n' + HEAD, 1)
     h = h.replace('</body>', JS + '</body>', 1)
@@ -87,5 +91,24 @@ def build(raw, out):
     print(out, len(h))
 
 
+def build_bundle(name):
+    """raw/<name>.b64 = gzip(JSON {styles:{id:css}, out:{'/path|d': html}})"""
+    import json
+    data = json.loads(load(name))
+    st = data['styles']
+    for key, h in data['out'].items():
+        path, dev = key.split('|')
+        h = re.sub(r'<style([^>]*?) data-kai="(\d+)"([^>]*)></style>',
+                   lambda m: '<style%s%s>%s</style>' % (m.group(1), m.group(3), st[m.group(2)]), h)
+        f = PAGES[path.strip('/')]
+        if dev == 'm':
+            f = f.replace('.html', '.m.html')
+        build(None, f, h)
+
+
 if __name__ == '__main__':
-    build(sys.argv[1], sys.argv[2])
+    if sys.argv[1] == 'bundle':
+        for n in sys.argv[2:]:
+            build_bundle(n)
+    else:
+        build(sys.argv[1], sys.argv[2])
