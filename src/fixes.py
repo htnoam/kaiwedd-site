@@ -195,5 +195,7 @@ def apply(h, page, mobile, root):
     css = CSS_ALL + (CSS_MOBILE if mobile else CSS_DESKTOP) + (CSS_MOBILE_HOME if mobile and page == 'index' else '')
     h = h.replace('</head>', '<style id="kai-fixes">' + css + '</style></head>', 1)
     h = h.replace('</body>', JS_ALL + '</body>', 1)
+    import ds
+    h = ds.apply(h, page + ('.m' if mobile else '') + '.html', mobile)
     h = _externalize_css(h, root)
     return h
