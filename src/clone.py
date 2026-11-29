@@ -58,8 +58,31 @@ function send(f,btn){if(f.__busy)return;if(!f.reportValidity())return;f.__busy=t
  .catch(function(){if(lbl)lbl.textContent=old;f.__busy=false;alert('\u05d4\u05e9\u05dc\u05d9\u05d7\u05d4 \u05e0\u05db\u05e9\u05dc\u05d4, \u05e0\u05e1\u05d5 \u05e9\u05d5\u05d1 \u05d0\u05d5 \u05e4\u05e0\u05d5 \u05d1\u05d5\u05d5\u05d0\u05d8\u05e1\u05d0\u05e4')})}
 qa('form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();send(f,q('[data-testid="buttonElement"]',f))});
  qa('button[type=submit],[data-testid="buttonElement"]',f).forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();send(f,b)})})});
-/* hero video */
-qa('video[autoplay]').forEach(function(v){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){})});
+/* background videos (some were captured before Wix loaded them) */
+var MOB=/\\.m\\.html$/.test(location.pathname);
+qa('wix-video[data-video-info]').forEach(function(w){var v=q('video',w);if(!v)return;try{var info=JSON.parse(w.getAttribute('data-video-info'))}catch(e){return}
+ if(!v.getAttribute('src')&&info.qualities&&info.qualities.length){var ql=info.qualities,pick=ql[ql.length-1];
+  ql.forEach(function(x){if(x.quality===(MOB?'480p':'1080p'))pick=x});v.src='https://video.wixstatic.com/'+pick.url}
+ v.muted=true;v.loop=true;v.setAttribute('playsinline','');v.style.cssText+=';height:100%;width:100%;object-fit:cover;object-position:center center;opacity:1';
+ var p=v.play();if(p&&p.catch)p.catch(function(){})});
+/* gallery lightbox (Wix opens images full screen) */
+var LB=null,LI=[],LX=0;
+function big(s){return s.replace(/\\/v1\\/(fill|fit|crop)\\/[^/]+\\//,'/v1/fit/w_1920,h_1920,q_90/')}
+function lbShow(){LB.querySelector('img').src=big(LI[LX].getAttribute('src')||'')}
+function lbOpen(list,i){LI=list;LX=i;if(!LB){LB=document.createElement('div');LB.style.cssText='position:fixed;inset:0;z-index:2147483646;background:rgba(255,255,255,.97);display:flex;align-items:center;justify-content:center';
+ LB.innerHTML='<img style="max-width:94vw;max-height:90vh;object-fit:contain"><button data-a="x" style="position:absolute;top:14px;right:18px;font-size:34px;background:none;border:0;cursor:pointer">&times;</button><button data-a="p" style="position:absolute;right:10px;top:50%;font-size:44px;background:none;border:0;cursor:pointer">&#8250;</button><button data-a="n" style="position:absolute;left:10px;top:50%;font-size:44px;background:none;border:0;cursor:pointer">&#8249;</button>';
+ LB.addEventListener('click',function(e){var a=e.target.getAttribute('data-a');if(a==='p'){LX=(LX-1+LI.length)%LI.length;lbShow()}else if(a==='n'){LX=(LX+1)%LI.length;lbShow()}else{LB.style.display='none';document.body.style.overflow=''}});
+ var sx=0;LB.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});LB.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50){LX=(LX+(dx>0?1:-1)+LI.length)%LI.length;lbShow()}});
+ document.addEventListener('keydown',function(e){if(!LB||LB.style.display==='none')return;if(e.key==='Escape')LB.click();if(e.key==='ArrowLeft'){LX=(LX+1)%LI.length;lbShow()}if(e.key==='ArrowRight'){LX=(LX-1+LI.length)%LI.length;lbShow()}});
+ document.body.appendChild(LB)}LB.style.display='flex';document.body.style.overflow='hidden';lbShow()}
+document.addEventListener('click',function(e){var it=e.target.closest('[data-hook="item-container"]');if(!it)return;var a=e.target.closest('a[href]');if(a&&!/^javascript/.test(a.getAttribute('href')))return;
+ var g=it.closest('.pro-gallery')||it.parentNode,imgs=qa('[data-hook="item-container"] img[data-hook="gallery-item-image-img"]',g);var im=q('img[data-hook="gallery-item-image-img"]',it);if(!im)return;
+ e.preventDefault();e.stopPropagation();lbOpen(imgs,Math.max(0,imgs.indexOf(im)))},true);
+/* images that were still blurry placeholders when captured */
+qa('wow-image[data-image-info] img').forEach(function(im){var s=im.getAttribute('src')||'';if(s.indexOf('blur_')<0)return;
+ try{var info=JSON.parse(im.closest('wow-image').getAttribute('data-image-info'))}catch(e){return}var d=info.imageData||{};if(!d.uri)return;
+ var W=Math.round((info.targetWidth||d.width)*2),H=Math.round((info.targetHeight||d.height)*2),u=d.uri;
+ im.removeAttribute('srcset');im.src='https://static.wixstatic.com/media/'+u+'/v1/fill/w_'+W+',h_'+H+',al_c,q_85,enc_avif,quality_auto/'+u;im.style.filter='none'});
 })();</script>'''
 
 
@@ -98,7 +121,7 @@ def build_bundle(name):
     st = data['styles']
     for key, h in data['out'].items():
         path, dev = key.split('|')
-        h = re.sub(r'<style([^>]*?) data-kai="(\d+)"([^>]*)></style>',
+        h = re.sub(r'<style([^>]*?) data-kai="([0-9a-f]+)"([^>]*)></style>',
                    lambda m: '<style%s%s>%s</style>' % (m.group(1), m.group(3), st[m.group(2)]), h)
         f = PAGES[path.strip('/')]
         if dev == 'm':
