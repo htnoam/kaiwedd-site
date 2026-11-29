@@ -63,9 +63,9 @@ def mock(name, desc, ref, hero):
 def m1(n, name):
     css = '''body{background:#fbfaf7;color:#1d1d1b;font:17px/1.7 Assistant}h1,h2,.serif{font-family:"Frank Ruhl Libre";font-weight:300}
 header{display:flex;justify-content:space-between;align-items:center;padding:22px 5vw;border-bottom:1px solid #1d1d1b}header nav{display:flex;gap:24px;font-size:15px}header nav a{text-decoration:none}
-.logo{font-family:"Frank Ruhl Libre";font-size:28px;letter-spacing:.2em}.mast{padding:6vw 5vw 3vw;display:grid;grid-template-columns:1fr 1.1fr;gap:5vw;align-items:end}
+.logo{font-family:"Frank Ruhl Libre";font-size:28px;letter-spacing:.2em}.mast{padding:4vw 5vw 3vw;display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
 .mast h1{font-size:clamp(44px,7vw,104px);line-height:.98;margin:0}.mast p{font-size:19px;max-width:420px}.k{font-size:13px;letter-spacing:.2em;color:#8a8a84}
-.mast img{aspect-ratio:3/4;object-fit:cover;width:100%}.row{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw;padding:4vw 5vw;border-top:1px solid #1d1d1b}
+.mast img{aspect-ratio:4/5;max-height:78vh;object-fit:cover;width:100%}.row{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw;padding:4vw 5vw;border-top:1px solid #1d1d1b}
 .row a{text-decoration:none}.row img{aspect-ratio:4/5;object-fit:cover}.row h3{font-family:"Frank Ruhl Libre";font-weight:400;font-size:24px;margin:12px 0 0}
 .quote{padding:9vw 12vw;text-align:center;font-family:"Frank Ruhl Libre";font-size:clamp(26px,3.6vw,50px);line-height:1.3;font-weight:300}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:5vw;padding:0 5vw 6vw;align-items:center}.duo img{aspect-ratio:1;object-fit:cover}
