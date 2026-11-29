@@ -247,7 +247,7 @@ featured = ''.join(album_card(A[p]) for p in ('album50', 'album12', 'album11'))
 ig = ''.join(f'<a href="{IG}" rel="noopener" aria-label="KAI באינסטגרם">{pic(t, 360, 360, "תמונה מהאינסטגרם של KAI", sizes="20vw")}</a>' for t in ('0da820a56a534870b18af473064a0d36', 'f9b00ae67aa54652a5cac8ba45fc3b6f', '37186afe199f48028af133977b1e2cfd', '0cd023f996ec4fbe839895e39d551ac5', '6500b0689ed04a3dac41219a20662ad5'))
 
 home = f'''
-<section class="hero">{pic('dbf89aaf2f6d47f6a2b8e81fab7d6a82', 1600, 900, 'חתן וכלה על חוף סלעי ליד הים', eager=True)}</section>
+<section class="hero">{pic('5696842646e54c50adb3041f05c7ee6c', 1600, 900, 'שדרת טקס חתונה עם פרחים לבנים על חוף הים בשקיעה', eager=True)}</section>
 <section class="band"><div class="wrap intro">
 <h1>חולמים על חתונה מושלמת בחו"ל?</h1>
 <p class="lead">ברוכים הבאים ל-KAI WEDDING PLANNERS הבית שלכם לחתונה בלתי נשכחת מעבר לים.</p>
