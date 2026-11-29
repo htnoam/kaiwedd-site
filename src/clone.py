@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""Turn captured Wix pages (raw/*.b64, gzip+base64 of the rendered DOM) into
+static pages in clone/. Usage: clone.py <raw-name> <out-name>"""
+import base64, gzip, re, sys, os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LIVE = 'https://www.kaiwedd.com'
+
+# Wix page path -> clone file (desktop). Mobile file = name with .m before .html
+PAGES = {'': 'index.html'}
+
+HEAD = '''<meta name="robots" content="noindex,nofollow">
+<script>(function(){var m=window.matchMedia('(max-width:767px)').matches,f=location.pathname.split('/').pop()||'index.html',isM=/\\.m\\.html$/.test(f);
+if(m&&!isM)location.replace(f.replace(/\\.html$/,'.m.html')+location.search+location.hash);
+if(!m&&isM)location.replace(f.replace(/\\.m\\.html$/,'.html')+location.search+location.hash);})();</script>
+<style>
+/* desktop dropdown (Wix opens it with JS) */
+.wixui-horizontal-menu__item{position:relative}
+.wixui-horizontal-menu__item:hover>.itemDepth02233374943__positionBox,
+.wixui-horizontal-menu__item.kai-open>.itemDepth02233374943__positionBox{display:block!important;visibility:visible!important;position:absolute!important;top:100%;right:0;left:auto;min-width:100%}
+</style>'''
+
+JS = '''<script>(function(){
+var q=function(s,r){return (r||document).querySelector(s)},qa=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+function go(a){var t=a.getAttribute('data-anchor');if(!t)return false;
+ if(t==='SCROLL_TO_TOP'){scrollTo({top:0,behavior:'smooth'});return true}
+ if(t==='SCROLL_TO_BOTTOM'){scrollTo({top:document.body.scrollHeight,behavior:'smooth'});return true}
+ var id=a.getAttribute('data-anchor-comp-id')||'comp-m35t6h80',el=document.getElementById(id);
+ if(el){el.scrollIntoView({behavior:'smooth'});return true}return false}
+document.addEventListener('click',function(e){var a=e.target.closest('a[data-anchor]');if(a&&go(a)){e.preventDefault();closeMenu()}},true);
+/* mobile menu */
+var M=document.getElementById('MENU_AS_CONTAINER'),T=document.getElementById('MENU_AS_CONTAINER_TOGGLE');
+function openMenu(){M.classList.add('I_VSKP');T.classList.add('d0L2ow');T.setAttribute('aria-expanded','true');
+ ['container-MENU_AS_CONTAINER','overlay-MENU_AS_CONTAINER'].forEach(function(i){var x=document.getElementById(i);if(x){x.style.visibility='visible';x.style.opacity='1'}});document.body.style.overflow='hidden'}
+function closeMenu(){if(!M)return;M.classList.remove('I_VSKP');T.classList.remove('d0L2ow');T.setAttribute('aria-expanded','false');document.body.style.overflow=''}
+if(M&&T){T.addEventListener('click',function(){M.classList.contains('I_VSKP')?closeMenu():openMenu()});
+ var ov=document.getElementById('overlay-MENU_AS_CONTAINER');if(ov)ov.addEventListener('click',closeMenu);
+ qa('[data-testid="expandablemenu-toggle"]',M).forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();
+  var ul=b.closest('li').querySelector('ul'),o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',o?'false':'true');
+  if(ul){ul.style.display=o?'none':'block';ul.style.opacity=o?'0':'1'}})});}
+/* desktop dropdown keyboard/touch */
+qa('.wixui-horizontal-menu__item [aria-haspopup="true"]').forEach(function(b){b.addEventListener('click',function(){b.closest('li').classList.toggle('kai-open')})});
+/* forms: backend comes next; for now block the submit */
+qa('form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault()});
+ qa('button[type=submit],[data-testid="buttonElement"]',f).forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();if(f.reportValidity())alert('Test copy: form sending is not connected yet.')})})});
+/* hero video */
+qa('video[autoplay]').forEach(function(v){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){})});
+})();</script>'''
+
+
+def load(name):
+    b = open(os.path.join(ROOT, 'raw', name + '.b64')).read()
+    return gzip.decompress(base64.b64decode(re.sub(r'\s+', '', b))).decode('utf-8')
+
+
+def fix_links(h, mobile):
+    def rep(m):
+        url = m.group(1)
+        path = url[len(LIVE):].split('#')[0].strip('/')
+        if path in PAGES:
+            f = PAGES[path]
+            if mobile:
+                f = f.replace('.html', '.m.html')
+            return 'href="%s"' % f
+        return m.group(0)  # not copied yet: keep live Wix link
+    return re.sub(r'href="(%s[^"]*)"' % re.escape(LIVE), rep, h)
+
+
+def build(raw, out):
+    mobile = out.endswith('.m.html')
+    h = load(raw)
+    h = fix_links(h, mobile)
+    h = h.replace('<head>', '<head>\n' + HEAD, 1)
+    h = h.replace('</body>', JS + '</body>', 1)
+    open(os.path.join(ROOT, 'clone', out), 'w', encoding='utf-8').write(h)
+    print(out, len(h))
+
+
+if __name__ == '__main__':
+    build(sys.argv[1], sys.argv[2])
