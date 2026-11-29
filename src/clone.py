@@ -2,6 +2,8 @@
 """Turn captured Wix pages (raw/*.b64, gzip+base64 of the rendered DOM) into
 static pages in clone/. Usage: clone.py <raw-name> <out-name>"""
 import base64, gzip, re, sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import fixes
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIVE = 'https://www.kaiwedd.com'
@@ -64,7 +66,7 @@ qa('form').forEach(function(f){f.addEventListener('submit',function(e){e.prevent
 var MOB=/\\.m(\\.html)?$/.test(location.pathname);
 qa('wix-video[data-video-info]').forEach(function(w){var v=q('video',w);if(!v)return;try{var info=JSON.parse(w.getAttribute('data-video-info'))}catch(e){return}
  if(!v.getAttribute('src')&&info.qualities&&info.qualities.length){var ql=info.qualities,pick=ql[ql.length-1];
-  ql.forEach(function(x){if(x.quality===(MOB?'480p':'1080p'))pick=x});v.src='https://video.wixstatic.com/'+pick.url}
+  ql.forEach(function(x){if(x.quality===(MOB?'480p':'720p'))pick=x});v.src='https://video.wixstatic.com/'+pick.url}
  v.muted=true;v.loop=true;v.setAttribute('playsinline','');v.style.cssText+=';height:100%;width:100%;object-fit:cover;object-position:center center;opacity:1';
  var p=v.play();if(p&&p.catch)p.catch(function(){})});
 /* gallery tiles open their album (Wix links these with JS) */
@@ -134,6 +136,7 @@ def build(raw, out, html=None):
     h = fix_links(h, mobile)
     page = out.replace('.m.html', '.html')[:-5]
     h = seo_links(h, '' if page == 'index' else page, mobile)
+    h = fixes.apply(h, page, mobile, os.path.join(ROOT, 'clone'))
     h = h.replace('<head>', '<head>\n' + HEAD, 1)
     loc = sorted(k for k in PAGES if k.startswith('album'))
     h = h.replace('</body>', JS.replace('__LOCAL__', repr(loc)) + '</body>', 1)
