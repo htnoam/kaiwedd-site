@@ -84,11 +84,11 @@ V = [
       accent='#6f6259', btn='#4b413a', btntxt='#f2efea', line='#c8bfb3', radius='0', hf='Frank Ruhl Libre', hw=300,
       bf='Assistant', lf='Cormorant Garamond', ls='.24em', footdark=True),
     dict(slug='champagne', he='שמפניה וקרם', en='Champagne & Cream',
-      d='בהשראת overseas.events: לבן וקרם, זהב שמפניה, כפתורי גלולה רכים, צמד כותרות עם שורה קטנה מרווחת מעל כל כותרת, פינות מעוגלות לתמונות.',
+      d='בהשראת overseas.events: תמונה מובילה במסך מלא עם כותרת ושני כפתורים, כרטיסי יעדים (קפריסין/יוון), המלצות זוגות, "נעים להכיר", כפתור זהב אחד שחוזר, קרם וזהב שמפניה, צמדי כותרות ופינות מעוגלות.',
       bg='#ffffff', alt='#f0ede4', foot='#f0ede4', hdr='#ffffff', hdrtxt='#424242', text='#5a5650', head='#424242',
       accent='#ceae7d', btn='#ceae7d', btntxt='#ffffff', line='#d9cfbe', radius='40px', hf='Frank Ruhl Libre', hw=300,
       bf='Assistant', lf='Cormorant Garamond', ls='.22em',
-      extra='''.kv-eyebrow{display:block;margin:0 0 10px!important;text-align:center!important}
+      layout=True, extra='''.kv-eyebrow{display:block;margin:0 0 10px!important;text-align:center!important}
 .kv-eyebrow,.kv-eyebrow *{font-family:Assistant,sans-serif!important;font-size:14px!important;letter-spacing:.32em!important;color:#ceae7d!important;font-weight:500!important;line-height:1.4!important}
 @media (max-width:767px){.kv-eyebrow,.kv-eyebrow *{font-size:12px!important;letter-spacing:.24em!important}}
 #PAGES_CONTAINER wow-image img,#PAGES_CONTAINER .wixui-image img{border-radius:8px}
@@ -99,6 +99,67 @@ V = [
 document.querySelectorAll('#PAGES_CONTAINER .wixui-rich-text, #SITE_FOOTER .wixui-rich-text').forEach(function(e){var h=e.querySelector('h1,h2,h3');if(!h)return;var t=h.textContent;
 for(var i=0;i<M.length;i++){if(t.indexOf(M[i][0])>=0&&!e.querySelector('.kv-eyebrow')){if(h.tagName=='H3'&&M[i][0]!='אינסטגרם')return;var p=document.createElement('p');p.className='kv-eyebrow';p.textContent=M[i][1];h.parentNode.insertBefore(p,h);M.splice(i,1);return}}});})();'''),
 ]
+
+
+CH_CSS = """
+*:has(> #comp-m33ec62i){display:flex!important;flex-direction:column!important}
+*:has(> #comp-m33ec62i) > *{grid-area:auto!important;align-self:stretch!important;width:auto!important}
+#comp-m33cpzxu4{position:relative!important;height:86vh!important;min-height:560px!important;max-height:900px}
+#comp-m33cpzxu4 > :not(.kv-hero){visibility:hidden!important}
+.kv-hero{position:absolute;inset:0;z-index:5;background:url(%(hero)s) center 40%%/cover no-repeat;display:flex;align-items:flex-end;justify-content:center;direction:rtl}
+.kv-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(30,24,16,.62) 0%%,rgba(30,24,16,.18) 45%%,rgba(30,24,16,0) 70%%)}
+.kv-hero .in{position:relative;text-align:center;color:#fff;padding:0 24px 12vh;max-width:900px}
+.kv-hero .eb{font:500 14px/1.4 Assistant,sans-serif;letter-spacing:.34em;color:#f0e2c6}
+.kv-hero h2{font:300 clamp(34px,5.4vw,64px)/1.15 'Frank Ruhl Libre',serif;margin:14px 0 30px;color:#fff;letter-spacing:.01em}
+.kv-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.kv-btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 32px;border-radius:40px;font:500 16px/1 Assistant,sans-serif;letter-spacing:.04em;text-decoration:none;border:1px solid #ceae7d;background:#ceae7d;color:#fff;cursor:pointer}
+.kv-btn.o{background:transparent;border-color:#fff;color:#fff}
+.kv-btn.o.d{border-color:#424242;color:#424242}
+.kv-sec{direction:rtl;padding:80px 20px;text-align:center;font-family:Assistant,sans-serif;color:#5a5650}
+.kv-sec.cr{background:#f0ede4}
+.kv-sec .eb{font:500 14px/1.4 Assistant,sans-serif;letter-spacing:.32em;color:#ceae7d}
+.kv-sec h2{font:300 32px/1.3 'Frank Ruhl Libre',serif;color:#424242;margin:10px 0 16px}
+.kv-sec .lead{max-width:680px;margin:0 auto 40px;font-size:17px;line-height:1.7}
+.kv-dest{display:grid;grid-template-columns:repeat(2,minmax(0,420px));gap:32px;justify-content:center}
+.kv-dest a{display:block;background:#f0ede4;padding:16px 16px 22px;border-radius:10px;text-decoration:none;color:#424242;transition:transform .3s}
+.kv-dest a:hover{transform:translateY(-4px)}
+.kv-dest img{width:100%%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;display:block}
+.kv-dest .pill{display:inline-block;margin-top:-22px;position:relative;background:#fff;border-radius:40px;padding:10px 30px;font:500 15px/1 Assistant,sans-serif;letter-spacing:.2em}
+.kv-dest p{margin:16px 8px 0;font-size:16px;line-height:1.6;color:#5a5650}
+.kv-tst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;max-width:1100px;margin:0 auto}
+.kv-tst figure{margin:0;background:#fff;border-radius:10px;padding:36px 28px;text-align:center}
+.kv-tst blockquote{margin:0 0 20px;font:300 19px/1.6 'Frank Ruhl Libre',serif;color:#424242}
+.kv-tst figcaption{font:500 14px/1.5 Assistant,sans-serif;letter-spacing:.12em;color:#ceae7d}
+.kv-ph{display:inline-block;background:#fff6e3;color:#9a7b45;border:1px dashed #ceae7d;border-radius:4px;font:500 12px/1 Assistant,sans-serif;padding:6px 10px;margin-bottom:14px;letter-spacing:0}
+.kv-about{display:grid;grid-template-columns:minmax(0,420px) minmax(0,520px);gap:56px;justify-content:center;align-items:center;text-align:start;max-width:1100px;margin:0 auto}
+.kv-about .photo{aspect-ratio:4/5;border-radius:10px;background:#f0ede4 url(%(about)s) center/cover;display:flex;align-items:flex-end;justify-content:center;padding:18px}
+.kv-about h2{text-align:start}
+.kv-about p{font-size:17px;line-height:1.7;margin:0 0 16px}
+@media (max-width:767px){
+ #comp-m33cpzxu4{height:78vh!important;min-height:480px!important}
+ .kv-hero .in{padding-bottom:9vh}.kv-hero h2{font-size:28px;margin:10px 0 22px}.kv-btns{flex-direction:column;align-items:center}.kv-hero .eb{font-size:12px;letter-spacing:.26em}
+ .kv-btn{height:44px;padding:0 24px;font-size:15px}
+ .kv-sec{padding:48px 20px}.kv-sec h2{font-size:24px}.kv-sec .lead{font-size:16px;margin-bottom:28px}
+ .kv-dest,.kv-tst{grid-template-columns:1fr;gap:20px}
+ .kv-dest img{aspect-ratio:4/3}
+ .kv-about{grid-template-columns:1fr;gap:28px;text-align:center}.kv-about h2{text-align:center}
+ .kv-about .photo{aspect-ratio:4/3}
+ .kv-tst blockquote{font-size:17px}
+}
+""" % dict(hero='https://static.wixstatic.com/media/cb7da2_45834e28b5594334966d3ea204ed52cf~mv2.jpg/v1/fill/w_1920,h_1280,al_c,q_85,enc_auto/cb7da2_45834e28b5594334966d3ea204ed52cf.jpg', about='')
+
+WA = 'https://wa.me/972528344374'
+CH_HERO = '<div class="kv-hero"><div class="in"><div class="eb">חתונות יעד · קפריסין · יוון</div><h2>החתונה שחלמתם עליה,<br>מתוכננת עד הפרט האחרון</h2><div class="kv-btns"><a class="kv-btn" href="#comp-m35t6h80" data-kv-go>לתיאום שיחת היכרות</a><a class="kv-btn o" href="' + WA + '" target="_blank" rel="noopener">שלחו הודעה בוואטסאפ</a></div></div></div>'
+CH_DEST = ('<section class="kv-sec"><div class="eb">היעדים שלנו</div><h2>איפה נחגוג?</h2><p class="lead">מלונות ואחוזות שבחרנו בקפידה בשני היעדים האהובים עלינו, עם צוות מקומי שמכיר כל פינה.</p>'
+  '<div class="kv-dest"><a href="cyprus-hotels"><img loading="lazy" src="' + 'https://static.wixstatic.com/media/cb7da2_f585b28fca68427a8c066f501e24b3b3~mv2.jpg/v1/fill/w_840,h_1050,al_c,q_85,enc_auto/cb7da2_92443caef7614496934e9282ef4a0c64.jpg' + '" alt="חתונה בקפריסין"><span class="pill">קפריסין</span><p>חופים, צוקים ושקיעות, שעה טיסה מהבית.</p></a>'
+  '<a href="greece"><img loading="lazy" src="' + 'https://static.wixstatic.com/media/cb7da2_55412f6fe9f64aad83b9d7ad181b1483~mv2.jpg/v1/fill/w_840,h_1050,al_c,q_85,enc_auto/cb7da2_55412f6fe9f64aad83b9d7ad181b1483.jpg' + '" alt="חתונה ביוון"><span class="pill">יוון</span><p>איים, כפרים לבנים ומים בצבע טורקיז.</p></a></div></section>')
+_q = '<figure><span class="kv-ph">ציטוט לדוגמה – ימולא בהמלצה אמיתית</span><blockquote>כאן יופיע ציטוט קצר של זוג על החוויה איתכם.</blockquote><figcaption>שם הזוג · מקום · מספר אורחים</figcaption></figure>'
+CH_TST = '<section class="kv-sec cr"><div class="eb">מה הזוגות אומרים</div><h2>זיכרונות מהחתונות</h2><p class="lead">שלוש המלצות קצרות של זוגות אמיתיים.</p><div class="kv-tst">' + _q * 3 + '</div></section>'
+CH_ABOUT = ('<section class="kv-sec"><div class="kv-about"><div class="photo"><span class="kv-ph">כאן תמונה שלך</span></div><div><div class="eb">נעים להכיר</div><h2>אני נעם, ואני אתכם מהשיחה הראשונה ועד הריקוד האחרון</h2>'
+  '<p><span class="kv-ph">טקסט טיוטה – לעריכה שלך</span><br>מאחוריי שנים של הפקת אירועים, והיום אני מתכנן חתונות יעד בקפריסין וביוון. אני בוחר איתכם את המקום, מחבר את הספקים הנכונים ומנהל את כל הפרטים, כדי שאתם פשוט תגיעו ותיהנו.</p>'
+  '<div class="kv-btns" style="justify-content:flex-start"><a class="kv-btn" href="#comp-m35t6h80" data-kv-go>לתיאום שיחת היכרות</a><a class="kv-btn o d" href="' + WA + '" target="_blank" rel="noopener">וואטסאפ</a></div></div></div></section>')
+CH_JS = "document.addEventListener('click',function(e){var a=e.target.closest('[data-kv-go]');if(!a)return;e.preventDefault();var t=document.getElementById('comp-m35t6h80')||document.getElementById('SITE_FOOTER');if(t)t.scrollIntoView({behavior:'smooth'});});"
+
 
 def css(v):
     fams = {v['hf'], v['bf'], v['lf']}
@@ -174,6 +235,12 @@ def build():
             h = re.sub(r'<title>[^<]*</title>', f'<title>KAI Events · מוקאפ {i:02d} · {v["he"]}</title>', h, count=1)
             h = h.replace('</head>', f'<style id="kv-theme">{boost(css(v))}</style>\n</head>', 1)
             h = h.replace('</body>', JS % ('true' if v.get('dark') else 'false') + ('<script>' + v['js'] + '</script>' if v.get('js') else '') + BADGE % (i, v['he']) + '</body>', 1)
+            if v.get('layout'):
+                h = h.replace('</head>', '<style id="kv-layout">' + CH_CSS + '</style></head>', 1)
+                h = re.sub(r'(<section[^>]*id="comp-m33cpzxu4"[^>]*>)', lambda m: m.group(1) + CH_HERO, h, count=1)
+                h = re.sub(r'(<section[^>]*id="comp-m33ec62i")', lambda m: CH_DEST + m.group(1), h, count=1)
+                h = re.sub(r'(<section[^>]*id="comp-m33cq0085")', lambda m: CH_TST + CH_ABOUT + m.group(1), h, count=1)
+                h = h.replace('</body>', '<script>' + CH_JS + '</script></body>', 1)
             open(os.path.join(CL, name + suf + '.html'), 'w', encoding='utf-8').write(h)
     json.dump([{k: v[k] for k in ('slug', 'he', 'en', 'd', 'bg', 'accent', 'head', 'hf', 'bf')} for v in V],
               open(os.path.join(ROOT, 'src', 'variants.json'), 'w'), ensure_ascii=False)

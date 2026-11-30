@@ -203,6 +203,7 @@ def _split_sub(h):
 
 def apply(h, fname, mob):
     h = _split_sub(h)
+    h = h.replace('>?חולמים על חתונה מושלמת בחו"ל<', '>חולמים על חתונה מושלמת בחו"ל?<')
     # one language for navigation links
     h = h.replace('>BACK TO HOTELS<', '>חזרה למלונות<').replace('aria-label="BACK TO HOTELS"', 'aria-label="חזרה למלונות"')
     h = h.replace('>Back to albums &gt;<', '>חזרה לגלריות ←<')
