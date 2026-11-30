@@ -1,5 +1,7 @@
 <!DOCTYPE html><html lang="he" style=""><head>
-<meta name="robots" content="noindex,nofollow">
+<script>/* tracking: live domain only (or ?track=1 for testing) */(function(){if(!/(^|\.)kaiwedd\.com$/.test(location.hostname)&&!/[?&]track=1/.test(location.search))return;
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N5GF29DB');
+var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-6FNN9F3REK';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-6FNN9F3REK');})();</script><meta name="robots" content="noindex,nofollow">
 <script>(function(){if(/[?&]stay/.test(location.search))return;
 var m=Math.min(screen.width,screen.height)<768||/iPhone|iPod|Android.+Mobile|Mobi/i.test(navigator.userAgent),
 f=location.pathname.split('/').pop().replace(/\.html$/,'')||'index',isM=/\.m$/.test(f),t=null;
@@ -262,7 +264,7 @@ if(t)location.replace(t+location.search+location.hash);})();</script>
 #comp-m2lwvh3s a{height:44px!important;width:auto!important;padding:0 28px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;background:#282626!important}
 #comp-m2lwvh3s a span{font-size:15px!important;color:#fff!important}
 #comp-m2oenjv8 li:has(> div > a[data-anchor="SCROLL_TO_BOTTOM"]){display:none!important}
-</style><link rel="stylesheet" href="css/7c538447af68.css"><link rel="stylesheet" href="css/58f45e9847f2.css">
+</style><link rel="stylesheet" href="css/7c538447af68.css"><link rel="stylesheet" href="css/72a2907654d4.css">
 </head>
 <body class="" style="--scrollbar-width: 20px;">
 
@@ -513,7 +515,7 @@ function send(f,btn){if(f.__busy)return;if(!f.reportValidity())return;f.__busy=t
  var d=new URLSearchParams();d.append('_page',location.pathname.split('/').pop()||'index.html');d.append('_form',f.id);
  qa('input,textarea,select',f).forEach(function(i){var k=i.name||i.getAttribute('placeholder')||i.id;if(i.type==='checkbox'||i.type==='radio'){if(i.checked)d.append(k,i.value)}else if(i.value)d.append(k,i.value)});
  var lbl=btn&&(btn.querySelector('.wixui-button__label')||btn),old=lbl&&lbl.textContent;if(lbl)lbl.textContent='...';
- fetch(LEADS,{method:'POST',mode:'no-cors',body:d}).then(function(){f.reset();if(lbl)lbl.textContent='תודה! נחזור אליכם בקרוב';setTimeout(function(){if(lbl)lbl.textContent=old;f.__busy=false},6000)})
+ fetch(LEADS,{method:'POST',mode:'no-cors',body:d}).then(function(){location.href='thankupage'+(/[?&]track=1/.test(location.search)?'?track=1':'')})
  .catch(function(){if(lbl)lbl.textContent=old;f.__busy=false;alert('השליחה נכשלה, נסו שוב או פנו בוואטסאפ')})}
 qa('form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();send(f,q('[data-testid="buttonElement"]',f))});
  qa('button[type=submit],[data-testid="buttonElement"]',f).forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();send(f,b)})})});

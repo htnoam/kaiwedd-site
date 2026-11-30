@@ -15,7 +15,7 @@ for _p in ['galleries', 'greece', 'cyprus-hotels', 'album50', 'album12', 'album1
            'hotel30', 'copy-of-kaminos', 'stav-and-tal', 'copy-2-of-gil-gal', 'gilandgal', 'inquiry-services-page']:
     PAGES[_p] = _p + '.html'
 
-HEAD = '''<meta name="robots" content="noindex,nofollow">
+HEAD = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'track.html'), encoding='utf-8').read() + '''<meta name="robots" content="noindex,nofollow">
 <script>(function(){if(/[?&]stay/.test(location.search))return;
 var m=Math.min(screen.width,screen.height)<768||/iPhone|iPod|Android.+Mobile|Mobi/i.test(navigator.userAgent),
 f=location.pathname.split('/').pop().replace(/\\.html$/,'')||'index',isM=/\\.m$/.test(f),t=null;
@@ -58,7 +58,7 @@ function send(f,btn){if(f.__busy)return;if(!f.reportValidity())return;f.__busy=t
  var d=new URLSearchParams();d.append('_page',location.pathname.split('/').pop()||'index.html');d.append('_form',f.id);
  qa('input,textarea,select',f).forEach(function(i){var k=i.name||i.getAttribute('placeholder')||i.id;if(i.type==='checkbox'||i.type==='radio'){if(i.checked)d.append(k,i.value)}else if(i.value)d.append(k,i.value)});
  var lbl=btn&&(btn.querySelector('.wixui-button__label')||btn),old=lbl&&lbl.textContent;if(lbl)lbl.textContent='...';
- fetch(LEADS,{method:'POST',mode:'no-cors',body:d}).then(function(){f.reset();if(lbl)lbl.textContent='\u05ea\u05d5\u05d3\u05d4! \u05e0\u05d7\u05d6\u05d5\u05e8 \u05d0\u05dc\u05d9\u05db\u05dd \u05d1\u05e7\u05e8\u05d5\u05d1';setTimeout(function(){if(lbl)lbl.textContent=old;f.__busy=false},6000)})
+ fetch(LEADS,{method:'POST',mode:'no-cors',body:d}).then(function(){location.href='thankupage'+(/[?&]track=1/.test(location.search)?'?track=1':'')})
  .catch(function(){if(lbl)lbl.textContent=old;f.__busy=false;alert('\u05d4\u05e9\u05dc\u05d9\u05d7\u05d4 \u05e0\u05db\u05e9\u05dc\u05d4, \u05e0\u05e1\u05d5 \u05e9\u05d5\u05d1 \u05d0\u05d5 \u05e4\u05e0\u05d5 \u05d1\u05d5\u05d5\u05d0\u05d8\u05e1\u05d0\u05e4')})}
 qa('form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();send(f,q('[data-testid="buttonElement"]',f))});
  qa('button[type=submit],[data-testid="buttonElement"]',f).forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();send(f,b)})})});
