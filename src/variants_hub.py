@@ -13,7 +13,7 @@ for i,v in enumerate(V,1):
 <div class="go"><a class="b" href="../clone/{n}">פתיחת המוקאפ</a><a href="../clone/{n}?stay=1">דסקטופ</a><a href="../clone/{n}.m?stay=1">מובייל</a></div>
 </article>''')
 page=f'''<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<title>KAI Events · 10 מוקאפים על הלייאוט הקיים</title>
+<title>KAI Events · 11 מוקאפים על הלייאוט הקיים</title>
 <style>
 @font-face{{font-family:Heebo;font-weight:300;src:url(../clone/fonts/heebo-hebrew-300-normal.woff2)}}
 @font-face{{font-family:Heebo;font-weight:500;src:url(../clone/fonts/heebo-hebrew-500-normal.woff2)}}
@@ -33,10 +33,10 @@ main{{max-width:1180px;margin:0 auto;padding:0 20px 80px;display:grid;gap:28px}}
 .go a.b{{background:#282626;color:#fff;font-weight:500}}
 @media(max-width:760px){{.shots{{flex-direction:column}}.shots .m{{width:60%;margin:0 auto}}.dk{{grid-template-columns:1fr;width:100%}}.card{{padding:16px}}}}
 </style></head><body>
-<header><h1>10 מוקאפים על הלייאוט הקיים</h1>
+<header><h1>11 מוקאפים על הלייאוט הקיים</h1>
 <p>כל מוקאפ הוא דף הבית האמיתי של KAI Events — אותם סקשנים, אותן תמונות, אותו טקסט ואותם טפסים עובדים. מה שמשתנה: צבעים, פונטים, כפתורים, הדר ופוטר.</p>
 <p>בטלפון, "פתיחת המוקאפ" מציגה אוטומטית את גרסת המובייל. בכל מוקאפ יש תגית בפינה שמחזירה לכאן.</p>
-<div class="pick"><b>ההמלצה שלי:</b> 01 פחם קלאסי (הכי קרוב למוקאפ המחייב ובטוח למותג), או 02 חול ים תיכוני אם רוצים יותר חום ואופי של קפריסין ויוון.</div>
+<div class="pick"><b>חדש: 11 שמפניה וקרם</b> (בהשראת overseas.events). <b>ההמלצה שלי:</b> 01 פחם קלאסי (הכי קרוב למוקאפ המחייב ובטוח למותג), או 02 חול ים תיכוני אם רוצים יותר חום ואופי של קפריסין ויוון.</div>
 <nav>{''.join(f'<a href="#{v["slug"]}">{i:02d} {v["he"]}</a>' for i,v in enumerate(V,1))}</nav></header>
 <main>{''.join(cards)}</main></body></html>'''
 open(os.path.join(ROOT,'mockups','index.html'),'w',encoding='utf-8').write(page)

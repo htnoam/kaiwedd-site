@@ -83,6 +83,21 @@ V = [
       bg='#f2efea', alt='#e6e0d7', foot='#6f6259', hdr='#f2efea', hdrtxt='#4b413a', text='#6f6259', head='#4b413a',
       accent='#6f6259', btn='#4b413a', btntxt='#f2efea', line='#c8bfb3', radius='0', hf='Frank Ruhl Libre', hw=300,
       bf='Assistant', lf='Cormorant Garamond', ls='.24em', footdark=True),
+    dict(slug='champagne', he='שמפניה וקרם', en='Champagne & Cream',
+      d='בהשראת overseas.events: לבן וקרם, זהב שמפניה, כפתורי גלולה רכים, צמד כותרות עם שורה קטנה מרווחת מעל כל כותרת, פינות מעוגלות לתמונות.',
+      bg='#ffffff', alt='#f0ede4', foot='#f0ede4', hdr='#ffffff', hdrtxt='#424242', text='#5a5650', head='#424242',
+      accent='#ceae7d', btn='#ceae7d', btntxt='#ffffff', line='#d9cfbe', radius='40px', hf='Frank Ruhl Libre', hw=300,
+      bf='Assistant', lf='Cormorant Garamond', ls='.22em',
+      extra='''.kv-eyebrow{display:block;margin:0 0 10px!important;text-align:center!important}
+.kv-eyebrow,.kv-eyebrow *{font-family:Assistant,sans-serif!important;font-size:14px!important;letter-spacing:.32em!important;color:#ceae7d!important;font-weight:500!important;line-height:1.4!important}
+@media (max-width:767px){.kv-eyebrow,.kv-eyebrow *{font-size:12px!important;letter-spacing:.24em!important}}
+#PAGES_CONTAINER wow-image img,#PAGES_CONTAINER .wixui-image img{border-radius:8px}
+.gallery-item-container,.gallery-item-wrapper{border-radius:8px!important;overflow:hidden!important}
+#comp-m33ec63n2 [data-testid=colorUnderlay],#comp-m33ec63y2 [data-testid=colorUnderlay]{border-radius:8px}
+#SITE_HEADER{box-shadow:none!important;border-bottom:1px solid #eee6d8}''',
+      js='''(function(){var M=[["חולמים על","קפריסין · יוון"],["השירותים","מה אנחנו עושים"],["השראה","החתונות שלנו"],["מעבר לים","למה בחו״ל"],["אינסטגרם","הצטרפו אלינו"],["נדבר","צרו קשר"]];
+document.querySelectorAll('#PAGES_CONTAINER .wixui-rich-text, #SITE_FOOTER .wixui-rich-text').forEach(function(e){var h=e.querySelector('h1,h2,h3');if(!h)return;var t=h.textContent;
+for(var i=0;i<M.length;i++){if(t.indexOf(M[i][0])>=0&&!e.querySelector('.kv-eyebrow')){if(h.tagName=='H3'&&M[i][0]!='אינסטגרם')return;var p=document.createElement('p');p.className='kv-eyebrow';p.textContent=M[i][1];h.parentNode.insertBefore(p,h);M.splice(i,1);return}}});})();'''),
 ]
 
 def css(v):
@@ -92,7 +107,7 @@ def css(v):
     fd = v.get('footdark') or v.get('dark')
     hf = f"'{v['hf']}',serif" if 'Heebo' not in v['hf'] and 'Rubik' not in v['hf'] else f"'{v['hf']}',sans-serif"
     up = 'letter-spacing:.06em;' if v.get('up') else ''
-    return ff + f"""
+    return ff + v.get('extra', '') + f"""
 :root{{--kv-bg:{v['bg']};--kv-text:{v['text']};--kv-head:{v['head']};--kv-acc:{v['accent']}}}
 html,body,#SITE_CONTAINER,#site-root,#masterPage{{background:{v['bg']}!important}}
 #PAGES_CONTAINER [data-testid=colorUnderlay],#site-root>div>[data-testid=colorUnderlay]{{background:{v['bg']}!important}}
@@ -158,7 +173,7 @@ def build():
             # this page's own device switch: index -> v01 / v01.m
             h = re.sub(r'<title>[^<]*</title>', f'<title>KAI Events · מוקאפ {i:02d} · {v["he"]}</title>', h, count=1)
             h = h.replace('</head>', f'<style id="kv-theme">{boost(css(v))}</style>\n</head>', 1)
-            h = h.replace('</body>', JS % ('true' if v.get('dark') else 'false') + BADGE % (i, v['he']) + '</body>', 1)
+            h = h.replace('</body>', JS % ('true' if v.get('dark') else 'false') + ('<script>' + v['js'] + '</script>' if v.get('js') else '') + BADGE % (i, v['he']) + '</body>', 1)
             open(os.path.join(CL, name + suf + '.html'), 'w', encoding='utf-8').write(h)
     json.dump([{k: v[k] for k in ('slug', 'he', 'en', 'd', 'bg', 'accent', 'head', 'hf', 'bf')} for v in V],
               open(os.path.join(ROOT, 'src', 'variants.json'), 'w'), ensure_ascii=False)
