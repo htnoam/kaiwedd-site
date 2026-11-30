@@ -265,7 +265,8 @@ if(t)location.replace(t+location.search+location.hash);})();</script>
 /* P1-3 / P2-3 caption sizes on the 320px phone layout (≈ ×1.2 on a real phone) */
 .info-element-title, .info-element-title *{font-size:16px!important;line-height:1.25!important}
 .info-element-description, .info-element-description *{font-size:13px!important}
-</style><link rel="stylesheet" href="css/44f77d0e60bb.css"></head>
+</style><link rel="stylesheet" href="css/44f77d0e60bb.css"><link rel="stylesheet" href="css/58f45e9847f2.css">
+</head>
 <body class="device-mobile-optimized" style="--scrollbar-width: 20px;">
 
 <link rel="modulepreload" crossorigin="" href="https://fpnjvu-c5ea78abc3cf09b1-danielad37.wix-host.com/_wix_b7f9eedd-embedded-scripts/setupContext-DcZmzUDt.js">
@@ -491,7 +492,16 @@ document.querySelectorAll('a[href*="instagram.com"]').forEach(function(a){if(!a.
 /* P2-3 no text below 12px on the 320px phone layout (14px+ on a real phone) */
 if(MOBP){document.querySelectorAll('#SITE_CONTAINER span,#SITE_CONTAINER p,#SITE_CONTAINER a,#SITE_CONTAINER h1,#SITE_CONTAINER h2,#SITE_CONTAINER h3,#SITE_CONTAINER h4').forEach(function(e){
  if(e.closest('#QUICK_ACTION_BAR'))return;var s=parseFloat(getComputedStyle(e).fontSize);if(s&&s<12)e.style.setProperty('font-size','12px','important')})}
-})();</script><script>(function(){
+})();</script><script>(function(){function go(){var dk=false;document.querySelectorAll('.wixui-rich-text *').forEach(function(e){var c=getComputedStyle(e).color,s=parseFloat(getComputedStyle(e).fontSize);
+if(c=='rgb(96, 94, 94)'||c=='rgb(0, 0, 0)'||c=='rgb(40, 38, 38)')e.style.setProperty('color','var(--kv-text)','important');
+else if(c=='rgb(47, 46, 46)')e.style.setProperty('color','var(--kv-head)','important');
+else if(dk&&(c=='rgb(26, 45, 243)'||c=='rgb(0, 0, 238)'))e.style.setProperty('color','var(--kv-acc)','important');
+if(s>=22&&e.closest('.wixui-rich-text')&&!e.closest('#comp-m2lwb6yi'))e.setAttribute('data-kv','h')});}
+if(document.readyState=='loading')document.addEventListener('DOMContentLoaded',go);else go();})();</script><script>(function(){var P=location.pathname.split('/').pop().replace(/\.(m\.)?html$/,'').replace(/\.m$/,'');var EB={'cyprus-hotels':'יעדים · קפריסין','greece':'יעדים · יוון','galleries':'גלריה','copy-of-kaminos':'המלונות שלנו'};var eb=EB[P]||(/^hotel/.test(P)?'המלונות שלנו':/^album/.test(P)?'מהחתונות שלנו':'');
+if(eb){var h1=document.querySelector('#PAGES_CONTAINER .wixui-rich-text h1');if(h1&&!h1.parentNode.querySelector('.kv-eyebrow')){var q=document.createElement('p');q.className='kv-eyebrow';q.textContent=eb;h1.parentNode.insertBefore(q,h1);}}
+var M=[["חולמים על","קפריסין · יוון"],["השירותים","מה אנחנו עושים"],["השראה","החתונות שלנו"],["מעבר לים","למה בחו״ל"],["אינסטגרם","הצטרפו אלינו"],["נדבר","צרו קשר"]];
+document.querySelectorAll('#PAGES_CONTAINER .wixui-rich-text, #SITE_FOOTER .wixui-rich-text').forEach(function(e){var h=e.querySelector('h1,h2,h3');if(!h)return;var t=h.textContent;
+for(var i=0;i<M.length;i++){if(t.indexOf(M[i][0])>=0&&!e.querySelector('.kv-eyebrow')){if(h.tagName=='H3'&&M[i][0]!='אינסטגרם')return;var p=document.createElement('p');p.className='kv-eyebrow';p.textContent=M[i][1];h.parentNode.insertBefore(p,h);M.splice(i,1);return}}});})();</script><script>(function(){
 var q=function(s,r){return (r||document).querySelector(s)},qa=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 function go(a){var t=a.getAttribute('data-anchor');if(!t)return false;
  if(t==='SCROLL_TO_TOP'){scrollTo({top:0,behavior:'smooth'});return true}

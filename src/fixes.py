@@ -197,5 +197,7 @@ def apply(h, page, mobile, root):
     h = h.replace('</body>', JS_ALL + '</body>', 1)
     import ds
     h = ds.apply(h, page + ('.m' if mobile else '') + '.html', mobile)
+    import theme
+    h = theme.apply(h, page, mobile)
     h = _externalize_css(h, root)
     return h

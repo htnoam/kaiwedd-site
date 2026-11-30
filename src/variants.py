@@ -94,8 +94,11 @@ V = [
 #PAGES_CONTAINER wow-image img,#PAGES_CONTAINER .wixui-image img{border-radius:8px}
 .gallery-item-container,.gallery-item-wrapper{border-radius:8px!important;overflow:hidden!important}
 #comp-m33ec63n2 [data-testid=colorUnderlay],#comp-m33ec63y2 [data-testid=colorUnderlay]{border-radius:8px}
-#SITE_HEADER{box-shadow:none!important;border-bottom:1px solid #eee6d8}''',
-      js='''(function(){var M=[["חולמים על","קפריסין · יוון"],["השירותים","מה אנחנו עושים"],["השראה","החתונות שלנו"],["מעבר לים","למה בחו״ל"],["אינסטגרם","הצטרפו אלינו"],["נדבר","צרו קשר"]];
+#SITE_HEADER{box-shadow:none!important;border-bottom:1px solid #eee6d8}
+@media (max-width:767px){html body #SITE_CONTAINER #comp-m2lwb6yi,html body #SITE_CONTAINER #comp-m2lwb6yi *{letter-spacing:.04em!important;font-size:19px!important}}''',
+      js='''(function(){var P=location.pathname.split('/').pop().replace(/\\.(m\\.)?html$/,'').replace(/\\.m$/,'');var EB={'cyprus-hotels':'יעדים · קפריסין','greece':'יעדים · יוון','galleries':'גלריה','copy-of-kaminos':'המלונות שלנו'};var eb=EB[P]||(/^hotel/.test(P)?'המלונות שלנו':/^album/.test(P)?'מהחתונות שלנו':'');
+if(eb){var h1=document.querySelector('#PAGES_CONTAINER .wixui-rich-text h1');if(h1&&!h1.parentNode.querySelector('.kv-eyebrow')){var q=document.createElement('p');q.className='kv-eyebrow';q.textContent=eb;h1.parentNode.insertBefore(q,h1);}}
+var M=[["חולמים על","קפריסין · יוון"],["השירותים","מה אנחנו עושים"],["השראה","החתונות שלנו"],["מעבר לים","למה בחו״ל"],["אינסטגרם","הצטרפו אלינו"],["נדבר","צרו קשר"]];
 document.querySelectorAll('#PAGES_CONTAINER .wixui-rich-text, #SITE_FOOTER .wixui-rich-text').forEach(function(e){var h=e.querySelector('h1,h2,h3');if(!h)return;var t=h.textContent;
 for(var i=0;i<M.length;i++){if(t.indexOf(M[i][0])>=0&&!e.querySelector('.kv-eyebrow')){if(h.tagName=='H3'&&M[i][0]!='אינסטגרם')return;var p=document.createElement('p');p.className='kv-eyebrow';p.textContent=M[i][1];h.parentNode.insertBefore(p,h);M.splice(i,1);return}}});})();'''),
 ]
@@ -112,7 +115,7 @@ CH_CSS = """
 .kv-hero .eb{font:500 14px/1.4 Assistant,sans-serif;letter-spacing:.34em;color:#f0e2c6}
 .kv-hero h2{font:300 clamp(34px,5.4vw,64px)/1.15 'Frank Ruhl Libre',serif;margin:14px 0 30px;color:#fff;letter-spacing:.01em}
 .kv-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.kv-btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 32px;border-radius:40px;font:500 16px/1 Assistant,sans-serif;letter-spacing:.04em;text-decoration:none;border:1px solid #ceae7d;background:#ceae7d;color:#fff;cursor:pointer}
+.kv-btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 26px;border-radius:40px;font:500 15px/1 Assistant,sans-serif;letter-spacing:.04em;text-decoration:none;border:1px solid #ceae7d;background:#ceae7d;color:#fff;cursor:pointer}
 .kv-btn.o{background:transparent;border-color:#fff;color:#fff}
 .kv-btn.o.d{border-color:#424242;color:#424242}
 .kv-sec{direction:rtl;padding:80px 20px;text-align:center;font-family:Assistant,sans-serif;color:#5a5650}
@@ -137,8 +140,8 @@ CH_CSS = """
 .kv-about p{font-size:17px;line-height:1.7;margin:0 0 16px}
 @media (max-width:767px){
  #comp-m33cpzxu4{height:78vh!important;min-height:480px!important}
- .kv-hero .in{padding-bottom:9vh}.kv-hero h2{font-size:28px;margin:10px 0 22px}.kv-btns{flex-direction:column;align-items:center}.kv-hero .eb{font-size:12px;letter-spacing:.26em}
- .kv-btn{height:44px;padding:0 24px;font-size:15px}
+ .kv-hero .in{padding-bottom:9vh}.kv-hero h2{font-size:24px;margin:10px 0 20px}.kv-hero .in{padding-left:16px;padding-right:16px}.kv-hero .kv-btns{flex-wrap:nowrap;gap:8px}.kv-hero .kv-btn{height:36px;padding:0 16px;font-size:13px;letter-spacing:.02em;white-space:nowrap}.kv-hero .eb{font-size:12px;letter-spacing:.26em}
+ .kv-btn{height:40px;padding:0 22px;font-size:14px}
  .kv-sec{padding:48px 20px}.kv-sec h2{font-size:24px}.kv-sec .lead{font-size:16px;margin-bottom:28px}
  .kv-dest,.kv-tst{grid-template-columns:1fr;gap:20px}
  .kv-dest img{aspect-ratio:4/3}
@@ -149,7 +152,7 @@ CH_CSS = """
 """ % dict(hero='https://static.wixstatic.com/media/cb7da2_45834e28b5594334966d3ea204ed52cf~mv2.jpg/v1/fill/w_1920,h_1280,al_c,q_85,enc_auto/cb7da2_45834e28b5594334966d3ea204ed52cf.jpg', about='')
 
 WA = 'https://wa.me/972528344374'
-CH_HERO = '<div class="kv-hero"><div class="in"><div class="eb">חתונות יעד · קפריסין · יוון</div><h2>החתונה שחלמתם עליה,<br>מתוכננת עד הפרט האחרון</h2><div class="kv-btns"><a class="kv-btn" href="#comp-m35t6h80" data-kv-go>לתיאום שיחת היכרות</a><a class="kv-btn o" href="' + WA + '" target="_blank" rel="noopener">שלחו הודעה בוואטסאפ</a></div></div></div>'
+CH_HERO = '<div class="kv-hero"><div class="in"><div class="eb">חתונות יעד · קפריסין · יוון</div><h2>החתונה שחלמתם עליה,<br>מתוכננת עד הפרט האחרון</h2><div class="kv-btns"><a class="kv-btn" href="#comp-m35t6h80" data-kv-go>לתיאום שיחת היכרות</a><a class="kv-btn o" href="' + WA + '" target="_blank" rel="noopener">וואטסאפ</a></div></div></div>'
 CH_DEST = ('<section class="kv-sec"><div class="eb">היעדים שלנו</div><h2>איפה נחגוג?</h2><p class="lead">מלונות ואחוזות שבחרנו בקפידה בשני היעדים האהובים עלינו, עם צוות מקומי שמכיר כל פינה.</p>'
   '<div class="kv-dest"><a href="cyprus-hotels"><img loading="lazy" src="' + 'https://static.wixstatic.com/media/cb7da2_f585b28fca68427a8c066f501e24b3b3~mv2.jpg/v1/fill/w_840,h_1050,al_c,q_85,enc_auto/cb7da2_92443caef7614496934e9282ef4a0c64.jpg' + '" alt="חתונה בקפריסין"><span class="pill">קפריסין</span><p>חופים, צוקים ושקיעות, שעה טיסה מהבית.</p></a>'
   '<a href="greece"><img loading="lazy" src="' + 'https://static.wixstatic.com/media/cb7da2_55412f6fe9f64aad83b9d7ad181b1483~mv2.jpg/v1/fill/w_840,h_1050,al_c,q_85,enc_auto/cb7da2_55412f6fe9f64aad83b9d7ad181b1483.jpg' + '" alt="חתונה ביוון"><span class="pill">יוון</span><p>איים, כפרים לבנים ומים בצבע טורקיז.</p></a></div></section>')
@@ -226,21 +229,25 @@ def boost(c):
         out.append(line)
     return '\n'.join(out)
 
+def inject_home(h):
+    h = h.replace('</head>', '<style id="kv-layout">' + CH_CSS + '</style></head>', 1)
+    h = re.sub(r'(<section[^>]*id="comp-m33cpzxu4"[^>]*>)', lambda m: m.group(1) + CH_HERO, h, count=1)
+    h = re.sub(r'(<section[^>]*id="comp-m33ec62i")', lambda m: CH_DEST + m.group(1), h, count=1)
+    h = re.sub(r'(<section[^>]*id="comp-m33cq0085")', lambda m: CH_TST + CH_ABOUT + m.group(1), h, count=1)
+    return h.replace('</body>', '<script>' + CH_JS + '</script></body>', 1)
+
+
 def build():
     for i, v in enumerate(V, 1):
         for src, suf in (('index.html', ''), ('index.m.html', '.m')):
-            h = open(os.path.join(CL, src), encoding='utf-8').read()
+            h = open(os.path.join(ROOT, 'src', 'cache', src), encoding='utf-8').read()
             name = f'v{i:02d}-{v["slug"]}'
             # this page's own device switch: index -> v01 / v01.m
             h = re.sub(r'<title>[^<]*</title>', f'<title>KAI Events · מוקאפ {i:02d} · {v["he"]}</title>', h, count=1)
             h = h.replace('</head>', f'<style id="kv-theme">{boost(css(v))}</style>\n</head>', 1)
             h = h.replace('</body>', JS % ('true' if v.get('dark') else 'false') + ('<script>' + v['js'] + '</script>' if v.get('js') else '') + BADGE % (i, v['he']) + '</body>', 1)
             if v.get('layout'):
-                h = h.replace('</head>', '<style id="kv-layout">' + CH_CSS + '</style></head>', 1)
-                h = re.sub(r'(<section[^>]*id="comp-m33cpzxu4"[^>]*>)', lambda m: m.group(1) + CH_HERO, h, count=1)
-                h = re.sub(r'(<section[^>]*id="comp-m33ec62i")', lambda m: CH_DEST + m.group(1), h, count=1)
-                h = re.sub(r'(<section[^>]*id="comp-m33cq0085")', lambda m: CH_TST + CH_ABOUT + m.group(1), h, count=1)
-                h = h.replace('</body>', '<script>' + CH_JS + '</script></body>', 1)
+                h = inject_home(h)
             open(os.path.join(CL, name + suf + '.html'), 'w', encoding='utf-8').write(h)
     json.dump([{k: v[k] for k in ('slug', 'he', 'en', 'd', 'bg', 'accent', 'head', 'hf', 'bf')} for v in V],
               open(os.path.join(ROOT, 'src', 'variants.json'), 'w'), ensure_ascii=False)

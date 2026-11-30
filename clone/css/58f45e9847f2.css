@@ -1,0 +1,49 @@
+@font-face{font-family:'Frank Ruhl Libre';font-weight:300;font-display:swap;src:url(fonts/frank-ruhl-libre-hebrew-300-normal.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Frank Ruhl Libre';font-weight:300;font-display:swap;src:url(fonts/frank-ruhl-libre-latin-300-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:'Frank Ruhl Libre';font-weight:400;font-display:swap;src:url(fonts/frank-ruhl-libre-hebrew-400-normal.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Frank Ruhl Libre';font-weight:400;font-display:swap;src:url(fonts/frank-ruhl-libre-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:'Frank Ruhl Libre';font-weight:500;font-display:swap;src:url(fonts/frank-ruhl-libre-hebrew-500-normal.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Frank Ruhl Libre';font-weight:500;font-display:swap;src:url(fonts/frank-ruhl-libre-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:'Assistant';font-weight:300;font-display:swap;src:url(fonts/assistant-hebrew-300-normal.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Assistant';font-weight:300;font-display:swap;src:url(fonts/assistant-latin-300-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:'Assistant';font-weight:400;font-display:swap;src:url(fonts/assistant-hebrew-400-normal.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Assistant';font-weight:400;font-display:swap;src:url(fonts/assistant-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:'Assistant';font-weight:500;font-display:swap;src:url(fonts/assistant-hebrew-500-normal.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Assistant';font-weight:500;font-display:swap;src:url(fonts/assistant-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:'Cormorant Garamond';font-weight:300;font-display:swap;src:url(fonts/cormorant-garamond-latin-300-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:'Cormorant Garamond';font-weight:400;font-display:swap;src:url(fonts/cormorant-garamond-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:'Cormorant Garamond';font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC}.kv-eyebrow{display:block;margin:0 0 10px!important;text-align:center!important}
+html #SITE_CONTAINER .kv-eyebrow,html #SITE_CONTAINER .kv-eyebrow *{font-family:Assistant,sans-serif!important;font-size:14px!important;letter-spacing:.32em!important;color:#ceae7d!important;font-weight:500!important;line-height:1.4!important}
+@media (max-width:767px){.kv-eyebrow,.kv-eyebrow *{font-size:12px!important;letter-spacing:.24em!important}}
+#PAGES_CONTAINER wow-image img,#PAGES_CONTAINER .wixui-image img{border-radius:8px}
+.gallery-item-container,.gallery-item-wrapper{border-radius:8px!important;overflow:hidden!important}
+#comp-m33ec63n2 [data-testid=colorUnderlay],#comp-m33ec63y2 [data-testid=colorUnderlay]{border-radius:8px}
+#SITE_HEADER{box-shadow:none!important;border-bottom:1px solid #eee6d8}
+@media (max-width:767px){html body #SITE_CONTAINER #comp-m2lwb6yi,html body #SITE_CONTAINER #comp-m2lwb6yi *{letter-spacing:.04em!important;font-size:19px!important}}
+:root{--kv-bg:#ffffff;--kv-text:#5a5650;--kv-head:#424242;--kv-acc:#ceae7d}
+html,body,#SITE_CONTAINER,#site-root,#masterPage{background:#ffffff!important}
+#PAGES_CONTAINER [data-testid=colorUnderlay],#site-root>div>[data-testid=colorUnderlay]{background:#ffffff!important}
+#comp-m33ec63n2 [data-testid=colorUnderlay],#comp-m33ec63y2 [data-testid=colorUnderlay],[data-kv-alt] [data-testid=colorUnderlay]{background:#f0ede4!important}
+#comp-l765io40 [data-testid=colorUnderlay],#SITE_FOOTER [data-testid=colorUnderlay]{background:#f0ede4!important}
+#SITE_HEADER [data-testid=colorUnderlay],#SITE_HEADER nav{background:#ffffff!important}
+#SITE_HEADER{box-shadow:0 1px 0 #d9cfbe!important}
+html #SITE_CONTAINER #SITE_HEADER .wixui-horizontal-menu__item-label,html #SITE_CONTAINER #SITE_HEADER .wixui-horizontal-menu__item *{color:#424242!important;font-family:'Assistant',sans-serif!important}
+#SITE_HEADER [aria-current=page],#SITE_HEADER .wixui-horizontal-menu__item [data-selected]{border-color:#ceae7d!important}
+html #SITE_CONTAINER #comp-m2lwb6yi,html #SITE_CONTAINER #comp-m2lwb6yi *{font-family:'Cormorant Garamond',serif!important;letter-spacing:.22em!important;color:#424242!important;font-weight:400!important}
+html #SITE_CONTAINER :is(p,html #SITE_CONTAINER span,html #SITE_CONTAINER a,html #SITE_CONTAINER li,html #SITE_CONTAINER button,html #SITE_CONTAINER label,html #SITE_CONTAINER input,html #SITE_CONTAINER textarea,html #SITE_CONTAINER div){font-family:'Assistant',sans-serif!important}
+html #SITE_CONTAINER :is(b,html #SITE_CONTAINER strong){font-family:'Assistant',sans-serif!important;font-weight:500!important}
+@media (max-width:767px){html #SITE_CONTAINER #comp-m2lwb6yi *{letter-spacing:.04em!important}}
+html #SITE_CONTAINER .wixui-rich-text,html #SITE_CONTAINER .wixui-rich-text *{font-family:'Assistant',sans-serif!important;font-weight:300}
+html #SITE_CONTAINER .wixui-rich-text [data-kv=h],html #SITE_CONTAINER .wixui-rich-text [data-kv=h] *,html #SITE_CONTAINER .wixui-rich-text h1,html #SITE_CONTAINER .wixui-rich-text h2,html #SITE_CONTAINER .wixui-rich-text h3,html #SITE_CONTAINER .wixui-rich-text h1 *,html #SITE_CONTAINER .wixui-rich-text h2 *,html #SITE_CONTAINER .wixui-rich-text h3 *{font-family:'Frank Ruhl Libre',serif!important;font-weight:300!important;}
+html #SITE_CONTAINER #comp-m2lwb6yi .wixui-rich-text *{font-family:'Cormorant Garamond',serif!important}
+#comp-m2lwb6yi,#comp-m2lwb6yi a{background:transparent!important;border:0!important}
+#comp-m35xug77 button[data-testid=buttonElement],#comp-l6nizfe21 button[data-testid=buttonElement],.wixui-button,#SITE_HEADER a[class*=StylableButton],a[class*=StylableButton]:not(#comp-m2lwb6yi a){background:#ceae7d!important;border-radius:40px!important;border:0!important;}
+html #SITE_CONTAINER .wixui-button *,html #SITE_CONTAINER a[class*=StylableButton] *{color:#ffffff!important;font-family:'Assistant',sans-serif!important;letter-spacing:.06em}
+html #SITE_CONTAINER .wixui-text-input__input,html #SITE_CONTAINER .wixui-text-box__input{border-color:#d9cfbe!important;color:#5a5650!important;font-family:'Assistant',sans-serif!important;border-radius:20px!important;background:transparent!important}
+input::placeholder,textarea::placeholder{color:#5a5650!important;opacity:.8}
+.wixui-horizontal-line{border-color:#d9cfbe!important}
+.gallery-item-hover.item-overlay-regular{background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,0) 60%)!important}
+html #SITE_CONTAINER .info-element-title *,html #SITE_CONTAINER .info-element-description *{font-family:'Assistant',sans-serif!important}
+html #SITE_CONTAINER .info-element-title *{font-family:'Frank Ruhl Libre',serif!important;letter-spacing:.08em}
+
+#SITE_HEADER [data-testid=hamburger-open-button] *,#MENU_AS_CONTAINER_TOGGLE *{stroke:#424242}

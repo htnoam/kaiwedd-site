@@ -127,7 +127,7 @@ def layout_css(fname, mob):
                 if label:
                     rules[1] = f'margin-top:-{40 if not mob else 28}px!important'
                     rules += ['justify-self:center!important', 'margin-left:0!important', 'margin-right:0!important',
-                              f'width:calc(100% - {64 if not mob else 48}px)!important', 'left:0!important', 'z-index:2']
+                              f'width:calc(100% - {120 if not mob else 64}px)!important', 'left:0!important', 'z-index:2']
                 elif len(r['items']) == 1:
                     text = role in ('h', 'p', 'lead', 'link')
                     if card:
@@ -155,10 +155,11 @@ def layout_css(fname, mob):
                     if lvl == 'h1' and tblock and c['gw'] < 600:
                         out.append(f'#{cid} h1,#{cid} h1 *{{font-size:{22 if not mob else 18}px!important;font-family:raleway,sans-serif!important;letter-spacing:.12em!important;text-align:center!important}}')
                     if it['role'].startswith('box'):
-                        out.append(f'#{cid}{{width:{"calc(100% - " + ("64" if not mob else "48") + "px)" if label else "auto"}!important}}#{cid} [data-mesh-id$="inlineContent-gridContainer"] > [id],#{cid} [data-mesh-id$="inlineContent-gridContainer"] > interact-element > [id]'
+                        out.append(f'#{cid}{{width:{"calc(100% - " + ("120" if not mob else "64") + "px)" if label else "auto"}!important}}#{cid} [data-mesh-id$="inlineContent-gridContainer"] > [id],#{cid} [data-mesh-id$="inlineContent-gridContainer"] > interact-element > [id]'
                                    f'{{margin-left:0!important;margin-right:0!important;width:100%!important;justify-self:stretch!important;left:0!important}}' +
-                                   (f'#{cid} [data-mesh-id$="inlineContent-gridContainer"]{{min-height:0!important;padding:{"20px 24px" if not mob else "14px 16px"}!important;box-sizing:border-box}}'
-                                   f'#{cid} :is(h1,h2,h3,h4,h5,h6),#{cid} :is(h1,h2,h3,h4,h5,h6) *{{text-align:center!important;color:#fff!important}}' if label else f'#{cid} [data-mesh-id$="inlineContent-gridContainer"]{{min-height:0!important}}'))
+                                   (f'#{cid} [data-mesh-id$="inlineContent-gridContainer"]{{min-height:0!important;padding:{"14px 24px" if not mob else "10px 16px"}!important;box-sizing:border-box}}'
+                                   f'#{cid} :is(h1,h2,h3,h4,h5,h6),#{cid} :is(h1,h2,h3,h4,h5,h6) *{{text-align:center!important;color:#424242!important;letter-spacing:.06em!important}}'
+                                   f'#{cid} > [data-testid=container-bg],#{cid} [data-testid=colorUnderlay]{{background:#fff!important;border-radius:40px!important;box-shadow:0 6px 20px rgba(60,45,20,.12)!important;border:0!important}}' if label else f'#{cid} [data-mesh-id$="inlineContent-gridContainer"]{{min-height:0!important}}'))
                 elif role in ('p', 'lead', 'link'):
                     size = T['lead'] if role == 'lead' else T['link'] if role == 'link' else T['p']
                     long_txt = it['h'] > (440 if not mob else 640)
