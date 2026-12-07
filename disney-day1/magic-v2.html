@@ -263,6 +263,49 @@ header .bar i{box-shadow:none}
 @keyframes v2burst{to{transform:rotate(var(--a)) translateY(-20px);opacity:0}}
 .tabs button[aria-selected=true]:before{box-shadow:none;width:36px;height:3px}
 #v2Mini .v2MiniNext{background:#fffcf5;box-shadow:0 0 0 1px #efdcb4;font-weight:500}
+
+/* ===== MIDNIGHT — chosen direction: navy header, clean list, no icons ===== */
+header,html.v2-night header{background:#0F1E3D none;padding:calc(env(safe-area-inset-top,0px) + 30px) 22px 60px;color:#fff}
+header:before,html.v2-night header:before{content:'';position:absolute;z-index:0;inset:auto;right:-34px;top:calc(env(safe-area-inset-top,0px) + 8px);width:216px;height:216px;border-radius:50%;background:#1A2F5E;pointer-events:none}
+header:after,html.v2-night header:after{right:4px;bottom:-34px;width:160px;height:197px;filter:none;opacity:.95}
+header small,html.v2-night header small{color:#E7C873;letter-spacing:2px}
+header h1,html.v2-night header h1{color:#fff;font-size:30px;font-weight:700;text-shadow:none;margin-top:8px}
+header .hdSub{display:none}
+header .hdProgress{width:200px;margin-top:12px}
+header .bar,html.v2-night header .bar{height:4px;border:0;background:#2A3E6E;box-shadow:none}
+header .bar i{background:#E7C873}
+header #pct,html.v2-night header #pct{color:#fff;font-size:13px;font-weight:600}
+header #progress,html.v2-night header #progress{color:#AEB9D6;font-size:11.5px}
+header .hdLive,html.v2-night header .hdLive{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;flex-wrap:wrap;row-gap:2px}
+header .hdLive .liveTag,header .hdLive .v2LiveShort,header .hdLive .v2Sync{color:#DCE3F5}
+header .hdLive button{background:rgba(255,255,255,.92);box-shadow:none}
+header .hdLive .v2Sync{font-size:10.5px;white-space:nowrap;opacity:.9}
+#planView .nextcompact{margin-top:-40px;padding:14px 40px 14px 16px;min-height:0;border:0;border-radius:18px;background:#fff;box-shadow:0 12px 28px -14px rgba(15,30,61,.45)}
+.magicNextIcon{display:none}
+.magicNextTitle{font-size:11.5px;font-weight:500;color:#6B7491;margin:0 0 2px}
+#next{font-size:16px;font-weight:600;color:#14203D}
+#priorityCountdown{color:#8A5A12;font-size:11.5px}
+#planView .nextcompact:after{border-color:#6B7491;border-width:2px 2px 0 0;width:9px;height:9px}
+#list h2.planarea,#list h2.planarea[dir="rtl"]{display:block;width:auto;max-width:none;margin:24px 10px 8px;padding:0;background:none;box-shadow:none;border-radius:0;text-align:right;direction:rtl;font-size:12px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:var(--tx)}
+#list h2.planarea:before,#list h2.planarea:after{display:none}
+#list h2.planarea .v2Count{color:#9AA3BC;font-size:12px;font-weight:500;letter-spacing:0}
+#list h2.planarea.v2-complete .v2Count{color:#2E8B57}
+#list .rideArt{display:none}
+#list article.planrow{grid-template-columns:30px 46px minmax(0,1fr) 16px;column-gap:10px;gap:10px;min-height:52px}
+#list .plantime,#list article.planrow.priority:not(.done) .plantime{width:auto;padding:0;background:none;text-align:left;font-size:13.5px;font-weight:600;color:#0F1E3D;font-variant-numeric:tabular-nums}
+#list .planbody strong{font-size:15px;font-weight:500;color:#14203D}
+#list .plancheck input{border-color:#AEB6C8;border-radius:6px}
+#list .plancheck input:checked{background:#0F1E3D;border-color:#0F1E3D}
+#list .planmeta span.v2-fixed{background:none;padding:0;color:#8A5A12;box-shadow:none}
+#list .planmeta span.v2-fixed:before{display:none}
+#list .planmeta span.v2-note{background:none;padding:0;color:#6B7491}
+#list article.planrow.priority:not(.done){background:#FFFCF4}
+.v2Burst{display:none}
+#v2Mini .v2MiniNext:before{display:none}
+#v2Mini .v2MiniNext{background:#fff;box-shadow:0 0 0 1px #E3E7EF;padding-inline:12px 8px}
+.tabs{background:#0F1E3D;border-radius:0;box-shadow:none}
+.tabs button[aria-selected=true]{color:#E7C873}
+.tabs button[aria-selected=true]:before{background:#E7C873}
 </style><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><link rel="icon" type="image/png" href="./apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Disney Day"></head><body><div id="pullHint" role="status" aria-live="polite"></div><main><header><div class="headrow"><div><small>DISNEYLAND PARIS · 07 DEC 2026 · DEMO</small><h1>היום שלנו בדיסני</h1><p class="hdSub">7 בדצמבר · תצוגת הדגמה</p></div></div><div class="hdProgress"><div class="bar"><i id="bar"></i></div><b id="pct" aria-hidden="true"></b></div><p id="progress"></p><div class="hdLive livecompact"><span id="liveDot" class="liveDot"></span><span class="liveTag">LIVE</span><p id="liveStatus" role="status">ממתין לנתונים…</p><button id="refreshLive" aria-label="רענון נתונים"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button><button id="settingsToggle" aria-label="הגדרות" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></header><section id="settingsPanel" class="panel settings" hidden><div class="flex"><label for="arrival">שעת כניסה לפארק</label><input id="arrival" type="time" value="10:00"><button id="apply">עדכון מסלול</button><button id="now">נכנסנו עכשיו</button></div><p class="notice">שעון פריז. המתקנים גמישים; המופעים והתורים הווירטואליים נשארים בשעות היעד. אם אין זמן, משימות מסומנות כ״לפי זמן״. יש לאמת שעות באפליקציה הרשמית.</p></section><nav class="tabs" aria-label="ניווט תחתון"><button id="tabPlan" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="15" height="17" rx="2"/><path d="M9 3v3m7-3v3M5 9h15m-11 6 2 2 5-5"/></svg><span>המסלול</span></button><button id="tabWait" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg><span>תורים</span></button><button id="tabShows" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.7L21 10l-4.5 4.3 1 6.2-5.5-3-5.5 3 1-6.2L3 10l6.3-1.3z"/></svg><span>מופעים</span></button><button id="tabSecrets" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c0 6-3 9-9 9 6 0 9 3 9 9 0-6 3-9 9-9-6 0-9-3-9-9ZM20 2v5m-2.5-2.5h5M4 17v5m-2.5-2.5h5"/></svg><span>סודות</span></button><button id="tabFood" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v6a3 3 0 0 0 6 0V3M7 3v18M18 3c-3 3-4 6-4 10h5M19 3v18"/></svg><span>אוכל</span></button></nav><div id="planView"><section class="panel nextcompact"><div class="magicNextIcon" aria-hidden="true">✦</div><div class="magicNextTitle">המסלול שלי</div><div class="next" id="next"></div><div id="priorityCountdown" hidden></div><p id="recommend"></p></section><div class="flex filters"><button data-filter="all" class="active">הכל</button><button data-filter="open">פתוחות</button><button data-filter="fixed">מופעים והתראות</button></div><div id="list"></div></div><section id="waitView" class="panel" hidden><div class="flex"><h2 style="margin:0;flex:1">כל המתקנים בפארק</h2><button id="waitRefresh">רענון</button></div><p id="waitStatus" class="notice" role="status">ממתין לנתונים…</p><p class="notice">Disneyland Park · מיון מהתור הקצר לארוך. מתקנים ללא זמן ידוע או סגורים מופיעים בסוף.</p><label for="areaFilter" class="notice">סינון לפי אזור</label><select id="areaFilter" class="areaSelect"><option value="">כל האזורים</option><option>Main Street</option><option>Fantasyland</option><option>Discoveryland</option><option>Frontierland</option><option>Adventureland</option><option>הטירה</option><option>אזור לא ידוע</option></select><div id="waitRows"></div><p class="notice">מקור: ThemeParks.wiki, לא מקור רשמי. <a href="https://www.disneylandparis.com/en-gb/mobile-app/">בדיקה באפליקציית דיסני</a></p></section><section id="showsView" class="panel" hidden><h2 style="margin:0 0 8px">שעות מופעים זמינות</h2><div class="showfilters" aria-label="סינון מופעים"><button data-showfilter="all" class="active">הכל</button><button data-showfilter="show">מופעים</button><button data-showfilter="meet">דמויות</button></div><div id="showList"></div><p class="notice">שעות ממקור צד שלישי. יש לאמת באפליקציה הרשמית.</p></section><section id="foodView" hidden>
 
 <div id="foodHome"><div class="foodactions"><button id="gfHub">🌾 מרכז צליאק</button><button id="gfStaff">FR · הצג לצוות</button></div><input id="foodSearch" type="search" placeholder="חיפוש מסעדה או אזור…" aria-label="חיפוש מסעדה"><div class="foodfilters"><button data-foodfilter="all" aria-pressed="true">הכל</button><button data-foodfilter="reported" aria-pressed="false">מידע ללא גלוטן</button><button data-foodfilter="quick" aria-pressed="false">שירות מהיר</button><button data-foodfilter="fav" aria-pressed="false">♡ מועדפים</button></div><div id="foodRows"></div><p class="notice">רשימת מסעדות נבחרות ב־Disneyland Park. מחיר משוער; שעות ומלאי אינם בזמן אמת.</p></div>
@@ -385,5 +428,52 @@ if(document.readyState==='complete')setTimeout(openAtNow,350);else addEventListe
 /* 7. offline: cache this trial page and its graphics (scope limited to magic-v2*) */
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./magic-v2-sw.js',{scope:'./magic-v2'}).catch(()=>{});
 sync();
+})();
+</script><script id="magic-v2-sync">
+/* ===== Family sync: shares route ticks, arrival time, food favourites and secrets between phones ===== */
+(()=>{'use strict';
+const API='https://icqwbbmscoednenpielh.supabase.co/rest/v1/rpc/';
+const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImljcXdiYm1zY29lZG5lbnBpZWxoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQyMDY3MTMsImV4cCI6MjEwOTc4MjcxM30.ZWXEnYa61bZgiYXEHETDIULZ9hplkKLxpgu7eJgkEy8';
+const PARTS={plan:'disney-day1-magic-preview',food:'disney-food-fav-magic-preview',secrets:'disney-secrets-magic-preview'};
+const PART_OF=Object.fromEntries(Object.entries(PARTS).map(([p,k])=>[k,p]));
+const ls=window.localStorage,origSet=Storage.prototype.setItem;
+const lget=(k,d)=>{try{const v=JSON.parse(ls.getItem(k));return v==null?d:v}catch(_){return d}};
+const lput=(k,v)=>{try{origSet.call(ls,k,JSON.stringify(v))}catch(_){}};
+const code=(()=>{const q=new URLSearchParams(location.search).get('family');if(q&&q.length>=16){lput('v2-family-code',q);return q}return lget('v2-family-code',null)||'salach-dlp-2026-family-q8v3n7k2x5'})();
+const isObj=o=>o&&typeof o==='object'&&!Array.isArray(o);
+function merge(a,b){if(!isObj(b))return b;const r=isObj(a)?{...a}:{};for(const k in b){if(b[k]===null)delete r[k];else if(isObj(b[k]))r[k]=merge(r[k],b[k]);else r[k]=b[k]}return r}
+function diff(a,b){const r={};a=isObj(a)?a:{};b=isObj(b)?b:{};for(const k in b){if(isObj(b[k])&&isObj(a[k])){const d=diff(a[k],b[k]);if(Object.keys(d).length)r[k]=d}else if(JSON.stringify(a[k])!==JSON.stringify(b[k]))r[k]=b[k]}for(const k in a)if(!(k in b))r[k]=null;return r}
+const empty=o=>!o||!Object.keys(o).length;
+let base=lget('v2-sync-base',null),ver=lget('v2-sync-ver',0),pending=lget('v2-sync-pending',{}),inflight=false,applying=false,lastOk=0,failures=0;
+const savePending=()=>lput('v2-sync-pending',pending);
+function localDoc(){return{plan:lget(PARTS.plan,{done:{},arrival:'10:00'}),food:lget(PARTS.food,{}),secrets:lget(PARTS.secrets,{})}}
+Storage.prototype.setItem=function(k,v){origSet.call(this,k,v);if(this!==ls||applying||!base)return;const part=PART_OF[k];if(!part)return;let obj;try{obj=JSON.parse(v)}catch(_){return}
+ const known=merge(base[part]||{},pending[part]||{});const d=diff(known,obj);if(empty(d))return;pending=merge(pending,{[part]:d});savePending();flushSoon()};
+async function rpc(fn,body){const r=await fetch(API+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify(body),cache:'no-store'});if(!r.ok)throw new Error('sync '+r.status);return r.json()}
+function apply(doc,v){if(v<=ver&&base)return;base=doc||{};ver=v;lput('v2-sync-base',base);lput('v2-sync-ver',ver);
+ const want=merge(base,pending),have=localDoc();applying=true;try{
+  if(want.plan&&JSON.stringify(want.plan)!==JSON.stringify(have.plan)){const p={done:{},arrival:'10:00',...want.plan};lput(PARTS.plan,p);try{state=p;const a=document.getElementById('arrival');if(a)a.value=state.arrival;render()}catch(_){}}
+  if(JSON.stringify(want.food||{})!==JSON.stringify(have.food)){lput(PARTS.food,want.food||{});try{foodFav=want.food||{};if(!document.getElementById('foodView').hidden&&foodScreen==='home')renderFood()}catch(_){}}
+  if(JSON.stringify(want.secrets||{})!==JSON.stringify(have.secrets)){lput(PARTS.secrets,want.secrets||{});try{secretDone=want.secrets||{};if(!document.getElementById('secretsView').hidden)renderSecrets()}catch(_){}}
+ }finally{applying=false}}
+let flushTimer=null;const flushSoon=(ms=250)=>{clearTimeout(flushTimer);flushTimer=setTimeout(flush,ms)};
+async function flush(){if(inflight||empty(pending)||!base)return;inflight=true;const sending=pending;pending={};savePending();
+ try{const r=await rpc('disney_sync_merge',{p_code:code,p_patch:sending});ok();apply(r.doc,r.ver)}
+ catch(_){pending=merge(sending,pending);savePending();fail()}finally{inflight=false;if(!empty(pending))flushSoon(failures?Math.min(30000,2000*failures):250);status()}}
+async function pull(){if(inflight||document.hidden)return;try{const r=await rpc('disney_sync_get',{p_code:code});ok();
+ if(!base){
+   const local=localDoc(),add={};
+   if(r.ver===0){Object.assign(add,local)}else{for(const p of ['plan','food','secrets']){const src=p==='plan'?(local.plan.done||{}):local[p],srv=p==='plan'?((r.doc.plan||{}).done||{}):(r.doc[p]||{});const extra={};for(const k in src)if(src[k]===true&&srv[k]!==true)extra[k]=true;if(!empty(extra))add[p]=p==='plan'?{done:extra}:extra}}
+   base={};ver=-1;if(!empty(add)){pending=merge(add,pending);savePending()}apply(r.doc,r.ver);flushSoon(0)}
+ else apply(r.doc,r.ver)}catch(_){fail()}status()}
+function ok(){lastOk=Date.now();failures=0}
+function fail(){failures++}
+const el=document.createElement('span');el.className='v2Sync';el.setAttribute('role','status');
+const live=document.querySelector('header .hdLive .v2LiveShort')||document.getElementById('liveStatus');live.after(el);
+function status(){const fresh=Date.now()-lastOk<20000;el.textContent=!empty(pending)?'· משפחה: שולח…':fresh?'· משפחה ✓':'· משפחה: אין חיבור'}
+pull();setInterval(()=>{pull();status()},5000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){pull();flushSoon(0)}});
+addEventListener('online',()=>{pull();flushSoon(0)});addEventListener('pageshow',()=>pull());
+window.v2SyncDebug=()=>({code,ver,base,pending,lastOk});
 })();
 </script></body></html>
