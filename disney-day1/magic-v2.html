@@ -83,9 +83,10 @@ header .hdLive button svg{width:16px;height:16px;fill:none;stroke:currentColor;s
 #planView .filters button.active{background:#13305a;border-color:#13305a;color:#fff}
 
 /* ---------- Area headings ---------- */
-#list h2.planarea{--c1:#f1e4ff;--c2:#dcc8fb;--tx:#4b4fb8;--ic:url('./magic-v2-assets/areas/fantasyland.svg');position:relative;display:block;width:fit-content;max-width:calc(100% - 96px);margin:22px auto 11px;padding:7px 18px 7px 46px;border-radius:24px;background:var(--ic) 16px 50%/22px 22px no-repeat,linear-gradient(110deg,var(--c1),var(--c2));color:var(--tx);font-size:16.5px;font-weight:700;letter-spacing:.1px;line-height:1.25;text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 3px 10px -4px rgba(80,60,160,.25);white-space:nowrap;overflow:visible}
+#list h2.planarea[data-area="Disney Adventure World"],#list h2.planarea[data-area="Main Street וערב"]{font-size:15px}
+#list h2.planarea{--c1:#f1e4ff;--c2:#dcc8fb;--tx:#4b4fb8;--ic:url('./magic-v2-assets/areas/fantasyland.svg');position:relative;display:block;width:fit-content;max-width:calc(100% - 24px);margin:22px auto 11px;padding:7px 18px 7px 46px;border-radius:24px;background:var(--ic) 16px 50%/22px 22px no-repeat,linear-gradient(110deg,var(--c1),var(--c2));color:var(--tx);font-size:16.5px;font-weight:700;letter-spacing:.1px;line-height:1.25;text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 3px 10px -4px rgba(80,60,160,.25);white-space:nowrap;overflow:visible}
 #list h2.planarea[dir="rtl"]{padding:7px 46px 7px 18px;background-position:calc(100% - 16px) 50%,0 0;text-align:center}
-#list h2.planarea:before,#list h2.planarea:after{content:'';position:absolute;top:50%;width:min(92px,calc((100vw - 24px - 100%)/2 - 6px));height:16px;margin:-8px 0 0;background:url('./magic-v2-assets/flourish.svg') right center/auto 16px no-repeat;color:transparent}
+#list h2.planarea:before,#list h2.planarea:after{content:'';position:absolute;top:50%;width:max(0px,min(92px,calc((min(100vw,620px) - 24px - 100%)/2 - 6px)));height:16px;margin:-8px 0 0;background:url('./magic-v2-assets/flourish.svg') right center/auto 16px no-repeat;color:transparent}
 #list h2.planarea:before{right:calc(100% + 4px)}
 #list h2.planarea:after{left:calc(100% + 4px);transform:scaleX(-1)}
 #list h2.planarea[data-area="לפני הכניסה"]{--c1:#fff0e0;--c2:#fdd9b4;--tx:#9a4c12;--ic:url('./magic-v2-assets/areas/before.svg')}
@@ -165,6 +166,103 @@ header .hdLive button svg{width:16px;height:16px;fill:none;stroke:currentColor;s
 #list .rideArt[data-icon="parade"]{background-image:url('./magic-v2-assets/icons/parade.svg')}
 #list .rideArt[data-icon="fireworks"]{background-image:url('./magic-v2-assets/icons/fireworks.svg')}
 #list .rideArt[data-icon="tree"]{background-image:url('./magic-v2-assets/icons/tree.svg')}
+
+/* ===== MAGIC V2+ — usability layer ===== */
+.v2-sr{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;margin:0!important;padding:0!important}
+header .hdLive .v2LiveShort{font-size:11px;font-weight:500;color:#2c4670;direction:rtl;white-space:nowrap;padding-inline:2px}
+/* collapsed mini bar */
+#v2Mini{position:fixed;left:0;right:0;top:0;z-index:30;max-width:620px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 7px) 12px 8px;display:flex;align-items:center;gap:9px;direction:ltr;background:rgba(247,245,252,.88);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid rgba(20,40,90,.07);box-shadow:0 6px 16px -6px rgba(20,40,90,.16);border-radius:0 0 18px 18px;transform:translateY(-115%);transition:transform .22s ease;pointer-events:none}
+#v2Mini.show{transform:none;pointer-events:auto}
+#v2Mini .v2MiniDot{flex:none;width:8px;height:8px;border-radius:50%;background:#a3acbd}
+#v2Mini .v2MiniDot.ok{background:#2bb673;box-shadow:0 0 0 3px rgba(43,182,115,.18)}
+#v2Mini .v2MiniPct{flex:none;font-size:13px;font-weight:700;color:#13234a;min-width:32px}
+#v2Mini .v2MiniBar{flex:none;width:52px;height:7px;border-radius:7px;background:#d6e6f8;overflow:hidden}
+#v2Mini .v2MiniBar i{display:block;height:100%;width:0;border-radius:7px;background:linear-gradient(90deg,#ffd45e,#f5a814)}
+#v2Mini .v2MiniNext{flex:1;min-width:0;min-height:36px;display:flex;align-items:center;gap:7px;border:0;border-radius:13px;padding:0 10px 0 8px;background:linear-gradient(104deg,#fffdf8,#fff1d6);box-shadow:0 0 0 1px #f3d9a6;color:#13234a;font:500 13px/1.2 Rubik,-apple-system,sans-serif;cursor:pointer}
+#v2Mini .v2MiniNext b{flex:1;min-width:0;font-weight:700;direction:rtl;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#v2Mini .v2MiniNext:before{content:'';flex:none;width:22px;height:22px;background:url('./magic-v2-assets/next-medallion.svg') center/contain no-repeat}
+#v2Mini .v2MiniNext:after{content:'';flex:none;width:7px;height:7px;margin-inline:2px 3px;border-top:2px solid #6b7489;border-right:2px solid #6b7489;transform:rotate(45deg)}
+/* next card is now a button */
+#planView .nextcompact{cursor:pointer;padding-right:38px;transition:transform .12s ease}
+#planView .nextcompact:active{transform:scale(.985)}
+#planView .nextcompact:focus-visible{outline:2px solid #4a7fd6;outline-offset:3px}
+#planView .nextcompact:after{content:'';position:absolute;right:17px;top:50%;width:10px;height:10px;margin-top:-6px;border-top:2.5px solid #33415f;border-right:2.5px solid #33415f;border-radius:1px;transform:rotate(45deg)}
+#list article.planrow.v2-flash{animation:v2flash 1.6s ease-out}
+@keyframes v2flash{0%,30%{box-shadow:inset 0 0 0 2px #f2b42c,0 0 0 4px rgba(242,180,44,.25)}100%{box-shadow:inset 0 0 0 2px rgba(242,180,44,0)}}
+/* section progress + folding */
+#list h2.planarea .v2Count{display:inline-block;margin-inline-start:8px;padding:2px 7px;border-radius:10px;background:rgba(255,255,255,.72);color:inherit;font-size:11.5px;font-weight:700;line-height:1.3;vertical-align:2px;direction:ltr;unicode-bidi:isolate}
+#list h2.planarea.v2-complete{cursor:pointer;-webkit-user-select:none;user-select:none}
+#list h2.planarea.v2-complete .v2Count{background:linear-gradient(135deg,#ffd862,#f2a91b);color:#fff;box-shadow:0 1px 3px rgba(200,130,20,.35)}
+#list h2.planarea.v2-complete.v2-folded{opacity:.82;margin-bottom:6px}
+#list h2.planarea.v2-complete .v2Fold{display:inline-block;width:7px;height:7px;margin-inline-start:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);vertical-align:3px;transition:transform .15s}
+#list h2.planarea.v2-complete:not(.v2-folded) .v2Fold{transform:rotate(225deg);vertical-align:-1px}
+#list article.planrow.v2-hide{display:none}
+/* live wait chips + fixed-time tags */
+#list .planmeta span.v2-wait,#list .planmeta span.v2-fixed,#list .planmeta span.v2-note{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:9px;font-size:11px;font-weight:700;line-height:1.35}
+#list .planmeta span.v2-wait:before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+#list .planmeta span.v2-low{background:#dff5e5;color:#1d7a3c}
+#list .planmeta span.v2-mid{background:#fff0c8;color:#8a5a00}
+#list .planmeta span.v2-high{background:#ffe2e2;color:#b42323}
+#list .planmeta span.v2-closed{background:#eceef3;color:#5d6886}
+#list .planmeta span.v2-fixed{background:linear-gradient(135deg,#fff3d1,#ffe5a6);color:#7a4a08;box-shadow:inset 0 0 0 1px #f3d08a}
+#list .planmeta span.v2-fixed:before{content:'';width:10px;height:10px;border-radius:50%;border:1.6px solid currentColor;box-sizing:border-box;background:linear-gradient(currentColor,currentColor) 50% 30%/1.4px 3.4px no-repeat}
+#list .planmeta span.v2-note{background:#eef1f7;color:#4d5875}
+/* tick sparkle */
+.v2Burst{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:50}
+.v2Burst i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;background:linear-gradient(135deg,#ffe27a,#f2a91b);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);transform:rotate(var(--a)) translateY(-6px) scale(.6);animation:v2burst .7s cubic-bezier(.2,.7,.3,1) forwards}
+.v2Burst i:nth-child(even){width:8px;height:8px;left:-4px;top:-4px}
+@keyframes v2burst{to{transform:rotate(var(--a)) translateY(-30px) scale(1.05);opacity:0}}
+#list .plancheck input:checked{animation:v2pop .28s ease-out}
+@keyframes v2pop{50%{transform:scale(1.18)}}
+@media (prefers-reduced-motion:reduce){#v2Mini{transition:none}#list .plancheck input:checked,#list article.planrow.v2-flash{animation:none}}
+/* evening mode */
+html.v2-night header{background-image:url('./magic-v2-assets/sky-night.svg');background-color:#1a2760;color:#fff}
+html.v2-night header:after{filter:brightness(.9) saturate(1.15) drop-shadow(0 0 12px rgba(255,205,120,.55)) drop-shadow(0 0 30px rgba(255,170,210,.35))}
+html.v2-night header small{color:#c9d4ff}
+html.v2-night header h1{color:#fff;text-shadow:0 2px 12px rgba(10,20,60,.6),0 0 18px rgba(255,214,140,.25)}
+html.v2-night header .hdSub,html.v2-night header #progress,html.v2-night header #pct{color:#e4e9ff}
+html.v2-night header .bar{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.45)}
+html.v2-night header .hdLive{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.28)}
+html.v2-night header .hdLive .liveTag,html.v2-night header .hdLive .v2LiveShort{color:#e9edff}
+html.v2-night header:before{background:linear-gradient(180deg,rgba(247,245,252,0),rgba(247,245,252,.75) 70%,var(--v2bg))}
+html.v2-night #v2Mini{background:rgba(18,30,78,.9);border-bottom-color:rgba(255,255,255,.08)}
+html.v2-night #v2Mini .v2MiniPct{color:#fff}
+html.v2-night #v2Mini .v2MiniBar{background:rgba(255,255,255,.2)}
+
+/* ===== MAGIC V2 — refined pass: Disney mood, less ornament ===== */
+header h1{font-weight:700;font-size:30px;letter-spacing:-.3px;text-shadow:0 1px 10px rgba(255,255,255,.35)}
+header .bar i{box-shadow:none}
+.magicNextTitle{font-weight:700;font-size:20px}
+#planView .nextcompact{border:1.5px solid #fff;background:linear-gradient(104deg,#fffefb 0%,#fdf6e7 100%);box-shadow:0 0 0 1px #efdcb4,0 8px 20px -10px rgba(170,120,30,.35)}
+.magicNextIcon{width:46px;height:46px;margin-top:-23px;left:16px}
+.magicNextIcon:after{left:58px;width:1.5px;background:#e3b85a;opacity:.8}
+#planView .nextcompact{padding-left:82px}
+/* section titles: icon + name between fine gold hairlines (no pill) */
+#list h2.planarea{margin:24px auto 10px;padding:3px 0 3px 28px;border-radius:0;background:var(--ic) 0 50%/19px 19px no-repeat;box-shadow:none;font-size:15px;font-weight:700;letter-spacing:.2px}
+#list h2.planarea[dir="rtl"]{padding:3px 28px 3px 0;background-position:100% 50%}
+#list h2.planarea:before,#list h2.planarea:after{height:1px;margin-top:0;width:max(0px,min(84px,calc((min(100vw,620px) - 24px - 100%)/2 - 12px)));background:linear-gradient(90deg,rgba(214,170,80,0),rgba(214,170,80,.9))}
+#list h2.planarea:before{right:calc(100% + 10px)}
+#list h2.planarea:after{left:calc(100% + 10px)}
+#list h2.planarea .v2Count{background:none;padding:0;margin:0 7px;font-size:12px;font-weight:500;color:#8a93a8;vertical-align:0}
+#list h2.planarea.v2-complete .v2Count{background:none;box-shadow:none;color:#b07d12;font-weight:700}
+#list h2.planarea.v2-complete .v2Fold{width:6px;height:6px;border-width:0 1.6px 1.6px 0;color:#8a93a8}
+/* rows */
+#list article.planrow{grid-template-columns:30px 50px 38px minmax(0,1fr) 16px;min-height:58px}
+#list .rideArt{width:38px;height:38px;line-height:38px}
+#list .rideArt[data-icon]{background-size:36px 36px}
+#list .planbody strong{font-size:15px;color:#16244a}
+#list .plantime{background:#ebf3fc;font-size:13px;color:#1c3260}
+#list article.planrow.priority:not(.done){background:#fffcf5}
+#list article.planrow.priority:not(.done) .plantime{background:#f8eed8;color:#6f4b10}
+#list .plancheck input{width:23px;height:23px;border-width:1.6px;border-color:#b6bdcb;border-radius:7px}
+#list .plancheck input:checked{background:#e8aa2a;border-color:#e8aa2a;animation:none}
+#list .planmeta span.v2-fixed{background:#fbf2df;box-shadow:none;color:#86601a;font-weight:500}
+#list .planmeta span.v2-wait,#list .planmeta span.v2-note{font-weight:500}
+.v2Burst i{width:5px;height:5px;left:-2.5px;top:-2.5px;border-radius:50%;clip-path:none;background:#e8b13a}
+.v2Burst i:nth-child(even){width:3px;height:3px;left:-1.5px;top:-1.5px}
+@keyframes v2burst{to{transform:rotate(var(--a)) translateY(-20px);opacity:0}}
+.tabs button[aria-selected=true]:before{box-shadow:none;width:36px;height:3px}
+#v2Mini .v2MiniNext{background:#fffcf5;box-shadow:0 0 0 1px #efdcb4;font-weight:500}
 </style><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><link rel="icon" type="image/png" href="./apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Disney Day"></head><body><div id="pullHint" role="status" aria-live="polite"></div><main><header><div class="headrow"><div><small>DISNEYLAND PARIS · 07 DEC 2026 · DEMO</small><h1>היום שלנו בדיסני</h1><p class="hdSub">7 בדצמבר · תצוגת הדגמה</p></div></div><div class="hdProgress"><div class="bar"><i id="bar"></i></div><b id="pct" aria-hidden="true"></b></div><p id="progress"></p><div class="hdLive livecompact"><span id="liveDot" class="liveDot"></span><span class="liveTag">LIVE</span><p id="liveStatus" role="status">ממתין לנתונים…</p><button id="refreshLive" aria-label="רענון נתונים"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button><button id="settingsToggle" aria-label="הגדרות" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></header><section id="settingsPanel" class="panel settings" hidden><div class="flex"><label for="arrival">שעת כניסה לפארק</label><input id="arrival" type="time" value="10:00"><button id="apply">עדכון מסלול</button><button id="now">נכנסנו עכשיו</button></div><p class="notice">שעון פריז. המתקנים גמישים; המופעים והתורים הווירטואליים נשארים בשעות היעד. אם אין זמן, משימות מסומנות כ״לפי זמן״. יש לאמת שעות באפליקציה הרשמית.</p></section><nav class="tabs" aria-label="ניווט תחתון"><button id="tabPlan" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="15" height="17" rx="2"/><path d="M9 3v3m7-3v3M5 9h15m-11 6 2 2 5-5"/></svg><span>המסלול</span></button><button id="tabWait" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg><span>תורים</span></button><button id="tabShows" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.7L21 10l-4.5 4.3 1 6.2-5.5-3-5.5 3 1-6.2L3 10l6.3-1.3z"/></svg><span>מופעים</span></button><button id="tabSecrets" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c0 6-3 9-9 9 6 0 9 3 9 9 0-6 3-9 9-9-6 0-9-3-9-9ZM20 2v5m-2.5-2.5h5M4 17v5m-2.5-2.5h5"/></svg><span>סודות</span></button><button id="tabFood" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v6a3 3 0 0 0 6 0V3M7 3v18M18 3c-3 3-4 6-4 10h5M19 3v18"/></svg><span>אוכל</span></button></nav><div id="planView"><section class="panel nextcompact"><div class="magicNextIcon" aria-hidden="true">✦</div><div class="magicNextTitle">המסלול שלי</div><div class="next" id="next"></div><div id="priorityCountdown" hidden></div><p id="recommend"></p></section><div class="flex filters"><button data-filter="all" class="active">הכל</button><button data-filter="open">פתוחות</button><button data-filter="fixed">מופעים והתראות</button></div><div id="list"></div></div><section id="waitView" class="panel" hidden><div class="flex"><h2 style="margin:0;flex:1">כל המתקנים בפארק</h2><button id="waitRefresh">רענון</button></div><p id="waitStatus" class="notice" role="status">ממתין לנתונים…</p><p class="notice">Disneyland Park · מיון מהתור הקצר לארוך. מתקנים ללא זמן ידוע או סגורים מופיעים בסוף.</p><label for="areaFilter" class="notice">סינון לפי אזור</label><select id="areaFilter" class="areaSelect"><option value="">כל האזורים</option><option>Main Street</option><option>Fantasyland</option><option>Discoveryland</option><option>Frontierland</option><option>Adventureland</option><option>הטירה</option><option>אזור לא ידוע</option></select><div id="waitRows"></div><p class="notice">מקור: ThemeParks.wiki, לא מקור רשמי. <a href="https://www.disneylandparis.com/en-gb/mobile-app/">בדיקה באפליקציית דיסני</a></p></section><section id="showsView" class="panel" hidden><h2 style="margin:0 0 8px">שעות מופעים זמינות</h2><div class="showfilters" aria-label="סינון מופעים"><button data-showfilter="all" class="active">הכל</button><button data-showfilter="show">מופעים</button><button data-showfilter="meet">דמויות</button></div><div id="showList"></div><p class="notice">שעות ממקור צד שלישי. יש לאמת באפליקציה הרשמית.</p></section><section id="foodView" hidden>
 
 <div id="foodHome"><div class="foodactions"><button id="gfHub">🌾 מרכז צליאק</button><button id="gfStaff">FR · הצג לצוות</button></div><input id="foodSearch" type="search" placeholder="חיפוש מסעדה או אזור…" aria-label="חיפוש מסעדה"><div class="foodfilters"><button data-foodfilter="all" aria-pressed="true">הכל</button><button data-foodfilter="reported" aria-pressed="false">מידע ללא גלוטן</button><button data-foodfilter="quick" aria-pressed="false">שירות מהיר</button><button data-foodfilter="fav" aria-pressed="false">♡ מועדפים</button></div><div id="foodRows"></div><p class="notice">רשימת מסעדות נבחרות ב־Disneyland Park. מחיר משוער; שעות ומלאי אינם בזמן אמת.</p></div>
@@ -232,4 +330,60 @@ function renderSecrets(){const box=$('secretRows');box.replaceChildren();let tot
 function setSecretFilter(v){secretFilter=v;for(const [id,key] of [['secretAll','all'],['secretMust','must'],['secretOpen','open']])$(id).classList.toggle('active',key===v);renderSecrets()}
 const planExpanded=new Set();
 function rideIcon(name,land){const rules=[[/מעבר ל/,'sign'],[/Peter Pan/i,'hat'],[/Dumbo/i,'elephant'],[/Alice/i,'cards'],[/Tea Cups/i,'teacup'],[/Small World/i,'smallworld'],[/Carrousel/i,'carousel'],[/Pinocchio/i,'book'],[/Buzz/i,'rocket'],[/Star Tours|Hyperspace/i,'spaceship'],[/Autopia/i,'car'],[/Orbitron/i,'planet'],[/Thunder/i,'mountain'],[/Phantom/i,'manor'],[/Pirates/i,'pirate'],[/Indiana/i,'compass'],[/דרקון/,'dragon'],[/Parade|מצעד/i,'parade'],[/Sing Christmas/i,'tree'],[/Tales of Magic/i,'fireworks'],[/מופע/,'show'],[/צילומים/,'camera'],[/תפיסת מקום/,'pin'],[/טירה/,'castle'],[/בוקר/,'breakfast'],[/ארוח/,'meal'],[/מונית/,'taxi'],[/השכמה/,'sun'],[/Anna|Elsa|אנה/i,'snowflake'],[/Santa|סנטה/i,'gift'],[/Pooh|פו הדב/i,'honey'],[/Stitch|סטיץ/i,'hibiscus'],[/Videopolis/i,'star'],[/מלון/,'hotel'],[/Virtual Queue|כניסה/i,'phone'],[/בידוק/,'ticket']];return rules.find(r=>r[0].test(name))?.[1]||({Fantasyland:'castle',Discoveryland:'planet',Adventureland:'compass',Frontierland:'mountain','Main Street':'parade','הטירה':'castle'})[land]||'ticket'}function rideArt(name,land){const rules=[[/Peter Pan/i,'🪶'],[/Dumbo/i,'🐘'],[/Alice/i,'🎀'],[/Tea Cups/i,'🫖'],[/Small World/i,'🏰'],[/Carrousel/i,'🎠'],[/Pinocchio/i,'🪵'],[/Buzz/i,'🚀'],[/Star Tours|Hyperspace/i,'🛸'],[/Autopia/i,'🚗'],[/Orbitron/i,'🪐'],[/Thunder/i,'⛰️'],[/Phantom/i,'👻'],[/Pirates/i,'🏴‍☠️'],[/Indiana/i,'🧭'],[/דרקון/,'🐉'],[/טירה/,'🏰'],[/ארוח/,'🍽️'],[/מונית/,'🚕'],[/השכמה/,'☀️'],[/Anna|Elsa|אנה/,'❄️'],[/Pooh/i,'🍯'],[/Stitch/i,'🌺'],[/Parade|מופע|Christmas|Magic/i,'✨']];return rules.find(r=>r[0].test(name))?.[1]||({Fantasyland:'🏰',Discoveryland:'🌟',Adventureland:'🧭',Frontierland:'⛰️'})[land]||'🎟️'}function render(){const rows=schedule();let done=rows.filter(x=>state.done[x.id]).length;$('progress').textContent=done+' מתוך '+rows.length+' משימות הושלמו';$('bar').style.width=100*done/rows.length+'%';if($('pct'))$('pct').textContent=Math.round(100*done/rows.length)+'%';let n=rows.find(x=>!state.done[x.id]&&!x.optional&&!x.reminder&&(!x.r[3]||x.t>=mins(state.arrival)));$('next').textContent=n?'המשימה הבאה: '+fmt(n.t)+' · '+n.r[1]:'כל המשימות הושלמו';$('list').replaceChildren();let last='';for(const x of rows){if(filter==='open'&&state.done[x.id]||filter==='fixed'&&!x.r[3])continue;const land=taskLand(x);const section=land||x.g;if(section!==last){let h=document.createElement('h2');h.className='planarea';h.dataset.area=section;h.textContent=section;h.dir=/[\u0590-\u05ff]/.test(section)?'rtl':'ltr';$('list').append(h);last=section}const a=document.createElement('article');a.className='planrow'+(state.done[x.id]?' done':'')+((x.reminder||x.r[3])?' priority':'');if(land)a.dataset.area=land;if(!x.optional)a.dataset.clockTime=String(x.t);const label=document.createElement('label');label.className='plancheck';const c=document.createElement('input');c.type='checkbox';c.checked=!!state.done[x.id];c.setAttribute('aria-label',x.r[1]);c.onchange=()=>{state.done[x.id]=c.checked;save();render()};label.append(c);const t=document.createElement('time');t.className='plantime';t.textContent=x.optional?'—':fmt(x.t);const b=document.createElement('div');b.className='planbody';const s=document.createElement('strong');s.textContent=x.r[1];s.dir=/^[\u0590-\u05ff]/.test(x.r[1])?'rtl':'ltr';b.append(s);const meta=document.createElement('div');meta.className='planmeta';const note=v=>{const e=document.createElement('span');e.textContent=v;meta.append(e)};if(x.optional)note(x.meet?'חלון המפגש חלף':'לפי זמן');else if(x.meet)note('מפגש גמיש');if(x.r[3])note(x.reminder?'תזכורת בלבד':x.verified?'שעה מהמקור החי':'שעת יעד');const live=badgeFor(x.r[1]);if(live)note(live==='מחוץ לשעות הפארק'?'פארק סגור':live);if(meta.childNodes.length)b.append(meta);if(x.meet){const now=parisDate(new Date())===visitDate?mins(parisTime(new Date())):0;const nextSlot=x.slots.find(slot=>mins(slot)>=Math.max(now,mins(state.arrival)));note(nextSlot?'המפגש הקרוב: '+nextSlot:'אין מועדים נוספים');if(!meta.isConnected&&!b.contains(meta))b.append(meta)}const arrow=document.createElement('button');arrow.type='button';arrow.className='planarrow';arrow.setAttribute('aria-label','מידע על '+x.r[1]);const info=document.createElement('div');info.className='planinfo';const p=document.createElement('p');p.textContent=x.r[2];info.append(p);const destination=planOfficialLink(x);if(destination){const link=document.createElement("a");link.className="planofficial";link.href=destination.url;link.target="_blank";link.rel="noopener noreferrer";link.textContent=destination.label;info.append(link)}if(x.meet){const m=document.createElement('div');m.className='meetTimes';m.textContent='כל שעות המפגש: '+x.slots.join(' · ');info.append(m)}const sync=()=>{const open=planExpanded.has(x.id);info.hidden=!open;arrow.textContent=open?'⌃':'›';arrow.setAttribute('aria-expanded',String(open))};const toggle=()=>{planExpanded.has(x.id)?planExpanded.delete(x.id):planExpanded.add(x.id);sync()};arrow.onclick=toggle;a.addEventListener('click',e=>{if(e.target.closest('input,button,a,label,.planinfo'))return;toggle()});sync();const icon=document.createElement('span');icon.className='rideArt';icon.setAttribute('aria-hidden','true');icon.textContent=rideArt(x.r[1],land);icon.dataset.icon=rideIcon(x.r[1],land);a.append(label,t,icon,b,arrow,info);$('list').append(a)}renderLive();renderWait();updatePlanClock()}function toggleSettings(open){$('settingsPanel').hidden=!open;$('settingsToggle').setAttribute('aria-expanded',String(open))}$('settingsToggle').onclick=()=>toggleSettings($('settingsPanel').hidden);$('apply').onclick=()=>{if(!$('arrival').value)return;state.arrival=$('arrival').value;save();render();toggleSettings(false)};$('now').onclick=()=>{let p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());$('arrival').value=p;$('apply').click()};document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render()});document.querySelectorAll('[data-showfilter]').forEach(b=>b.onclick=()=>{showFilter=b.dataset.showfilter;document.querySelectorAll('[data-showfilter]').forEach(x=>x.classList.toggle('active',x===b));renderLive()});render();$('areaFilter').onchange=renderWait;$('tabPlan').onclick=()=>selectView('plan');$('tabWait').onclick=()=>selectView('wait');$('tabShows').onclick=()=>selectView('shows');$('tabFood').onclick=()=>{foodClose(true);selectView('food',false);foodHomeScroll=0;$('foodSearch').value='';foodFilter='all';foodPage('home');setFoodFilter('all');window.scrollTo({top:0,behavior:'instant'})};initFood();$('tabSecrets').onclick=()=>selectView('secrets');$('secretAll').onclick=()=>setSecretFilter('all');$('secretMust').onclick=()=>setSecretFilter('must');$('secretOpen').onclick=()=>setSecretFilter('open');$('waitRefresh').onclick=refreshLive;try{selectView(sessionStorage.getItem('disney-view-magic-preview')||'plan',false)}catch(e){selectView('plan',false)}installPull();$('refreshLive').onclick=refreshLive;refreshLive();loadParkHours();setInterval(()=>{if(!document.hidden)refreshLive()},300000);setInterval(()=>{if(!document.hidden)updatePlanClock()},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)updatePlanClock()});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-liveFetched>300000)refreshLive()});
+</script><script id="magic-v2-plus">
+/* ===== MAGIC V2+ — usability layer. Reads the app's existing DOM/state; does not change its logic or storage. ===== */
+(()=>{'use strict';
+const g=id=>document.getElementById(id),qa=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const raf=f=>{let p=false;return()=>{if(p)return;p=true;requestAnimationFrame(()=>{p=false;f()})}};
+/* 1. collapsed mini bar */
+const mini=document.createElement('div');mini.id='v2Mini';
+mini.innerHTML='<span class="v2MiniDot"></span><span class="v2MiniPct"></span><span class="v2MiniBar"><i></i></span><button type="button" class="v2MiniNext" aria-label="מעבר למשימה הבאה"><b></b></button>';
+document.body.append(mini);
+const miniNext=mini.querySelector('b');
+function nextInfo(){const t=(g('next')?.textContent||'').trim();const m=t.match(/(\d{2}:\d{2})\s*·\s*(.+)$/);return m?{time:m[1],title:m[2].trim(),text:t}:{time:null,title:null,text:t}}
+function shortStatus(t){t=(t||'').trim();if(/^מעדכן/.test(t))return 'מעדכן…';if(/^ממתין/.test(t))return 'ממתין…';if(/^לא ניתן/.test(t))return 'אין חיבור · מסלול מקורי';const m=t.match(/(\d{2}:\d{2})/);if(/^התקבלו/.test(t)&&m)return 'עודכן '+m[1];return t.length>28?t.slice(0,27)+'…':t}
+const st=g('liveStatus');st.classList.add('v2-sr');const short=document.createElement('span');short.className='v2LiveShort';short.setAttribute('aria-hidden','true');st.after(short);
+const sync=raf(()=>{const n=nextInfo();miniNext.textContent=n.title?'הבאה: '+n.time+' · '+n.title:n.text;mini.querySelector('.v2MiniPct').textContent=g('pct')?.textContent||'';mini.querySelector('.v2MiniBar i').style.width=g('bar')?.style.width||'0';mini.querySelector('.v2MiniDot').classList.toggle('ok',g('liveDot')?.classList.contains('ok'));short.textContent=shortStatus(st.textContent)});
+const mo=new MutationObserver(sync);for(const id of ['next','pct','liveStatus'])mo.observe(g(id),{childList:true,characterData:true,subtree:true});for(const id of ['bar','liveDot'])mo.observe(g(id),{attributes:true});
+let headerGone=false;const updMini=()=>mini.classList.toggle('show',headerGone&&!g('planView').hidden);
+new IntersectionObserver(([e])=>{headerGone=!e.isIntersecting;updMini()},{rootMargin:'-60px 0px 0px 0px'}).observe(document.querySelector('header'));
+new MutationObserver(updMini).observe(g('planView'),{attributes:true,attributeFilter:['hidden']});
+/* 2. jump to next task */
+function topOffset(){return (mini.offsetHeight||56)+12}
+function scrollToEl(el){const y=el.getBoundingClientRect().top+scrollY-topOffset();scrollTo({top:Math.max(0,y),behavior:reduce?'auto':'smooth'})}
+function findRow(n){return qa('#list article.planrow').find(a=>a.querySelector('.plantime')?.textContent.trim()===n.time&&a.querySelector('.planbody strong')?.textContent.trim()===n.title)}
+function goToNext(){const n=nextInfo();if(!n.title)return;if(g('planView').hidden)g('tabPlan').click();let row=findRow(n);if(!row){const all=document.querySelector('[data-filter="all"]');if(all&&!all.classList.contains('active')){all.click();row=findRow(n)}}if(!row)return;if(row.classList.contains('v2-hide')){unfolded.add(row.dataset.v2seg);decorate();}const arrow=row.querySelector('.planarrow');if(arrow&&arrow.getAttribute('aria-expanded')!=='true')arrow.click();scrollToEl(row);row.classList.remove('v2-flash');void row.offsetWidth;row.classList.add('v2-flash')}
+const card=document.querySelector('#planView .nextcompact');card.setAttribute('role','button');card.tabIndex=0;card.setAttribute('aria-label','מעבר למשימה הבאה ברשימה');
+card.addEventListener('click',e=>{if(e.target.closest('a'))return;goToNext()});card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();goToNext()}});
+mini.querySelector('.v2MiniNext').addEventListener('click',goToNext);
+/* 3. section progress, folding, wait chips, fixed-time tags */
+const unfolded=new Set();
+const WAIT=/^(\d+) דק׳ המתנה$/,CLOSED=/^(סגור כרגע|מושבת זמנית|בשיפוץ|פארק סגור|מחוץ לשעות הפארק)$/,FIXED=/^(שעת יעד|שעה מהמקור החי)$/,NOTE=/^(תזכורת בלבד|מפגש גמיש|לפי זמן)$/;
+function decorate(){const filter=document.querySelector('[data-filter].active')?.dataset.filter||'all';let seg=null,i=0;const segs=[];
+for(const el of Array.from(g('list').children)){if(el.tagName==='H2'){seg={h:el,rows:[],key:(i++)+'|'+el.dataset.area};segs.push(seg)}else if(el.tagName==='ARTICLE'&&seg)seg.rows.push(el)}
+for(const s of segs){const total=s.rows.length,done=s.rows.filter(r=>r.classList.contains('done')).length;let c=s.h.querySelector('.v2Count');if(!c){c=document.createElement('span');c.className='v2Count';s.h.append(c)}
+const complete=total>0&&done===total;c.textContent=complete?'✓ '+done+'/'+total:done+'/'+total;s.h.classList.toggle('v2-complete',complete);
+let f=s.h.querySelector('.v2Fold');if(complete&&!f){f=document.createElement('span');f.className='v2Fold';f.setAttribute('aria-hidden','true');s.h.append(f)}else if(!complete&&f)f.remove();
+const fold=complete&&filter==='all'&&!unfolded.has(s.key);s.h.classList.toggle('v2-folded',fold);
+if(complete){s.h.setAttribute('role','button');s.h.tabIndex=0;s.h.setAttribute('aria-expanded',String(!fold));s.h.dataset.v2seg=s.key}else{s.h.removeAttribute('role');s.h.removeAttribute('tabindex');s.h.removeAttribute('aria-expanded')}
+for(const r of s.rows){r.dataset.v2seg=s.key;r.classList.toggle('v2-hide',fold)}}
+for(const sp of qa('#list .planmeta span')){if(sp.dataset.v2)continue;sp.dataset.v2='1';const t=sp.textContent.trim();let m;
+if((m=t.match(WAIT))){const w=+m[1];sp.classList.add('v2-wait',w<=20?'v2-low':w<=45?'v2-mid':'v2-high')}else if(t==='פתוח • אין זמן המתנה')sp.classList.add('v2-wait','v2-low');else if(CLOSED.test(t))sp.classList.add('v2-wait','v2-closed');else if(FIXED.test(t))sp.classList.add('v2-fixed');else if(NOTE.test(t))sp.classList.add('v2-note')}}
+function toggleSeg(h){const k=h.dataset.v2seg;if(!k||!h.classList.contains('v2-complete'))return;unfolded.has(k)?unfolded.delete(k):unfolded.add(k);decorate()}
+g('list').addEventListener('click',e=>{const h=e.target.closest('h2.planarea');if(h)toggleSeg(h)});
+g('list').addEventListener('keydown',e=>{const h=e.target.closest&&e.target.closest('h2.planarea');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggleSeg(h)}});
+const deco=raf(decorate);new MutationObserver(deco).observe(g('list'),{childList:true});decorate();
+/* 4. sparkle when a task is ticked */
+document.addEventListener('change',e=>{const t=e.target;if(!t.matches||!t.matches('#list .plancheck input')||!t.checked)return;try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}if(reduce)return;const r=t.getBoundingClientRect();const b=document.createElement('div');b.className='v2Burst';b.style.transform='translate('+(r.left+r.width/2)+'px,'+(r.top+r.height/2)+'px)';for(let k=0;k<8;k++){const i=document.createElement('i');i.style.setProperty('--a',(k*45)+'deg');b.append(i)}document.body.append(b);setTimeout(()=>b.remove(),800)},true);
+/* 5. evening mode (17:00–06:00 Paris). Preview: ?mode=night or ?mode=day */
+function night(){const p=new URLSearchParams(location.search).get('mode');let n;if(p==='night')n=true;else if(p==='day')n=false;else{const m=mins(parisTime(new Date()));n=m>=1020||m<360}document.documentElement.classList.toggle('v2-night',n);const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.content=n?'#0c1a45':'#3f8fe0'}
+night();setInterval(night,60000);
+/* 6. open the list at "now" (once per session, only mid-day) */
+function openAtNow(){try{if(sessionStorage.getItem('v2-now-done'))return;sessionStorage.setItem('v2-now-done','1')}catch(_){}if(g('planView').hidden||scrollY>5)return;const line=document.querySelector('#list .nowline');const first=document.querySelector('#list article.planrow');if(!line||!first)return;if(!(first.compareDocumentPosition(line)&Node.DOCUMENT_POSITION_FOLLOWING))return;const y=line.getBoundingClientRect().top+scrollY-topOffset()-6;scrollTo({top:Math.max(0,y),behavior:'auto'})}
+if(document.readyState==='complete')setTimeout(openAtNow,350);else addEventListener('load',()=>setTimeout(openAtNow,350));
+/* 7. offline: cache this trial page and its graphics (scope limited to magic-v2*) */
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./magic-v2-sw.js',{scope:'./magic-v2'}).catch(()=>{});
+sync();
+})();
 </script></body></html>
