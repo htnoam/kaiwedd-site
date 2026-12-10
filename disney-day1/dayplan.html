@@ -252,6 +252,24 @@ h1{font-size:24px}
 .rem,.inst{padding:10px 12px;border-radius:14px;font-size:13px}.rem b,.inst b{font-size:14px}.inst .row button:not(.lnkb){height:36px}
 .optb{min-height:50px;padding:10px 12px;border-radius:12px}.optb b{font-size:14.5px}.optb span{font-size:12.5px}
 .qrow.pick{min-height:44px}
+/* rides tab: option 1 layout */
+.rseg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;background:#E6EBF4;border-radius:14px;padding:3px}
+.rseg button{border:0;border-radius:11px;background:transparent;height:36px;font-size:13px;font-weight:650;color:var(--muted);white-space:nowrap;padding:0 2px}
+.rseg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(20,40,60,.12)}
+.rseg em{font-style:normal;font-weight:500;color:var(--muted);margin-left:4px;font-size:11.5px}
+.rbar{display:flex;gap:6px;align-items:center}
+.rq{flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.rq::-webkit-scrollbar{display:none}.rq .chip{flex:none;white-space:nowrap}
+.rfb{flex:none;height:32px;border-radius:16px;border:1px solid var(--line);background:#fff;padding:0 12px;font-weight:700;font-size:13px;display:flex;align-items:center;gap:6px}
+.rfb i{font-style:normal;background:var(--navy);color:#fff;border-radius:9px;font-size:11px;min-width:18px;height:18px;display:grid;place-items:center}
+.rnote{font-size:12px;color:var(--muted);padding:0 2px}
+.rr{display:flex;align-items:center;gap:8px;padding:6px 10px 6px 4px;border-top:1px solid var(--line);background:#fff}.rr:first-child{border-top:0}
+.rck{flex:none;width:40px;height:44px;border:0;background:none;position:relative;padding:0}
+.rck::before{content:"";position:absolute;left:9px;top:11px;width:22px;height:22px;border-radius:11px;border:2px solid #B9C3D8;box-sizing:border-box;background:#fff}
+.rck.on::before{background:var(--ok);border-color:var(--ok)}.rck.on::after{content:"";position:absolute;left:17px;top:14px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.rn{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;border:0;background:none;text-align:left;padding:4px 0}.rn b{font-size:14.5px;line-height:1.25}.rn span{font-size:12px;color:var(--muted)}
+.rr.done .rn b{text-decoration:line-through;color:var(--muted)}
+.rplus{flex:none;width:34px;height:34px;border-radius:17px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-size:19px;font-weight:600;line-height:1;padding:0;display:grid;place-items:center}
+.rplus.in{background:#E3ECFB;border-color:#E3ECFB;color:var(--blue);font-size:14px}
 </style>
 </head>
 <body>
@@ -800,30 +818,38 @@ const RF=(()=>{try{return JSON.parse(sessionStorage.getItem('mdp3-rf'))||{}}catc
 const saveRF=()=>{try{sessionStorage.setItem('mdp3-rf',JSON.stringify(RF))}catch(e){}};
 function ridesView(w,pl){const d=trip.days[DAY-1];const st=stateOf(DAY);const today=d.date===todayISO();const H=hoursFor(d.date);const ctx={o:H.o,c:H.c,emt:null,season:season(d.date)};const now=today?Math.max(nowMin(),H.o):H.o+120;
  const live=today&&liveFresh();const party=partyOf();
- const status=RF.status||'all',suit=RF.suit||'any',pa=!!RF.pa,sort=RF.sort||'wait';
+ const status=RF.status||'notdone',suit=RF.suit||'any',pa=!!RF.pa,sort=RF.sort||'wait',quick=!!RF.quick;
  const inDayIds=new Set(pl.items.filter(i=>i.kind==='ride').map(i=>i.id));
- const fbar=el('div','fbar');
- const chipset=(opts,cur,set,label)=>{const g=el('div','chips scroll');g.setAttribute('role','group');g.setAttribute('aria-label',label);opts.forEach(([v,l])=>{const b=btn('chip',l,()=>{set(v);saveRF();redraw()});b.setAttribute('aria-pressed',String(cur===v));g.append(b)});return g};
- fbar.append(chipset([['all','All rides'],['notdone','Not done'],['done','Done'],['inplan','In my day']],status,v=>RF.status=v,'Show'));
- fbar.append(chipset([['any','Any'],['everyone','Everyone in my group'],['young','Young children'],['height','Height limit'],['older','Adults or older kids']],suit,v=>RF.suit=v,'Suitable for'));
- const r3=el('div','frow');const pab=btn('chip'+(pa?' ':''),(pa?'✓ ':'')+'Premier Access only',()=>{RF.pa=!pa;saveRF();redraw()});pab.setAttribute('aria-pressed',String(pa));
- const sel=el('select','sortsel');sel.setAttribute('aria-label','Sort rides');[['wait','Shortest wait'],['waitdesc','Longest wait'],['area','Park area'],['az','A to Z']].forEach(([v,l])=>{const o=el('option',null,l);o.value=v;if(v===sort)o.selected=true;sel.append(o)});sel.onchange=()=>{RF.sort=sel.value;saveRF();redraw()};
- r3.append(pab,sel);fbar.append(r3);w.append(fbar);
- w.append(el('div','why',live?'Live: the park’s current queue. Usual: the 2025 average for this hour.':'No live queues for this day. Usual = the 2025 average at '+fmt(now)+'.'));
- let list=CAT.filter(r=>r.kind!=='walk'&&r.kind!=='meet').map(r=>{const lv=today?liveFor(r):null;const u=expWait(r,now,ctx);const closed=!!(lv&&!lv.open);const w0=closed?null:(lv&&lv.w!=null?lv.w:u);return {r,lv,u,closed,w:w0,isLive:!!(lv&&lv.w!=null&&!closed)}});
- list=list.filter(({r})=>{const done=!!st.done[r.id];if(status==='notdone'&&done)return false;if(status==='done'&&!done)return false;if(status==='inplan'&&!inDayIds.has(r.id))return false;
+ let all=CAT.filter(r=>r.kind!=='walk'&&r.kind!=='meet').map(r=>{const lv=today?liveFor(r):null;const u=expWait(r,now,ctx);const closed=!!(lv&&!lv.open);const w0=closed?null:(lv&&lv.w!=null?lv.w:u);return {r,lv,u,closed,w:w0,isLive:!!(lv&&lv.w!=null&&!closed)}});
+ const cnt={all:all.length,notdone:all.filter(x=>!st.done[x.r.id]).length,inplan:all.filter(x=>inDayIds.has(x.r.id)).length,done:all.filter(x=>st.done[x.r.id]).length};
+ const seg=el('div','rseg');seg.setAttribute('role','tablist');seg.setAttribute('aria-label','Show rides');
+ [['notdone','To do'],['inplan','In my day'],['done','Done'],['all','All']].forEach(([v,l])=>{const b=btn(status===v?'on':null,'',()=>{RF.status=v;saveRF();redraw()});b.append(document.createTextNode(l),el('em',null,String(cnt[v])));b.setAttribute('role','tab');b.setAttribute('aria-selected',String(status===v));seg.append(b)});w.append(seg);
+ const bar=el('div','rbar');const qc=el('div','chips rq');const q=(l,on,fn)=>{const b=btn('chip',l,()=>{fn();saveRF();redraw()});b.setAttribute('aria-pressed',String(on));qc.append(b)};
+ q('Short queue',quick,()=>{RF.quick=!quick});q('Little ones',suit==='young',()=>{RF.suit=suit==='young'?'any':'young'});q('PA',pa,()=>{RF.pa=!pa});qc.lastChild.setAttribute('aria-label','Premier Access only');
+ const nf=(suit!=='any'&&suit!=='young'?1:0)+(sort!=='wait'?1:0);const fb=btn('rfb','Filters',filterSheet);if(nf)fb.append(el('i',null,String(nf)));fb.setAttribute('aria-label','More filters and sort'+(nf?', '+nf+' set':''));bar.append(qc,fb);w.append(bar);
+ const SL={wait:'shortest first',waitdesc:'longest first',area:'by park area',az:'A to Z'};
+ w.append(el('div','rnote',(live?'Live queues now':'Usual queues at '+fmt(now))+' · '+SL[sort]+(live?'':' · no live data for this day')));
+ let list=all.filter(({r,w:wt,closed})=>{const done=!!st.done[r.id];if(status==='notdone'&&done)return false;if(status==='done'&&!done)return false;if(status==='inplan'&&!inDayIds.has(r.id))return false;
+  if(quick&&(closed||wt==null||wt>15))return false;
   const f=fit(r,party).s;if(suit==='everyone'&&f!=='all')return false;if(suit==='young'&&!youngOK(r))return false;if(suit==='height'&&!r.h)return false;if(suit==='older'&&!(r.h>=120||f==='adults'))return false;if(pa&&!hasPA(r))return false;return true});
  const AO=['MS','FA','DI','FR','AD'];
  list.sort((a,b)=>{if(sort==='az')return a.r.name.localeCompare(b.r.name);if(sort==='area')return AO.indexOf(a.r.area)-AO.indexOf(b.r.area)||a.r.name.localeCompare(b.r.name);
   if(a.closed!==b.closed)return a.closed?1:-1;return sort==='waitdesc'?(b.w||0)-(a.w||0):(a.w||0)-(b.w||0)});
- const l=el('div','list');if(!list.length)l.append(el('div','empty','No rides match these filters.'));
- list.forEach(({r,lv,u,closed,isLive})=>{const done=!!st.done[r.id];const row=el('div','rrow'+(done?' done':''));
-  const top=el('div','rtop');const nm=el('div','rname');nm.append(el('b',null,r.name),el('span','a',AREA[r.area]));top.append(nm);
-  const wp=el('div','rwait');if(closed)wp.append(el('span','pill hi','Closed'));else if(isLive){wp.append(pillFor(lv.w,'Live '));wp.append(el('span','usual','usual '+u))}else wp.append(pillFor(u,'Usual ~'));top.append(wp);row.append(top);
-  const tg=el('div','rtags');const sc=scareOf(r);tg.append(el('span','tag sc-'+sc[0],SCARE_L[sc[0]]));if(r.h)tg.append(el('span','tag ht','Min height '+(r.h/100).toFixed(2)+' m'));if(hasPA(r))tg.append(el('span','tag pa',PA_ONE_ONLY.has(r.id)?'Premier Access One':'Premier Access'));const g=groupTag(r);if(g)tg.append(el('span','tag'+(g==='Adults only'?' warn':''),g));row.append(tg);
-  if(sc[1].length)row.append(el('div','rwhy','Our view: '+sc[1].join(', ').toLowerCase()+'.'));
-  const act=el('div','ract');act.append(checkBtnRide(r,done));if(inDayIds.has(r.id))act.append(el('span','lb lm big','In my day'));else{const ab=btn('addr','+ Add',()=>addRideSheet(r));ab.setAttribute('aria-label','Add '+r.name+' to my day');act.append(ab)}row.append(act);l.append(row)});
- w.append(l);w.append(el('div','foot2','Heights are the park’s official minimums. “Gentle”, “May be scary” and “Intense” are our guidance for families, not an official park rating. Premier Access list checked December 2026; confirm in the park app.'))}
+ const l=el('div','list');if(!list.length)l.append(el('div','empty',status==='done'?'Nothing ticked off yet.':status==='inplan'?'No rides in your day yet.':'No rides match. Try fewer quick picks.'));
+ list.forEach(x=>{const {r,lv,u,closed,isLive}=x;const done=!!st.done[r.id];const inDay=inDayIds.has(r.id);const row=el('div','rr'+(done?' done':''));
+  const cb=btn('rck'+(done?' on':''),'');cb.setAttribute('role','checkbox');cb.setAttribute('aria-checked',String(done));cb.setAttribute('aria-label','Mark '+r.name+' as done');cb.onclick=()=>setDone(r.id,!done);row.append(cb);
+  const sc=scareOf(r);const nm=btn('rn','');nm.append(el('b',null,r.name),el('span',null,[AREA[r.area],SCARE_L[sc[0]],r.h?'Min\u00a0'+(r.h/100).toFixed(2)+'\u00a0m':'',hasPA(r)?(PA_ONE_ONLY.has(r.id)?'PA One':'PA'):''].filter(Boolean).join(' · ')));nm.setAttribute('aria-label',r.name+', details');nm.onclick=()=>rideInfo(r,x,inDay);row.append(nm);
+  row.append(closed?el('span','pill nt','Closed'):isLive?pillFor(lv.w,''):pillFor(u,'~'));
+  const ab=btn('rplus'+(inDay?' in':''),inDay?'✓':'+');ab.setAttribute('aria-label',inDay?r.name+' is in my day':'Add '+r.name+' to my day');ab.onclick=()=>{if(inDay){const it=planOf(DAY).items.find(i=>i.id===r.id);if(it)sheetFor(it)}else addRideSheet(r)};row.append(ab);l.append(row)});
+ w.append(l);w.append(el('div','foot2','“~” = usual queue (2025 average); no “~” = live now. Heights are the park’s official minimums. Gentle, May be scary and Intense are our guidance, not a park rating. PA = Premier Access, list checked December 2026.'))}
+function rideInfo(r,x,inDay){sheet(r.name,(sh,close)=>{const sc=scareOf(r);const tg=el('div','rtags');tg.append(el('span','tag sc-'+sc[0],SCARE_L[sc[0]]));if(r.h)tg.append(el('span','tag ht','Min height '+(r.h/100).toFixed(2)+' m'));if(hasPA(r))tg.append(el('span','tag pa',PA_ONE_ONLY.has(r.id)?'Premier Access One':'Premier Access'));const g=groupTag(r);if(g)tg.append(el('span','tag'+(g==='Adults only'?' warn':''),g));sh.append(tg);
+ sh.append(el('p',null,AREA[r.area]+(x.closed?' · closed now':x.isLive?' · live queue '+x.lv.w+' min, usually '+x.u:' · usually about '+x.u+' min at this time')));
+ if(sc[1].length)sh.append(el('p','muted','Our view: '+sc[1].join(', ').toLowerCase()+'. This is our guidance, not an official rating.'));sh.append(el('p','muted',bestWindow(r)+'.'));
+ const done=!!stateOf(DAY).done[r.id];const ac=el('div','acts');if(!inDay)ac.append(btn('pri','+ Add to my day',()=>{close();addRideSheet(r)}));ac.append(btn(null,done?'Mark as not done':'✓ Mark done',()=>{close();setDone(r.id,!done)}));sh.append(ac)})}
+function filterSheet(){sheet('Filters',(sh,close)=>{const grp=(t,key,opts,def)=>{sh.append(el('b',null,t));const c=el('div','chips');opts.forEach(([v,l])=>{const b=btn('chip',l,()=>{RF[key]=v;saveRF();c.querySelectorAll('.chip').forEach(z=>z.setAttribute('aria-pressed',String(z===b)));redraw()});b.setAttribute('aria-pressed',String((RF[key]||def)===v));c.append(b)});sh.append(c)};
+ grp('Suitable for','suit',[['any','Any'],['everyone','Everyone in my group'],['young','Young children'],['height','Height limit'],['older','Adults or older kids']],'any');
+ grp('Sort','sort',[['wait','Shortest wait'],['waitdesc','Longest wait'],['area','Park area'],['az','A to Z']],'wait');
+ sh.append(btn('lnkb','Clear all filters',()=>{['suit','pa','quick','sort'].forEach(k=>delete RF[k]);saveRF();close();redraw()}))})}
 function checkBtnRide(r,done){const b=btn('ck2 lbl'+(done?' on':''),done?'Done':'Mark done');b.setAttribute('role','checkbox');b.setAttribute('aria-checked',String(done));b.setAttribute('aria-label','Mark '+r.name+' as done');b.onclick=()=>setDone(r.id,!done);return b}
 /* ---------- install as an app ---------- */
 let INSTALL_EVT=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL_EVT=e});
