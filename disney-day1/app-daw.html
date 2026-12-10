@@ -435,9 +435,9 @@ body.dx-compact .pdPill{height:26px;margin-top:4px;font-size:11.5px!important}
 
 .pdPill,.pdPill *{font-size:12.5px!important;font-weight:700!important;font-family:Heebo,-apple-system,Arial,sans-serif!important;line-height:1!important}
 #list .planbody>strong{display:block}
-.waitname>strong:dir(ltr),.waitname>.area:dir(ltr){display:block}
-main [data-pd-dir]:dir(ltr){text-align:left!important}
-.pdLeave b:dir(ltr),.pdLeaveT{text-align:left}
+.waitname>strong[dir=ltr],.waitname>.area[dir=ltr]{display:block}
+
+.pdLeave b[dir=ltr],.pdLeaveT{text-align:left}
 /* ---- audit fixes ---- */
 [data-pd-dir][dir="ltr"]{text-align:left!important}
 [data-pd-dir][dir="rtl"]{text-align:right!important}
@@ -460,8 +460,8 @@ main [data-pd-dir]:dir(ltr){text-align:left!important}
 #list h2.planarea[dir="ltr"]:after{background:linear-gradient(270deg,transparent,var(--blush))}
 .secretintro h2{font-family:'Frank Ruhl Libre',serif!important;font-weight:500!important}
 /* ---- audit fixes ---- */
-[data-pd-dir]:dir(ltr){text-align:left!important}
-[data-pd-dir]:dir(rtl){text-align:right!important}
+[data-pd-dir][dir=ltr]{text-align:left!important}
+[data-pd-dir][dir=rtl]{text-align:right!important}
 .pdL [data-pd-dir],.pdL{text-align:left!important}
 .pdR [data-pd-dir],.pdR{text-align:right!important}
 .pdL .ridepills,.pdL .planmeta{direction:ltr!important;justify-content:flex-start!important}
@@ -780,7 +780,7 @@ if(tools)tools.hidden=true;['editHint'].forEach(i=>{const e=document.getElementB
 let reordering=false;
 function setReorder(on){reordering=on;const L=$('#list');L.classList.toggle('rxReorder',on);reBtn.textContent=on?'סיום':'⇅ סידור';reBtn.classList.toggle('on',on);addBtn.hidden=on;if(modeBtn)modeBtn.hidden=on;hint.textContent=on?'גוררים בעזרת ≡ או לחיצה ארוכה על שורה':'';decorateRows()}
 /* ---- decorate rows after every render ---- */
-function decorateRows(){document.querySelectorAll('#list .planrow[data-route-id]').forEach(a=>{const id=a.dataset.routeId;const x=item(id);
+function decorateRows(){const byId=new Map(schedule().map(y=>[y.id,y]));document.querySelectorAll('#list .planrow[data-route-id]').forEach(a=>{const id=a.dataset.routeId;const x=byId.get(id);
   let more=a.querySelector('.rxMore');if(!more){more=btn('rxMore','•••',e=>{e.stopPropagation();taskSheet(id)},'פעולות למשימה');const ar=a.querySelector('.planarrow');ar?a.insertBefore(more,ar):a.append(more)}
   let h=a.querySelector('.rxHandle');const locked=isLocked(x);
   if(!h){h=document.createElement('span');h.className='rxHandle';h.setAttribute('aria-hidden','true');a.prepend(h);h.addEventListener('pointerdown',e=>startDrag(e,a,true))}
@@ -792,15 +792,18 @@ let lp=null;Lst.addEventListener('pointerdown',e=>{if(!reordering)return;const a
  const cancel=ev=>{if(lp&&(Math.abs(ev.clientX-sx)>8||Math.abs(ev.clientY-sy)>8)){clearTimeout(lp);lp=null}};a.addEventListener('pointermove',cancel,{once:false});a.addEventListener('pointerup',()=>{if(lp){clearTimeout(lp);lp=null}},{once:true})});
 let drag=null;
 function startDrag(e,a,fromHandle){if(!reordering||drag)return;const id=a.dataset.routeId;if(isLocked(item(id)))return;e.preventDefault&&e.preventDefault();
- const r=a.getBoundingClientRect();const mk=document.createElement('div');mk.className='rxDrop';mk.hidden=true;Lst.append(mk);
- drag={id,a,y0:e.clientY,top:r.top,mk,target:null,after:false};a.classList.add('rxLifted');document.body.classList.add('rxDragging');try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}
- window.addEventListener('pointermove',onMove,{passive:false});window.addEventListener('pointerup',onUp);window.addEventListener('pointercancel',onCancel);window.addEventListener('touchmove',stopTouch,{passive:false})}
+ /* measure every row once; while dragging we only do arithmetic */
+ const sy=window.scrollY;const rows=[...Lst.querySelectorAll('.planrow[data-route-id]')].filter(r=>r!==a).map(r=>{const b=r.getBoundingClientRect();return {id:r.dataset.routeId,top:b.top+sy,bottom:b.bottom+sy,left:b.left,width:b.width}});
+ const mk=document.createElement('div');mk.className='rxDrop';mk.style.position='fixed';mk.hidden=true;document.body.append(mk);
+ drag={id,a,y0:e.clientY,s0:sy,mk,rows,target:null,after:false,cy:e.clientY,raf:0,scrollRaf:0};a.classList.add('rxLifted');a.style.willChange='transform';document.documentElement.style.overscrollBehavior='none';try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}
+ window.addEventListener('pointermove',onMove,{passive:false});window.addEventListener('pointerup',onUp);window.addEventListener('pointercancel',onCancel);window.addEventListener('touchmove',stopTouch,{passive:false});edgeScroll()}
 function stopTouch(e){if(drag)e.preventDefault()}
-function onMove(e){if(!drag)return;e.preventDefault();const d=drag;d.a.style.transform='translateY('+(e.clientY-d.y0)+'px) scale(1.02)';
- d.a.style.pointerEvents='none';const el=document.elementFromPoint(e.clientX,e.clientY);d.a.style.pointerEvents='';const t=el&&el.closest('.planrow[data-route-id]');
- if(t&&t!==d.a&&!(TIME_DAY?false:false)){const rr=t.getBoundingClientRect();const after=e.clientY>rr.top+rr.height/2;d.target=t.dataset.routeId;d.after=after;const lr=Lst.getBoundingClientRect();d.mk.hidden=false;d.mk.style.top=((after?rr.bottom:rr.top)-lr.top-1)+'px'}
- if(e.clientY<90)window.scrollBy(0,-14);else if(e.clientY>window.innerHeight-110)window.scrollBy(0,14)}
-function endDrag(){if(!drag)return;drag.a.classList.remove('rxLifted');drag.a.style.transform='';drag.mk.remove();document.body.classList.remove('rxDragging');window.removeEventListener('pointermove',onMove);window.removeEventListener('pointerup',onUp);window.removeEventListener('pointercancel',onCancel);window.removeEventListener('touchmove',stopTouch)}
+function onMove(e){if(!drag)return;e.preventDefault();drag.cy=e.clientY;if(!drag.raf)drag.raf=requestAnimationFrame(paintDrag)}
+function paintDrag(){const d=drag;if(!d)return;d.raf=0;const sy=window.scrollY;d.a.style.transform='translateY('+(d.cy-d.y0+sy-d.s0)+'px) scale(1.02)';
+ const y=d.cy+sy;let t=null;for(const r of d.rows){if(y<r.bottom){t=r;break}}if(!t)t=d.rows[d.rows.length-1];if(!t)return;
+ const after=y>(t.top+t.bottom)/2;d.target=t.id;d.after=after;d.mk.hidden=false;d.mk.style.left=(t.left+6)+'px';d.mk.style.width=(t.width-12)+'px';d.mk.style.top=((after?t.bottom:t.top)-sy-1)+'px'}
+function edgeScroll(){if(!drag)return;const y=drag.cy;const v=y<90?-12:y>window.innerHeight-110?12:0;if(v){window.scrollBy(0,v);paintDrag()}drag.scrollRaf=requestAnimationFrame(edgeScroll)}
+function endDrag(){if(!drag)return;cancelAnimationFrame(drag.raf);cancelAnimationFrame(drag.scrollRaf);drag.a.classList.remove('rxLifted');drag.a.style.transform='';drag.a.style.willChange='';drag.mk.remove();document.documentElement.style.overscrollBehavior='';window.removeEventListener('pointermove',onMove);window.removeEventListener('pointerup',onUp);window.removeEventListener('pointercancel',onCancel);window.removeEventListener('touchmove',stopTouch)}
 function onUp(){if(!drag)return;const {id,target,after}=drag;endDrag();drag=null;if(target&&target!==id)moveNear(id,target,after)}
 function onCancel(){endDrag();drag=null}
 }
@@ -877,17 +880,23 @@ function decoratePlan(){const L=$q('#list');if(!L)return;const rows=schedule();c
   if(isAnchor(x)){a.classList.add('pdAnc');a.classList.remove('pdFlex');t.textContent=fmt(x.t);const s=a.querySelector('.planbody strong');const tgx=anchorTag(x);if(s&&tgx&&!a.querySelector('.pdTag')){const tg=el('span','pdTag',tgx);s.after(tg)}
    a.querySelectorAll('.planmeta span').forEach(sp=>{if(/^(שעת יעד|שעה מהמקור החי)$/.test(sp.textContent.trim()))sp.remove()})}
   else{a.classList.add('pdFlex');a.classList.remove('pdAnc');k++;t.textContent=String(k)}});
- $$q('#list .pdGap').forEach(n=>n.remove());
+ const oldGaps=$$q('#list .pdGap');const want=[];
  const today=isToday(),now=nowMin();let prevT=null,cnt=0;
  $$q('#list .planrow[data-route-id]').forEach(a=>{const x=byId[a.dataset.routeId];if(!x)return;
   if(isAnchor(x)){if(cnt>0&&!state.done[x.id]){const from=Math.max(prevT==null?(today?now:x.t-cnt*35):prevT,today?now:0);const gap=x.t-from;
-    if(gap>=30){const lo=Math.max(1,Math.floor(gap/45)),hi=Math.max(lo+1,Math.ceil(gap/30));const n=el('div','pdGap','עד '+fmt(x.t)+' יש זמן לכ־\u2066'+lo+'–'+hi+'\u2069 מתקנים');const prev=a.previousElementSibling;(prev&&prev.matches('h2.planarea')?prev:a).before(n)}}
+    if(gap>=30){const lo=Math.max(1,Math.floor(gap/45)),hi=Math.max(lo+1,Math.ceil(gap/30));want.push({txt:'עד '+fmt(x.t)+' יש זמן לכ־\u2066'+lo+'–'+hi+'\u2069 מתקנים',a})}}
    prevT=x.t;cnt=0}else if(!state.done[x.id])cnt++});
+ const same=oldGaps.length===want.length&&oldGaps.every((g,k)=>{const prev=want[k].a.previousElementSibling;const at=prev&&prev.matches('h2.planarea')?prev:want[k].a;return g.textContent===want[k].txt&&g.nextElementSibling===at});
+ if(!same){oldGaps.forEach(n=>n.remove());want.forEach(w=>{const n=el('div','pdGap',w.txt);const prev=w.a.previousElementSibling;(prev&&prev.matches('h2.planarea')?prev:w.a).before(n)})}
  /* leave-on-time card */
  let card=$q('#pdLeave');const nx=today?rows.find(x=>isAnchor(x)&&!state.done[x.id]&&x.t>=now&&x.t-now<=30):null;
  if(nx){if(!card){card=el('div','pdLeave');card.id='pdLeave';L.before(card)}card.replaceChildren();const sp=el('span');const l1=el('span',null,'בעוד '+(nx.t-now)+' דק׳ צריך לצאת אל');const nm=el('b',null,nx.r[1]);nm.dir='auto';const l2=el('span','pdLeaveT',fmt(nx.t));sp.append(l1,nm,l2);
   const go=el('button',null,'הצג');go.type='button';go.onclick=()=>{try{const r=document.querySelector('#list .planrow[data-route-id="'+CSS.escape(nx.id)+'"]');r&&r.scrollIntoView({block:'center',behavior:'smooth'})}catch(_){}};card.append(sp,go)}else if(card)card.remove()}
-let pBusy=false;const LL=$q('#list');if(LL){new MutationObserver(()=>{if(pBusy)return;pBusy=true;requestAnimationFrame(()=>{decoratePlan();pBusy=false})}).observe(LL,{childList:true});decoratePlan();setInterval(decoratePlan,60000)}
+let pBusy=false;const LL=$q('#list');
+/* decorate without re-triggering ourselves: pause the observer while we change the list */
+const pObs=new MutationObserver(()=>{if(pBusy)return;pBusy=true;requestAnimationFrame(runPlan)});
+function runPlan(){pObs.disconnect();try{decoratePlan()}finally{pObs.takeRecords();if(LL)pObs.observe(LL,{childList:true});pBusy=false}}
+if(LL){runPlan();setInterval(()=>{if(!document.hidden)runPlan()},60000)}
 
 /* ---------- map tab (replaces secrets tab; secrets stay below the map) ---------- */
 const tabS=$q('#tabSecrets');
@@ -905,12 +914,20 @@ if(sv&&window.PD_MAPS){const box=el('section','pdMap');const kick=el('div','pdKi
 /* ---------- Hebrew right, English left ---------- */
 const SKIP='button,input,select,textarea,time,svg,script,style,option,.plantime,.pdNum,nav,nav *,.tabs,.tabs *,.rxMeta,.rxT,.fmProg,.pdGap,.pdLegend,.pdPill,.pdPill *,bdi';
 const HEB=/[\u0590-\u05ff]/,LAT=/[A-Za-z]/;
-function fixDir(){document.querySelectorAll('main *,.rxWrap *,#famMini *').forEach(e=>{if(e.children.length||e.closest(SKIP))return;const tx=e.textContent.trim();if(!tx||!(HEB.test(tx)||LAT.test(tx)))return;
-  const d=HEB.test(tx)?'rtl':'ltr';if(e.getAttribute('dir')!==d)e.setAttribute('dir',d);if(!e.hasAttribute('data-pd-dir'))e.setAttribute('data-pd-dir','')});
- /* headings with a count: direction from their words */
- document.querySelectorAll('main h2,main h3').forEach(h=>{if(!h.children.length||h.closest(SKIP))return;const d=HEB.test(h.textContent)?'rtl':'ltr';if(h.getAttribute('dir')!==d)h.setAttribute('dir',d)});
- /* a card follows its title: English title -> the whole card text aligns left */
- document.querySelectorAll('#list .planbody,.waitname,.foodopen>div,.rxItem .rxN,.pdDayMain').forEach(c=>{const t=c.querySelector('strong,b');if(!t)return;const ltr=!HEB.test(t.textContent);if(c.classList.contains('pdL')!==ltr||c.classList.contains('pdR')===ltr){c.classList.toggle('pdL',ltr);c.classList.toggle('pdR',!ltr)}})}
-let dBusy=false;new MutationObserver(()=>{if(dBusy)return;dBusy=true;requestAnimationFrame(()=>{fixDir();dBusy=false})}).observe(document.body,{childList:true,subtree:true});fixDir();
+function dirLeaf(e){if(e.children.length)return;const tx=e.textContent.trim();if(!tx||!(HEB.test(tx)||LAT.test(tx)))return;
+ const d=HEB.test(tx)?'rtl':'ltr';if(e.getAttribute('dir')!==d)e.setAttribute('dir',d);if(!e.hasAttribute('data-pd-dir'))e.setAttribute('data-pd-dir','')}
+const CARD='#list .planbody,.waitname,.foodopen>div,.rxItem .rxN,.pdDayMain';
+function dirCard(c){const t=c.querySelector('strong,b');if(!t)return;const ltr=!HEB.test(t.textContent);if(c.classList.contains('pdL')!==ltr||c.classList.contains('pdR')===ltr){c.classList.toggle('pdL',ltr);c.classList.toggle('pdR',!ltr)}}
+function dirHead(h){if(!h.children.length)return;const d=HEB.test(h.textContent)?'rtl':'ltr';if(h.getAttribute('dir')!==d)h.setAttribute('dir',d)}
+function fixDir(root){const r=root||document.body;if(r.nodeType!==1)return;if(r.closest(SKIP)){const c=r.closest(CARD);if(c)dirCard(c);return}if(!r.closest('main,.rxWrap,#famMini')&&!r.querySelector('main,.rxWrap,#famMini'))return;
+ const cards=new Set();const rc=r.closest(CARD);if(rc)cards.add(rc);
+ const w=document.createTreeWalker(r,NodeFilter.SHOW_ELEMENT,{acceptNode:n=>n.matches(SKIP)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+ for(let e=r;e;e=w.nextNode()){if(!e.children.length){dirLeaf(e)}else{if(e.tagName==='H2'||e.tagName==='H3')dirHead(e);if(e.matches(CARD))cards.add(e)}}
+ r.querySelectorAll(CARD).forEach(c=>cards.add(c));if(r.matches(CARD))cards.add(r);cards.forEach(dirCard)}
+/* only look at what changed, never rescan the whole page */
+let pend=new Set(),dRaf=0;
+new MutationObserver(recs=>{for(const r of recs){const t=r.type==='characterData'?r.target.parentElement:r.target;if(t)pend.add(t);r.addedNodes.forEach(n=>{if(n.nodeType===1)pend.add(n)})}
+ if(!dRaf)dRaf=requestAnimationFrame(()=>{dRaf=0;const list=[...pend];pend=new Set();list.forEach(n=>{if(n.isConnected)fixDir(n)})})}).observe(document.body,{childList:true,subtree:true,characterData:true});
+fixDir();
 })();
 </script></body></html>
