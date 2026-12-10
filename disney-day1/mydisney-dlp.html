@@ -475,6 +475,52 @@ body.pdOnToday header,body.pdOnToday #settingsPanel{display:none!important}
 .pdW.now{font-weight:800}
 #list .planmeta .pdHide{display:none}
 .pdNext .pdNextT{color:#fff!important}
+/* ---- Plan: one simple list ---- */
+body.pdOnPlan header,body.pdOnPlan #settingsPanel{display:none!important}
+#planView>*:not(#pdPlan){display:none!important}
+.pdPlan{display:flex;flex-direction:column;gap:10px;padding:6px 0 24px}
+.pdPBar{display:flex;align-items:center;gap:8px}
+.pdPBar .pdProg{margin-left:auto}
+.pdAddB{height:34px;padding:0 14px;border-radius:17px;border:0;background:#14283C;color:#fff;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
+.pdFold{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:46px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:#fff;font:inherit;font-size:14.5px;color:var(--ink);cursor:pointer}
+.pdFold span{color:var(--muted);font-size:13.5px}
+.pdList{display:flex;flex-direction:column;margin-top:2px}
+.pdList.pdIn{margin:0 0 4px;padding-left:4px}
+.pdIt{display:flex;align-items:stretch;gap:12px;min-height:56px}
+.pdRail{position:relative;width:58px;flex:none;display:flex;justify-content:flex-end}
+.pdRail:before{content:'';position:absolute;right:13px;top:0;bottom:0;width:2px;background:#DCE3EF}
+.pdIt:first-child .pdRail:before{top:18px}.pdIt:last-child .pdRail:before{bottom:calc(100% - 18px)}
+.pdTime{position:absolute;right:34px;top:9px;font-size:14px;font-weight:800;color:var(--ink);white-space:nowrap}
+.pdDot{position:relative;z-index:1;margin-top:9px;width:28px;height:28px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.pdDot:before{content:'';width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid #9AA8C4;box-sizing:border-box}
+.pdIt.fix .pdDot:before{background:#E5A92B;border-color:#E5A92B}
+.pdIt.done .pdDot:before{width:18px;height:18px;background:#14283C;border-color:#14283C}
+.pdIt.done .pdDot:after{content:'';position:absolute;left:12px;top:8px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.pdIt.now .pdDot:before{width:20px;height:20px;border:3px solid #1D4E9E;box-shadow:0 0 0 5px rgba(29,78,158,.15)}
+.pdBody{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:8px 0 12px;border:0;background:none;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+.pdIt.now .pdBody{background:#fff;border:1.5px solid #C9D6EE;border-radius:16px;padding:11px 14px;margin:2px 0 10px}
+.pdNowK{font-size:10.5px;letter-spacing:.14em;font-weight:800;color:#1D4E9E}
+.pdName{font-size:16px;font-weight:700;line-height:1.25}
+.pdIt.done .pdName{color:#8A93A8;text-decoration:line-through;font-weight:600}
+.pdMeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.pdMeta>span+span:not(.pdW):not(.pdMx):before{content:'· ';}
+.pdMeta .pdW{height:20px;font-size:11.5px;padding:0 7px}
+.pdMx{color:#1D4E9E;font-weight:700}
+.pdShT{margin:0 0 2px!important;font-size:21px!important;font-weight:800!important;color:var(--ink)!important;text-align:left!important}
+.pdShM{margin:0 0 8px;font-size:13.5px;color:var(--muted)}
+.pdShD{margin:0 0 6px;font-size:14px;line-height:1.5;color:#3A4560}
+.pdShA{display:flex;gap:8px;margin:8px 0 4px}
+.pdShOk{flex:1;height:50px;border:0;border-radius:15px;background:#14283C;color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+.pdShLt{flex:1;height:50px;border-radius:15px;border:1px solid #C9D2E3;background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.pdShL{display:flex;flex-direction:column;margin-top:6px;border-top:1px solid var(--line)}
+.pdShL>*{display:block;min-height:48px;padding:13px 2px;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;font-size:15px;font-weight:600;color:var(--ink);text-align:left;text-decoration:none;cursor:pointer}
+.pdShL>*:last-child{border-bottom:0}
+.pdShRm{color:#B42323!important}
+.pdRail{width:72px}
+.pdTime{right:34px}
+body.pdOnPlan #famMini,body.pdOnToday #famMini{display:none!important}
+.rxRow,.rxRow .rxN,.rxOpt,.rxItem,.rxSheet h3,.rxSub,.rxLabel{text-align:left!important}
+.rxRow .rxT{display:none}
 </style><style id="en-fix">body.dx-compact header{padding:12px 62px 12px 16px!important}body.dx-compact #settingsToggle{left:auto!important;right:14px!important;top:14px!important;bottom:auto!important}</style></head><body><script id="family-nav">const PLAN_NAV={"1-1": "48.873838,2.77408", "1-2": "48.874152,2.774606", "1-3": "48.874461,2.774518", "1-4": "48.874365,2.775025", "1-5": "48.87469,2.776084", "1-6": "48.873908,2.775168", "1-7": "48.873545,2.775157", "2-0": "48.873101,2.776212", "2-3": "48.87343,2.777947", "2-5": "48.874677,2.778782", "2-6": "48.873417,2.778797", "2-7": "48.873651,2.778863", "2-8": "48.873486,2.778457", "2-11": "48.873101,2.776212", "2-12": "48.87308,2.775918", "3-0": "48.871327,2.778946", "3-4": "48.871528,2.774787", "3-5": "48.870977,2.776827", "3-6": "48.873493,2.773381", "3-7": "48.872429,2.772029", "3-8": "48.873101,2.776212"};</script><div id="pullHint" role="status" aria-live="polite"></div><main><header><img class="castleArt" src="./magic-v2-assets/castle.svg" alt=""><div class="headrow"><div><small>DISNEYLAND PARIS · 07 DEC 2026 </small><h1>Our day at Disney</h1></div><button id="settingsToggle" aria-label="Settings" aria-expanded="false" aria-controls="settingsPanel"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg></button></div><div class="livecompact"><span id="liveDot" class="liveDot"></span><p id="liveStatus" role="status">Waiting for data…</p><button id="refreshLive" aria-label="Refresh data">↻</button></div><p id="progress"></p><div class="bar"><i id="bar"></i></div></header><div style="display:flex;gap:6px;margin:7px 0" aria-label="Choose day"><a href="./demo.html" style="flex:1;text-align:center;padding:8px;border-radius:8px;text-decoration:none;background:#14283c;color:#ffd16c;font-size:12px;font-weight:700">Day 1 · Disneyland</a><a href="./demo-day2.html" style="flex:1;text-align:center;padding:8px;border-radius:8px;text-decoration:none;background:#fff;color:#14283c;font-size:12px;font-weight:700">Day 2 · Adventure World</a></div><section id="settingsPanel" class="panel settings" hidden><div class="flex"><label for="arrival">Park entry time</label><input id="arrival" type="time" value="10:00"><button id="apply">Update route</button><button id="now">We’ve entered</button></div><p class="notice">Paris time. Rides are flexible; shows and virtual queues stay at their target times. If there’s no time, tasks are marked “If time allows”. Verify times in the official app.</p></section><nav class="tabs" aria-label="Bottom navigation"><button id="tabPlan" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="15" height="17" rx="2"/><path d="M9 3v3m7-3v3M5 9h15m-11 6 2 2 5-5"/></svg><span>Route</span></button><button id="tabWait" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg><span>Waits</span></button><button id="tabShows" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.7L21 10l-4.5 4.3 1 6.2-5.5-3-5.5 3 1-6.2L3 10l6.3-1.3z"/></svg><span>Shows</span></button><button id="tabSecrets" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c0 6-3 9-9 9 6 0 9 3 9 9 0-6 3-9 9-9-6 0-9-3-9-9ZM20 2v5m-2.5-2.5h5M4 17v5m-2.5-2.5h5"/></svg><span>Secrets</span></button><button id="tabFood" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v6a3 3 0 0 0 6 0V3M7 3v18M18 3c-3 3-4 6-4 10h5M19 3v18"/></svg><span>Food</span></button></nav><div id="planView"><section class="panel nextcompact"><div class="next" id="next"></div><div id="priorityCountdown" hidden></div><p id="recommend"></p></section><div class="flex filters"><button data-filter="all" class="active">All</button><button data-filter="open">Open</button><button data-filter="fixed">Shows and alerts</button></div><div id="list"></div></div><section id="waitView" class="panel" hidden><div class="flex"><h2 style="margin:0;flex:1">All rides in the park</h2><button id="waitRefresh">Refresh</button></div><p id="waitStatus" class="notice" role="status">Waiting for data…</p><p class="notice">Disneyland Park · sorted from shortest to longest queue. Rides with unknown times or closed appear at the end.</p><label for="areaFilter" class="notice">Filter by area</label><select id="areaFilter" class="areaSelect"><option value="">All areas</option><option>Main Street</option><option>Fantasyland</option><option>Discoveryland</option><option>Frontierland</option><option>Adventureland</option><option>The castle</option><option>Unknown area</option></select><div id="waitRows"></div><p class="notice">Source: ThemeParks.wiki, not an official source. <a href="https://www.disneylandparis.com/en-gb/mobile-app/">Check in the Disney app</a></p></section><section id="showsView" class="panel" hidden><h2 style="margin:0 0 8px">Show times available</h2><div class="showmode" dir="ltr" role="tablist" aria-label="Show view"><button type="button" data-showmode="time" role="tab">By time</button><button type="button" data-showmode="show" role="tab">By show</button></div><div class="showfilters" aria-label="Filter shows"><button data-showfilter="all" class="active">All</button><button data-showfilter="show">Shows</button><button data-showfilter="meet">Characters</button></div><div id="showTimeline" dir="ltr"></div><div id="showList"></div><p class="notice">Times from a third-party source. Verify in the official app.</p></section><section id="foodView" hidden>
 
 <div id="foodHome"><div class="foodactions"><button id="gfHub">🌾 Celiac centre</button><button id="gfStaff">FR · Show to staff</button></div><input id="foodSearch" type="search" placeholder="Search restaurant or area…" aria-label="Search restaurants"><div class="foodfilters"><button data-foodfilter="all" aria-pressed="true">All</button><button data-foodfilter="reported" aria-pressed="false">Gluten-free info</button><button data-foodfilter="quick" aria-pressed="false">Quick service</button><button data-foodfilter="fav" aria-pressed="false">♡ Favourites</button></div><div id="foodRows"></div><p class="notice">Selected restaurants in Disneyland Park. Prices are estimates; hours and stock are not live.</p></div>
@@ -761,6 +807,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  if(inShows){try{const pl=showLocation(name);area=pl?pl[1]:''}catch(_){}}else{const r=b.closest('.waitrow');area=(r&&r.querySelector('.area')?.textContent||'').trim()}
  if(area==='Unknown area')area='';
  addTask({name,area,time,detail:inShows?'Show':'Ride',kind:inShows?'show':'ride'},'area',time,true)},true);
+window.pdRoute={taskSheet,moveSheet,postpone,removeTask,addSheet,setTime,item};
 /* ---- toolbar ---- */
 const tools=document.querySelector('.route-tools');const filters=document.querySelector('#planView .filters');
 const bar=document.createElement('div');bar.className='rxBar';
@@ -1024,6 +1071,53 @@ function renderToday(){if(tv.hidden)return;const rows=schedule();const open=rows
  /* one-time tip */
  let seen=false;try{seen=!!localStorage.getItem('mdp-tip-today')}catch(_){}
  if(!seen&&cur){const tip=el('div','pdTip');tip.append(el('b',null,'Tip: '),document.createTextNode('tap ✓ Done when you finish. Your next stop appears here automatically.'));const g=el('button',null,'Got it');g.type='button';g.onclick=()=>{try{localStorage.setItem('mdp-tip-today','1')}catch(_){}tip.remove()};tip.append(g);card.after(tip)}}
+/* ---- Plan: one simple list ---- */
+const pv=$q('#planView');const pl=el('section','pdPlan');pl.id='pdPlan';pv.prepend(pl);
+const isBefore=x=>/^before entry$/i.test(x.g||'');
+let foldOpen=false;
+function currentItem(rows){const open=rows.filter(x=>!state.done[x.id]&&!isBefore(x));const now=nowMin(),today=isToday();const anc=open.find(x=>x.r[3]&&(!today||x.t>=now-10));if(anc&&today&&anc.t-now<=20)return anc;return open[0]||null}
+function areaOf(x){try{return taskLand(x)||''}catch(_){return ''}}
+function sheetFor(x){const w=document.createElement('div');w.className='rxWrap';const sh=el('div','rxSheet');sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');sh.setAttribute('aria-label',x.r[1]);
+ const close=()=>w.remove();w.addEventListener('click',e=>{if(e.target===w)close()});
+ sh.append(el('div','rxGrab'),el('h3','pdShT',x.r[1]));
+ const meta=[];const a=areaOf(x);if(a)meta.push(a);if(x.r[3])meta.push('at '+fmt(x.t));const wv=x.r[3]?null:waitFor(x.r[1]);if(wv!=null)meta.push(wv+' min queue now');
+ const f=fit(x);if(f&&f.status==='some')meta.push(party.adults>=2?'Rider Switch':'not for everyone');if(f&&f.status==='adults')meta.push('adults only');
+ sh.append(el('p','pdShM',meta.join(' · ')));
+ let why='';try{const g=rideGuide(x.r[1]);if(g)why=g.why}catch(_){}
+ const desc=[x.r[2],why].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i);desc.forEach(d=>sh.append(el('p','pdShD',d)));
+ const acts=el('div','pdShA');const isDone=!!state.done[x.id];
+ const ok=el('button','pdShOk',isDone?'Mark as not done':'✓ Done');ok.type='button';ok.onclick=()=>{state.done[x.id]=!isDone;save();render();close()};acts.append(ok);
+ if(!x.r[3]&&!isDone){const lt=el('button','pdShLt','Later today');lt.type='button';lt.onclick=()=>{close();window.pdRoute&&pdRoute.postpone(x.id)};acts.append(lt)}
+ sh.append(acts);
+ const more=el('div','pdShL');const add=(t,fn,cls)=>{const b=el('button',cls||null,t);b.type='button';b.onclick=fn;more.append(b)};
+ if(x.r[3])add('Change time…',()=>{close();pdRoute.taskSheet(x.id)});
+ add('Move in the day…',()=>{close();pdRoute.moveSheet(x.id)});
+ let nav=null;try{nav=PLAN_NAV[x.id]}catch(_){}
+ if(nav){const l=el('a',null,'Directions in Maps');l.href='https://maps.apple.com/?daddr='+nav+'&dirflg=w';l.target='_blank';l.rel='noopener';more.append(l)}
+ add('Remove from plan',()=>{close();pdRoute.removeTask(x.id)},'pdShRm');
+ sh.append(more);w.append(sh);document.body.append(w);
+ document.addEventListener('keydown',function k(e){if(e.key==='Escape'){close();document.removeEventListener('keydown',k)}})}
+function itemRow(x,cur){const r=el('div','pdIt'+(state.done[x.id]?' done':'')+(x===cur?' now':'')+(x.r[3]?' fix':''));
+ const rail=el('div','pdRail');if(x.r[3])rail.append(el('span','pdTime',fmt(x.t)));
+ const dot=el('button','pdDot');dot.type='button';dot.setAttribute('aria-label',(state.done[x.id]?'Mark as not done: ':'Mark as done: ')+x.r[1]);dot.setAttribute('aria-pressed',String(!!state.done[x.id]));
+ dot.onclick=e=>{e.stopPropagation();state.done[x.id]=!state.done[x.id];save();render()};rail.append(dot);
+ const b=el('button','pdBody');b.type='button';if(x===cur&&!state.done[x.id])b.append(el('span','pdNowK','NOW'));b.append(el('span','pdName',x.r[1]));
+ const m=el('span','pdMeta');const a=areaOf(x);if(a)m.append(el('span',null,a));
+ if(!state.done[x.id]){const wv=x.r[3]?null:waitFor(x.r[1]);if(wv!=null)m.append(pillW(wv));const c=chip(fit(x));if(c&&c.textContent!=='♥ You love this')m.append(el('span','pdMx',c.textContent));
+  if(x.r[3]&&isToday()&&x.t-nowMin()>0&&x.t-nowMin()<=120)m.append(el('span',null,'leave by '+fmt(Math.max(0,x.t-15))))}
+ if(m.childNodes.length)b.append(m);b.onclick=()=>sheetFor(x);r.append(rail,b);return r}
+function renderPlan(){if(!pl.isConnected)return;const rows=schedule();const doneN=rows.filter(x=>state.done[x.id]).length;const cur=currentItem(rows);
+ pl.replaceChildren();
+ const d=new Date(visitDate+'T12:00:00');
+ pl.append(el('div','pdKicker',d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}).toUpperCase()+' · '+(PD_PARK==='dlp'?'DISNEYLAND PARK':'ADVENTURE WORLD')),el('div','pdHello','Your day'));
+ const bar=el('div','pdPBar');const dp=el('button','pdTDay');dp.type='button';dp.append(el('span',null,'Day '+PD_DAY+' · '),el('b',null,PD_PARK==='dlp'?'Disneyland Park':'Adventure World'),el('span',null,' ▾'));dp.onclick=()=>{const p=$q('.pdPill');p&&p.click()};
+ const dn=el('span','pdProg',doneN+' done ✓');const ad=el('button','pdAddB','+ Add');ad.type='button';ad.onclick=()=>window.pdRoute&&pdRoute.addSheet();bar.append(dp,dn,ad);pl.append(bar);
+ const before=rows.filter(isBefore),rest=rows.filter(x=>!isBefore(x));
+ if(before.length){const bd=before.filter(x=>state.done[x.id]).length;const f=el('button','pdFold');f.type='button';f.setAttribute('aria-expanded',String(foldOpen));
+  f.append(el('b',null,'Before the park'),el('span',null,before.length+' steps · '+(bd===before.length?'done ✓':bd+' done')+(foldOpen?'  ▴':'  ▾')));f.onclick=()=>{foldOpen=!foldOpen;renderPlan()};pl.append(f);
+  if(foldOpen){const box=el('div','pdList pdIn');before.forEach(x=>box.append(itemRow(x,null)));pl.append(box)}}
+ const list=el('div','pdList');rest.forEach(x=>list.append(itemRow(x,cur)));pl.append(list);
+ if(!rest.length)pl.append(el('p','pdUpE','Nothing planned yet. Tap “+ Add” to add rides, shows or meals.'))}
 /* ---- 4 tabs: Today · Plan · Queues · Map ---- */
 const nav=$q('nav.tabs');const tPlan=$q('#tabPlan'),tWait=$q('#tabWait'),tShows=$q('#tabShows'),tFood=$q('#tabFood'),tMap=$q('#tabSecrets');
 const tToday=document.createElement('button');tToday.id='tabToday';tToday.type='button';tToday.setAttribute('aria-selected','false');
@@ -1031,13 +1125,14 @@ tToday.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke
 if(nav&&tPlan){nav.insertBefore(tToday,nav.firstChild);[tShows,tFood].forEach(b=>{if(b)b.hidden=true});
  const lab=(b,t)=>{const s=b&&b.querySelector('span');if(s)s.textContent=t};lab(tPlan,'Plan');lab(tWait,'Queues');lab(tMap,'Map')}
 const orig=window.selectView;
-window.selectView=function(v,scroll){if(v==='today'){['planView','waitView','showsView','foodView','secretsView'].forEach(i=>{const e=document.getElementById(i);if(e)e.hidden=true});tv.hidden=false;document.body.classList.add('pdOnToday');
+window.selectView=function(v,scroll){if(v==='today'){['planView','waitView','showsView','foodView','secretsView'].forEach(i=>{const e=document.getElementById(i);if(e)e.hidden=true});tv.hidden=false;document.body.classList.add('pdOnToday');document.body.classList.remove('pdOnPlan');
   document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',String(b===tToday)));try{sessionStorage.setItem('mdp-view','today')}catch(_){}if(scroll!==false)window.scrollTo(0,0);renderToday();return}
- tv.hidden=true;document.body.classList.remove('pdOnToday');tToday.setAttribute('aria-selected','false');try{sessionStorage.setItem('mdp-view',v)}catch(_){}return orig.apply(this,arguments)};
+ tv.hidden=true;document.body.classList.remove('pdOnToday');document.body.classList.toggle('pdOnPlan',v==='plan');tToday.setAttribute('aria-selected','false');try{sessionStorage.setItem('mdp-view',v)}catch(_){}return orig.apply(this,arguments)};
 tToday.onclick=()=>selectView('today');
 let sv=null;try{sv=sessionStorage.getItem('mdp-view')}catch(_){}
 selectView(!sv||sv==='today'?'today':sv,false);
 setInterval(()=>{if(!tv.hidden&&!document.hidden)renderToday()},60000);
-const origR=window.render;if(typeof origR==='function'){window.render=function(){const r=origR.apply(this,arguments);try{if(!tv.hidden)renderToday()}catch(_){}return r}}
+const origR=window.render;if(typeof origR==='function'){window.render=function(){const r=origR.apply(this,arguments);try{if(!tv.hidden)renderToday();renderPlan()}catch(e){console.error(e)}return r}}
+try{renderPlan()}catch(e){console.error(e)}
 })();
 </script></body></html>
