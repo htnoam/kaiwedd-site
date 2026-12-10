@@ -481,6 +481,7 @@ function planView(w,pl){const st=stateOf(DAY);
  const add=el('div','addrow');add.append(btn('addb','+ Ride',addRideSheet),btn('addb','+ Show',addShowSheet),btn('addb','+ Break',addBreakSheet));w.append(add);
  const sec=el('div','addrow');sec.append(btn('lnkb','Order of my must-dos',orderSheet),btn('lnkb','Day settings',settingsSheet));w.append(sec);
  if(USER){const acc=el('div','acct');acc.append(el('span',null,'Signed in as '+USER.email),btn('lnkb','Sign out',signOut));w.append(acc)}
+ else if(sb){const acc=el('div','acct');acc.append(el('span',null,'Saved on this phone only'),btn('lnkb','Sign in to save it',()=>{location.href=location.pathname+'?signin=1'}));w.append(acc)}
  w.append(el('div','foot2','Usual queue for each hour from 2025 data; live queues and show times on the day. Park hours '+fmt(pl.ctx.o)+'–'+fmt(pl.ctx.c)+(pl.ctx.src==='official'?'':' (usual hours)')+'. '+NOTICE))}
 /* ---------- sheets ---------- */
 function sheet(title,build){const wr=el('div','shw');const sh=el('div','sh');sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');sh.setAttribute('aria-label',title);
@@ -563,7 +564,7 @@ function queueView(w){const d=trip.days[DAY-1];const today=d.date===todayISO();c
 const SB_URL='https://kqncdtcvlbsnjpnookft.supabase.co',SB_KEY='sb_publishable_baM7kWrdXx7a5TeFqv-Yuw_WMl_P6qk';
 const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,detectSessionInUrl:true,flowType:'implicit'}}):null;
 let USER=null,pushT=null,pulling=false;
-const myKeys=()=>Object.keys(localStorage).filter(k=>k.startsWith('mdp3-'));
+const myKeys=()=>Object.keys(localStorage).filter(k=>k.startsWith('mdp3-')&&k!=='mdp3-guest');
 function snapshot(){const o={};myKeys().forEach(k=>{try{o[k]=JSON.parse(localStorage.getItem(k))}catch(e){}});return o}
 async function push(){if(!sb||!USER||pulling)return;try{await sb.from('user_plans').upsert({user_id:USER.id,data:snapshot(),updated_at:new Date().toISOString()})}catch(e){}}
 const _set=ls.set;ls.set=function(k,v){_set(k,v);if(USER&&String(k).startsWith('mdp3-')){clearTimeout(pushT);pushT=setTimeout(push,800)}};
@@ -583,7 +584,8 @@ function signInScreen(){INQ=true;const s=screen(true);const c=el('div','center')
   const go=btn('btn gold','Send me a code',async()=>{const em=inp.value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){msg.textContent='Enter a valid email address.';return}
    go.disabled=true;go.textContent='Sending…';msg.textContent='';const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname}});go.disabled=false;go.textContent='Send me a code';
    if(error){msg.textContent=/rate|limit|security purposes/i.test(error.message)?'Too many emails just now. Wait a minute and try again.':'Couldn’t send the email. Try again.';return}step2(em)});
-  inp.onkeydown=e=>{if(e.key==='Enter')go.click()};inp.oninput=()=>{msg.textContent=''};box.append(inp,go,msg);inp.focus()}
+  inp.onkeydown=e=>{if(e.key==='Enter')go.click()};inp.oninput=()=>{msg.textContent=''};
+  const skip=btn('alink','Continue without an account (saved on this phone only)',()=>{try{localStorage.setItem('mdp3-guest','1')}catch(e){}startApp()});box.append(inp,go,msg,skip);inp.focus()}
  function step2(em){box.replaceChildren();const t=el('p','sub','We sent an email to '+em+'. Tap the link in it, or type the code from it here.');t.style.color='#E3E9F6';
   const inp=el('input','ain');inp.inputMode='numeric';inp.autocomplete='one-time-code';inp.maxLength=8;inp.placeholder='Code';inp.setAttribute('aria-label','Code from the email');
   const go=btn('btn gold','Sign in',async()=>{const code=inp.value.replace(/\D/g,'');if(code.length<6){msg.textContent='Enter the code from the email.';return}go.disabled=true;
@@ -605,8 +607,8 @@ function startApp(){if(!valid(trip)||P.get('edit')){step=P.get('edit')?0:-1;rend
 (async function boot(){
  if(!sb){startApp();return}/* sign-in service unreachable: work on this phone only */
  let session=null;try{session=(await sb.auth.getSession()).data.session}catch(e){}
- if(!session){signInScreen();return}
- USER=session.user;if(location.hash.includes('access_token'))history.replaceState(null,'',location.pathname+location.search);
+ if(!session){if(localStorage.getItem('mdp3-guest')==='1'&&!P.get('signin')){startApp();return}signInScreen();return}
+ USER=session.user;try{localStorage.removeItem('mdp3-guest')}catch(e){}if(location.hash.includes('access_token'))history.replaceState(null,'',location.pathname+location.search);
  if(await pull()){location.reload();return}
  startApp()})();
 window.MDP3.signOut=signOut;
