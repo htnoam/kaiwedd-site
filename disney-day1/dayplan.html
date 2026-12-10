@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#14283C">
-<title>Your Disney day · built around your shows</title>
+<title>ParkDay Paris · your park day, planned</title>
 <style>
 :root{--ink:#13234A;--muted:#6B7491;--line:#E4E8F1;--navy:#14283C;--blue:#1D4E9E;--gold:#E5A92B;--goldt:#B07A12;--bg:#F4F6FB;--ok:#1F7A4D;--okb:#E5F4EC;--mid:#8A5A00;--midb:#FFF3D6;--hi:#A3322B;--hib:#FBE7E5}
 *{box-sizing:border-box}
@@ -125,6 +125,8 @@ h1{margin:0;font-size:28px;line-height:1.15;font-weight:800;letter-spacing:-.01e
 .chip.past{opacity:.45;text-decoration:line-through}
 .auth{width:100%;display:flex;flex-direction:column;gap:10px;margin-top:8px}.ain{height:54px;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:17px;padding:0 16px;width:100%}.ain::placeholder{color:#9FAACC}.amsg{min-height:20px;color:#FFD38A;font-size:14px}.alink{border:0;background:none;color:#C9D3EA;font-size:14px;text-decoration:underline;padding:6px}
 .acct{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted);padding:4px 2px;flex-wrap:wrap}
+.logo{flex:none;filter:drop-shadow(0 6px 18px rgba(0,0,0,.35))}.logo svg{width:100%;height:100%;display:block}
+.notice{margin:0;padding:6px 26px calc(env(safe-area-inset-bottom,0px) + 16px);text-align:center;font-size:11.5px;line-height:1.5;color:#9FAACC}
 .closeb{height:46px;border-radius:14px;border:1px solid var(--line);background:#fff;font-weight:700}
 .muted{color:var(--muted)!important}
 .sh b{font-size:14.5px}
@@ -245,15 +247,19 @@ function reasonFor(r,m,w,ctx,prev){const later=[];for(let t=m+90;t<=ctx.c-30;t+=
  if(prev&&prev===r.area)return 'Right next to your last stop, so almost no walking.';
  return 'Fits well here: short walk and a fair queue for this time.'}
 function switchNote(r,party){const f=fit(r,party);if(f.s==='all')return '';if(party.adults>=2)return 'Rider Switch: one adult rides while the other waits with the '+((party.babies||0)>0?'little ones':'children')+', then you swap without queueing again. Ask the Cast Member at the entrance.';return 'Not everyone in your group can ride this one.'}
+const LOGO_SVG='<svg viewBox="0 0 120 120" role="img" aria-label="ParkDay Paris"><defs><clipPath id="pdclip"><rect width="120" height="120" rx="30"/></clipPath></defs><g clip-path="url(#pdclip)"><rect width="120" height="120" fill="#1D4E9E"/><g stroke="#F2C14E" stroke-width="5" stroke-linecap="round"><path d="M60 18v10M33 29l7 7M87 29l-7 7M22 56h10M88 56h10"/></g><circle cx="60" cy="58" r="20" fill="#F2C14E"/><path d="M0 78c22-12 44-14 64-6s38 6 56-4v52H0z" fill="#14283C"/><path d="M28 110c8-14 26-16 34-24s20-10 30-8" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="1 9" stroke-linecap="round"/><path d="M92 62c-7 0-12 5-12 11 0 8 12 19 12 19s12-11 12-19c0-6-5-11-12-11z" fill="#fff"/><circle cx="92" cy="73" r="4.5" fill="#1D4E9E"/></g></svg>';
+function noticeEl(){const n=el('p','notice',NOTICE);return n}
+function logoEl(size){const d=el('div','logo');d.style.width=d.style.height=size+'px';d.innerHTML=LOGO_SVG;return d}
+const NOTICE='ParkDay Paris is an independent planner. It is not affiliated with or endorsed by Disneyland Paris or The Walt Disney Company.';
 function screen(dark){app.replaceChildren();document.body.classList.toggle('dark',!!dark);const s=el('div','scr'+(dark?' sky':''));app.append(s);window.scrollTo(0,0);return s}
 function head(s,n){const q=el('div','q');const top=el('div','top');const back=btn('back','‹',()=>{step--;render()});back.setAttribute('aria-label','Back');
  const pr=el('div','prog');const i=el('i');i.style.width=((n+1)/NQ*100)+'%';pr.append(i);pr.setAttribute('role','progressbar');pr.setAttribute('aria-valuenow',String(n+1));pr.setAttribute('aria-valuemax',String(NQ));
  const sk=btn('skip','Skip',()=>{step++;render()});top.append(back,pr,sk);q.append(top,el('div','step','QUESTION '+(n+1)+' OF '+NQ));s.append(q);return q}
 function foot(s,label,fn){const f=el('div','foot');const b=btn('btn',label,fn);f.append(b);s.append(f);return b}
-function welcome(){const s=screen(true);const c=el('div','center');const im=el('img','castle');im.src='./magic-v2-assets/castle.svg';im.alt='';
- c.append(im,el('div','step','DISNEYLAND PARIS'),el('h1',null,'Your perfect Disney day, planned'));
+function welcome(){const s=screen(true);const c=el('div','center');const im=logoEl(120);
+ c.append(im,el('div','step','PARKDAY PARIS'),el('h1',null,'Your perfect park day, planned'));
  const p=el('p','sub','Answer 6 quick questions. Pick the shows you want to see and your must-do rides. We build the day around your shows and put each ride where its queue is shortest.');p.style.color='#C9D3EA';c.append(p);
- const w=el('div');w.style.width='100%';w.style.marginTop='18px';w.append(btn('btn gold','Let’s start',()=>{step=0;render()}),el('span','ghost','Takes about a minute'));c.append(w);s.append(c);
+ const w=el('div');w.style.width='100%';w.style.marginTop='18px';w.append(btn('btn gold','Let’s start',()=>{step=0;render()}),el('span','ghost','Takes about a minute'));c.append(w);s.append(c,noticeEl());
  c.querySelector('h1').style.color='#fff';c.querySelector('.step').style.color='#E7C873'}
 function dates(){const s=screen();const q=head(s,0);q.append(el('h1',null,'When are you going?'),el('p','sub','Pick your first day in the park.'));
  const f=el('div','datef');const l=el('label',null,'First day');l.htmlFor='start';const inp=el('input');inp.type='date';inp.id='start';inp.value=A.start;inp.onchange=()=>{if(inp.value)A.start=inp.value};f.append(l,inp);q.append(f);
@@ -425,7 +431,7 @@ function building(){const days=A.days.map((p,i)=>({date:addDays(A.start,i),park:
  const t={v:3,start:A.start,days,party:A.party,def:A.def};
  const old=trip;trip=t;ls.set(KEY3,t);
  days.forEach((d,i)=>{const st=ls.get(dayKey(i+1),null);if(st){st.cfg=JSON.parse(JSON.stringify(A.def));ls.set(dayKey(i+1),st)}});
- const s=screen(true);const c=el('div','center');const im=el('img','castle');im.src='./magic-v2-assets/castle.svg';im.alt='';im.style.width='170px';im.style.height='170px';
+ const s=screen(true);const c=el('div','center');const im=logoEl(110);
  const h=el('h1',null,'Building your day…');h.style.color='#fff';c.append(im,h);
  const items=['Shows locked in at their times','Must-do rides in their best windows','Meals and breaks where you want them',A.def.fill?'Short rides filling the gaps':'Free time kept free'];
  const ch=el('div','checks');items.forEach(x=>{const d=el('div');d.append(el('b',null,'✓'),document.createTextNode('  '+x));ch.append(d)});c.append(ch);s.append(c);
@@ -475,7 +481,7 @@ function planView(w,pl){const st=stateOf(DAY);
  const add=el('div','addrow');add.append(btn('addb','+ Ride',addRideSheet),btn('addb','+ Show',addShowSheet),btn('addb','+ Break',addBreakSheet));w.append(add);
  const sec=el('div','addrow');sec.append(btn('lnkb','Order of my must-dos',orderSheet),btn('lnkb','Day settings',settingsSheet));w.append(sec);
  if(USER){const acc=el('div','acct');acc.append(el('span',null,'Signed in as '+USER.email),btn('lnkb','Sign out',signOut));w.append(acc)}
- w.append(el('div','foot2','Usual queue for each hour from 2025 data; live queues and show times on the day. Park hours '+fmt(pl.ctx.o)+'–'+fmt(pl.ctx.c)+(pl.ctx.src==='official'?'':' (usual hours)')+'.'))}
+ w.append(el('div','foot2','Usual queue for each hour from 2025 data; live queues and show times on the day. Park hours '+fmt(pl.ctx.o)+'–'+fmt(pl.ctx.c)+(pl.ctx.src==='official'?'':' (usual hours)')+'. '+NOTICE))}
 /* ---------- sheets ---------- */
 function sheet(title,build){const wr=el('div','shw');const sh=el('div','sh');sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');sh.setAttribute('aria-label',title);
  const close=()=>{wr.remove();document.removeEventListener('keydown',esc)};const esc=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',esc);wr.onclick=e=>{if(e.target===wr)close()};
@@ -569,9 +575,9 @@ async function pull(){/* returns true when the page must reload with the saved p
  if(canon(remote)===canon(snapshot()))return false;
  if(sessionStorage.getItem('mdp3-pulled')===canon(remote))return false;try{sessionStorage.setItem('mdp3-pulled',canon(remote))}catch(e){}
  pulling=true;myKeys().forEach(k=>localStorage.removeItem(k));Object.entries(remote).forEach(([k,v])=>localStorage.setItem(k,JSON.stringify(v)));pulling=false;return true}
-function signInScreen(){INQ=true;const s=screen(true);const c=el('div','center');const im=el('img','castle');im.src='./magic-v2-assets/castle.svg';im.alt='';im.style.width='150px';im.style.height='150px';c.append(im);
+function signInScreen(){INQ=true;const s=screen(true);const c=el('div','center');const im=logoEl(110);c.append(im,el('div','step','PARKDAY PARIS'));c.querySelector('.step').style.color='#E7C873';
  const h=el('h1',null,'Your park day, planned');h.style.color='#fff';const p=el('p','sub','Sign in with your email to save your plan and open it on any phone. No password: we email you a code.');p.style.color='#C9D3EA';c.append(h,p);
- const box=el('div','auth');c.append(box);s.append(c);
+ const box=el('div','auth');c.append(box);s.append(c,noticeEl());
  const msg=el('div','amsg');msg.setAttribute('role','status');
  function step1(pre){box.replaceChildren();const inp=el('input','ain');inp.type='email';inp.autocomplete='email';inp.placeholder='name@example.com';inp.setAttribute('aria-label','Email');inp.value=pre||'';
   const go=btn('btn gold','Send me a code',async()=>{const em=inp.value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){msg.textContent='Enter a valid email address.';return}
