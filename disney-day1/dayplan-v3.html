@@ -148,7 +148,7 @@ h1{font-size:26px;font-weight:780;line-height:1.18;letter-spacing:-.025em}h2,.no
 .tabs{border-radius:var(--radius-lg) var(--radius-lg) 0 0;border-color:var(--line)}.tabs button{height:62px;min-width:0;font-size:11px;font-weight:600;gap:3px}.tabs svg{width:21px;height:21px}.tabs button[aria-selected=true]{color:var(--blue);font-weight:750}.tabs button[aria-selected=true] svg{background:#e0eaff;color:var(--blue);border-radius:18px;padding:5px 12px}.shw{background:#101a3466}.sh{border-radius:var(--radius-lg) var(--radius-lg) 0 0;padding:10px 16px calc(16px + env(safe-area-inset-bottom,0px));gap:var(--space);max-height:85dvh}.sh h3{margin:0}.sh .card{background:var(--surface-soft)}.grab{background:#cdd6e4}.sh .qrow{gap:8px}.sh .qrow .n{min-width:0;overflow-wrap:anywhere}.sh .pinrow .tin{max-width:100%}
 @media(max-width:360px){.v3cats button{padding:7px 4px;font-size:11px;gap:3px}.v3cats svg{width:16px}.v3card{grid-template-columns:22px 38px minmax(0,1fr) 44px;gap:5px;padding:8px 6px}.v3pic{width:38px;height:46px}.v3title{font-size:13px}.v3tag,.v3wait{font-size:10px}.q,.wrap{padding-inline:10px}.sh{padding-inline:12px}.hello{font-size:21px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
-</style></head>
+</style><link rel="manifest" href="./dayplan-v3.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><style>.pdprogress{display:grid;gap:8px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:12px}.pdprogress progress{width:100%;height:8px;accent-color:var(--blue)}.pdmode{display:flex;gap:8px}.pdmode button{flex:1}.it{align-items:center;flex-wrap:wrap}.pdcheck{width:22px;height:22px;margin:0;flex:none;accent-color:var(--blue)}.pdinfo,.pdhandle,.pdarrow{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:white;color:var(--navy);font-size:20px}.pdinfo{width:30px;border:0;background:transparent}.pdmove{display:flex;justify-content:flex-end;gap:6px;width:100%}.pdhandle{touch-action:none;cursor:grab}.pddrag{opacity:.5}.pddrop{outline:2px solid var(--blue)}.pdseen{display:flex;align-items:center;gap:8px;min-height:44px}.it .bd{min-width:100px}</style></head>
 <body>
 <div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
@@ -458,11 +458,18 @@ function building(){const days=A.days.map((p,i)=>({date:addDays(A.start,i),park:
 /* ================= the day app ================= */
 let DAY=1,VIEW='queues';
 function pickDay(){const t=todayISO();const i=trip.days.findIndex(d=>d.date===t);if(i>=0)return i+1;const f=trip.days.findIndex(d=>d.date>t);return f>=0?f+1:1}
-function planOf(n){const d=trip.days[n-1];const st=stateOf(n);const today=d.date===todayISO();
+function autoPlanOf(n){const d=trip.days[n-1];const st=stateOf(n);const today=d.date===todayISO();
  if(today&&st.replanAt!=null&&st.replanDay===d.date){const p=build(n,{from:st.replanAt,at:st.replanArea||'MS',live:true});
   const done=Object.keys(st.done).filter(id=>!p.items.some(i=>i.id===id)).map(id=>{const r=byId[id];return {id,kind:r?'ride':'you',t:st.done[id]===true?st.replanAt-1:st.done[id],d:0,name:r?r.name:(id.startsWith('s-')?'Show':'Done'),area:r?r.area:null,why:''}});
   p.items=done.concat(p.items).sort((a,b)=>a.t-b.t);return p}
  return build(n)}
+function planOf(n){const p=autoPlanOf(n),s=stateOf(n);if(s.mode!=='manual')return p;const map=new Map(p.items.filter(x=>x.kind!=='free').map(x=>[x.id,x]));for(const id of [...(s.manualOrder||[]),...s.cfg.must]){if(s.removed[id]||map.has(id)||!byId[id])continue;const r=byId[id];map.set(id,{id,name:r.name,kind:'ride',area:r.area,t:p.start,d:r.dur,wait:null,must:true,why:'Manual activity'})}for(const sh of showsFor(trip.days[n-1].date)){const t=s.cfg.shows[sh.id];if(t!=null)map.set('s-'+sh.id,{id:'s-'+sh.id,name:sh.name,kind:'show',area:sh.area,t:t-sh.lead,show:t,showId:sh.id,d:sh.dur+sh.lead,why:'Check show time in official app'})}for(const [id,x] of map){if(s.removed[id]||x.kind==='show'&&s.cfg.shows[x.showId]==null)map.delete(id)}const ids=[...new Set([...(s.manualOrder||[]),...s.cfg.must,...map.keys()])];return {...p,items:ids.map(id=>map.get(id)).filter(Boolean),unplaced:[]}}
+let EDIT_ORDER=false;
+function enableManual(s,p){if(s.mode!=='manual'){s.mode='manual';s.manualOrder=p.items.filter(x=>x.kind!=='free').map(x=>x.id)}}
+function moveItem(id,target,after){if(id===target)return;const p=planOf(DAY);mutate(s=>{enableManual(s,p);const a=p.items.filter(x=>x.kind!=='free').map(x=>x.id).filter(x=>x!==id);const k=a.indexOf(target);if(k>=0){a.splice(k+(after?1:0),0,id);s.manualOrder=a}})}
+function setComplete(id,on){mutate(s=>{if(on)s.done[id]=Math.max(1,nowMin());else delete s.done[id]})}
+function progressCard(p,s){const a=p.items.filter(x=>x.kind!=='free'),n=a.filter(x=>s.done[x.id]).length,c=el('div','pdprogress'),bar=el('progress');bar.max=Math.max(1,a.length);bar.value=n;c.append(el('b',null,n+' of '+a.length+' activities done'),bar);return c}
+function reorderControls(r,i,p){const a=p.items.filter(x=>x.kind!=='free'),k=a.findIndex(x=>x.id===i.id),c=el('div','pdmove'),b=btn('pdhandle','≡'),u=btn('pdarrow','↑',()=>moveItem(i.id,a[k-1].id,false)),d=btn('pdarrow','↓',()=>moveItem(i.id,a[k+1].id,true));b.setAttribute('aria-label','Drag '+i.name);u.disabled=k===0;d.disabled=k===a.length-1;let target=null,after=false;const clear=()=>{r.classList.remove('pddrag');document.querySelectorAll('.pddrop').forEach(x=>x.classList.remove('pddrop'))};b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);r.classList.add('pddrag');target=null};b.onpointermove=e=>{if(!b.hasPointerCapture(e.pointerId))return;document.querySelectorAll('.pddrop').forEach(x=>x.classList.remove('pddrop'));const hit=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-plan-id]');target=hit&&hit!==r?hit:null;if(target){target.classList.add('pddrop');const z=target.getBoundingClientRect();after=e.clientY>z.top+z.height/2}if(e.clientY<85)window.scrollBy(0,-20);else if(e.clientY>innerHeight-95)window.scrollBy(0,20)};b.onpointerup=e=>{if(!b.hasPointerCapture(e.pointerId))return;b.releasePointerCapture(e.pointerId);const id=target?.dataset.planId;clear();if(id)moveItem(i.id,id,after)};b.onpointercancel=clear;c.append(b,u,d);return c}
 function pillFor(w,label){if(w===0)return el('span','pill nt','no queue');return el('span','pill '+(w==null?'nt':w<=15?'lo':w<=35?'md':'hi'),w==null?'no queue':(label||'')+w+' min')}
 function openDay(n){INQ=false;DAY=n;if(P.get('view'))VIEW=P.get('view');drawApp();refreshData()}
 async function refreshData(){const a=await loadSched();const b=trip.days[DAY-1]&&trip.days[DAY-1].date===todayISO()?await loadLive():false;if(a||b)drawApp()}
@@ -476,25 +483,25 @@ function drawApp(){if(!valid(trip))return;const d=trip.days[DAY-1];document.body
  a.append(hd);const w=el('div','wrap');a.append(w);
  if(d.park==='rest'){w.append(el('div','empty','Rest day. Nothing planned.'));return}
  if(d.park==='daw'){w.append(el('div','empty','Adventure World comes next. This planner covers Disneyland Park for now.'));return}
- const pl=planOf(DAY);
+ const pl=planOf(DAY);reminderBanner(w,pl);
  const tabs=el('nav','tabs');const tw=el('div');tabs.append(tw);const T=[['today','Today','<path d="M12 3l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6L12 15.4 7 18.2l1.2-5.6L4 8.8l5.6-.6z"/>'],['plan','My day','<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'],['queues','Rides','<path d="M3 20v-5c0-4 5-4 5 0v5M8 15c0-6 7-6 7 0v5M15 15V8c0-7 6-7 6 0v12"/>'],['shows','Shows','<circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/>'],['more','More','<path d="M4 11l8-7 8 7v9H4zM9 20v-6h6v6"/>']];
  T.forEach(([k,l,svg])=>{const b=btn(null,'',()=>{VIEW=k;drawApp();window.scrollTo(0,0)});b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+svg+'</svg>';b.append(el('span',null,l));b.setAttribute('aria-selected',String(VIEW===k));b.setAttribute('role','tab');tw.append(b)});a.append(tabs);
- if(VIEW==='more'){w.append(el('div','v3preview','Independent design preview · plans saved on this phone only'),btn('btn','Change trip details',()=>{location.href='./dayplan-v3.html?edit=1'}),btn('opt','Day settings',settingsSheet));}else if(VIEW==='plan')planView(w,pl);else if(VIEW==='shows')showsView(w,pl);else if(VIEW==='queues')queueView(w);else todayView(w,pl);
+ if(VIEW==='more'){w.append(el('div','v3preview','Independent design preview · plans saved on this phone only'),btn('btn','Change trip details',()=>{location.href='./dayplan-v3.html?edit=1'}),btn('opt','Day settings',settingsSheet),btn('opt','Show reminders',reminderSettings),btn('opt','Install ParkDay',installHelp));}else if(VIEW==='plan')planView(w,pl);else if(VIEW==='shows')showsView(w,pl);else if(VIEW==='queues')queueView(w);else todayView(w,pl);
  if(drawApp.keep){window.scrollTo(0,y);drawApp.keep=false}}
 const redraw=()=>{drawApp.keep=true;drawApp()};
 function labelFor(i){if(i.kind==='ride')return i.pinned?['Pinned','lp']:i.must?['Must-do','lm']:['Suggested','lg'];return LABEL[i.kind]||['','lf']}
-function row(i,st){const done=!!st.done[i.id];const r=btn('it k-'+i.kind+(done?' done':''));r.append(el('span','tm',fmt(i.show||i.t)));
+function row(i,st){const done=!!st.done[i.id];const r=el('div','it k-'+i.kind+(done?' done':''));r.dataset.planId=i.id;r.append(el('span','tm',st.mode==='manual'&&i.kind==='ride'&&!i.pinned?'—':fmt(i.show||i.t)));
  const bd=el('span','bd');const top=el('span','nmrow');top.append(el('span','nm',i.name));const L=labelFor(i);if(L[0])top.append(el('span','lb '+L[1],L[0]));bd.append(top);
  const m=el('span','meta');if(i.area)m.append(el('span',null,AREA[i.area]));
  if(i.kind==='ride'&&!done){m.append(pillFor(i.wait,'~'));if(i.sw)m.append(el('span','tag','Rider Switch'))}
  if(i.kind==='show')m.append(el('span',null,'be there '+fmt(i.t)));if(i.kind==='free')m.append(el('span',null,'until '+fmt(i.t+i.d)));
- bd.append(m);if(!done&&i.why&&i.kind!=='free')bd.append(el('span','ws',i.why));r.append(bd);r.setAttribute('aria-label',i.name+(done?', done':''));r.onclick=()=>sheetFor(i);return r}
-function planView(w,pl){const st=stateOf(DAY);
+ bd.append(m);if(!done&&i.why&&i.kind!=='free')bd.append(el('span','ws',i.why));r.append(bd);r.setAttribute('aria-label',i.name+(done?', done':''));const b=btn('pdinfo','›',()=>sheetFor(i));b.setAttribute('aria-label','Details: '+i.name);if(i.kind!=='free'){const c=el('input','pdcheck');c.type='checkbox';c.checked=done;c.setAttribute('aria-label','Mark '+i.name+' done');c.onchange=()=>setComplete(i.id,c.checked);r.prepend(c)}r.append(b);return r}
+function planView(w,pl){const st=stateOf(DAY),m=el('div','pdmode');for(const [v,l] of [['auto','Automatic'],['manual','Manual']]){const b=btn('chip',l,()=>{EDIT_ORDER=false;mutate(s=>{if(v==='manual')enableManual(s,pl);else s.mode='auto'})});b.setAttribute('aria-pressed',String((st.mode||'auto')===v));m.append(b)}w.append(m,progressCard(pl,st));const next=pl.items.find(x=>x.kind!=='free'&&!st.done[x.id]);if(next){const c=el('div','now');c.append(el('div','k2','NEXT UP'),el('div','nowT',next.name),btn('btn','Done',()=>setComplete(next.id,true)));w.append(c)}w.append(btn('opt',EDIT_ORDER?'Finish editing':'Reorder activities',()=>{EDIT_ORDER=!EDIT_ORDER;if(EDIT_ORDER&&st.mode!=='manual')mutate(s=>enableManual(s,pl));else redraw()}));if(st.mode==='manual')w.append(el('div','why','Your order is saved. Show times stay fixed; check for timing conflicts.'));
  const s=el('div','why',pl.stats.must+' must-do'+(pl.stats.must===1?'':'s')+(pl.stats.sug?' and '+pl.stats.sug+' suggested ride'+(pl.stats.sug===1?'':'s'):'')+' · about '+pl.stats.wait+' min of queueing · '+fmt(pl.start)+'–'+fmt(pl.end));w.append(s);
  if(pl.unplaced.length){const b=el('div','warnb');b.append(el('b',null,pl.unplaced.length===1?'1 must-do doesn’t fit':pl.unplaced.length+' must-dos don’t fit'));
   pl.unplaced.forEach(id=>{const q=el('div','qrow');const n=el('span','n',byId[id].name);n.append(el('span','a',bestWindow(byId[id])));q.append(n,btn('lnkb','Pin a time',()=>pinSheet(byId[id])));b.append(q)});
   b.append(el('div','ws','Your day is full around your shows and meals. Pin it to a time, leave later, or drop something.'));w.append(b)}
- const l=el('div','list');pl.items.forEach(i=>l.append(row(i,st)));w.append(l);
+ const l=el('div','list');pl.items.forEach(i=>{const r=row(i,st);if(EDIT_ORDER&&i.kind!=='free')r.append(reorderControls(r,i,pl));l.append(r)});w.append(l);
  const add=el('div','addrow');add.append(btn('addb','+ Ride',addRideSheet),btn('addb','+ Show',addShowSheet),btn('addb','+ Break',addBreakSheet));w.append(add);
  const sec=el('div','addrow');sec.append(btn('lnkb','Order of my must-dos',orderSheet),btn('lnkb','Day settings',settingsSheet));w.append(sec);
  if(USER){const acc=el('div','acct');acc.append(el('span',null,'Signed in as '+USER.email),btn('lnkb','Sign out',signOut));w.append(acc)}
@@ -546,11 +553,11 @@ function settingsSheet(){const st=stateOf(DAY);const D=st.cfg;sheet('Day setting
  row('Rest or nap break',[[true,'Yes'],[false,'No']],()=>D.nap,(c,v)=>c.nap=v);
  sh.append(btn('lnkb','Reset this day to my answers',()=>{close();mutate(s=>{s.cfg=JSON.parse(JSON.stringify(trip.def));s.pins={};s.extra=[];s.removed={}})}))})}
 /* ---------- today ---------- */
-function todayView(w,pl){const d=trip.days[DAY-1];const st=stateOf(DAY);const today=d.date===todayISO();const now=nowMin();const inDay=today&&now>=pl.start-60&&now<pl.end;
- const open=pl.items.filter(i=>!st.done[i.id]&&i.kind!=='free'&&!(inDay&&i.t+i.d<now-10));
+function todayView(w,pl){const d=trip.days[DAY-1];const st=stateOf(DAY);const today=d.date===todayISO();const now=nowMin();const inDay=today&&now>=pl.start-60&&now<pl.end;w.append(progressCard(pl,st));
+ const open=pl.items.filter(i=>!st.done[i.id]&&i.kind!=='free'&&!(st.mode!=='manual'&&inDay&&i.t+i.d<now-10));
  const missed=inDay?pl.items.filter(i=>!st.done[i.id]&&i.kind==='ride'&&i.t+i.d<now-10):[];
  if(missed.length){const b=el('div','better');b.append(el('b',null,missed.length+(missed.length===1?' earlier ride':' earlier rides')+' not ticked off'),el('div','why','Tick them in My day if you did them, or re-plan so the rest fits from now.'));const rw=el('div','row');rw.append(btn(null,'Re-plan from now',replanNow));b.append(rw);w.append(b)}
- const cur=inDay?(open.find(i=>i.kind!=='ride'&&i.t<=now+10&&i.t+i.d>now)||open[0]):open[0];
+ const cur=st.mode==='manual'?open[0]:inDay?(open.find(i=>i.kind!=='ride'&&i.t<=now+10&&i.t+i.d>now)||open[0]):open[0];
  if(!cur){const c=el('div','now');c.append(el('div','k2','ALL DONE'),el('div','nowT','What a day!'));w.append(c);return}
  const c=el('div','now');c.append(el('div','k2',inDay?(cur.kind==='show'?'NEXT SHOW':'DO THIS NOW'):'FIRST UP · '+fmt(cur.t)),el('div','nowT',cur.name));
  const m=el('div','meta');if(cur.area)m.append(el('span',null,AREA[cur.area]));let lv=null;
@@ -561,15 +568,19 @@ function todayView(w,pl){const d=trip.days[DAY-1];const st=stateOf(DAY);const to
  const nx=open.find(i=>i!==cur&&(i.kind==='show'||i.kind==='meal'));if(nx){const f=el('div','fix');f.append(el('span','tm',fmt(nx.show||nx.t)));const t=el('div','tx');t.append(el('b',null,nx.name));t.append(el('span',null,(AREA[nx.area]||'')+(inDay?' · leave by '+fmt(nx.t-(nx.walk||8)):'')));f.append(t);w.append(f)}
  const sh=el('div','sect');sh.append(el('b',null,'Up next'),btn('lnkb','My whole day ›',()=>{VIEW='plan';drawApp();window.scrollTo(0,0)}));w.append(sh);
  const l=el('div','list');open.filter(i=>i!==cur&&i!==nx).slice(0,3).forEach(i=>l.append(row(i,st)));w.append(l);
- if(inDay)w.append(btn('lnkb','↻ Re-plan the rest of my day from now',replanNow))}
+ if(inDay&&st.mode!=='manual')w.append(btn('lnkb','↻ Re-plan the rest of my day from now',replanNow))}
 function showsView(w,pl){const d=trip.days[DAY-1];const st=stateOf(DAY);const today=d.date===todayISO();const now=nowMin();const SH=showsFor(d.date);
  const anyLive=SH.some(s=>s.src==='live');
  w.append(el('div','why',anyLive?'All of today’s shows and times. Tap a time to put it in your day.':'All shows and their usual times for '+shortDay(d.date)+'. Tap a time to put it in your day. Times are confirmed from the park on the day.'));
  SH.slice().sort((a,b)=>a.times[0]-b.times[0]).forEach(sh=>{const c=el('div','card');const mine=st.cfg.shows[sh.id];
-  const hd=el('div','nmrow');const tt=el('div');tt.append(el('b',null,sh.name),el('span','sub2',(sh.sub?sh.sub+' · ':'')+sh.where+' · about '+sh.dur+' min'+(anyLive&&sh.src!=='live'?' · usual times, not in today’s live list':'')));hd.append(tt);if(mine!=null)hd.append(el('span','lb ls','In my day'));c.append(hd);
+  const hd=el('div','nmrow');const tt=el('div');tt.append(el('b',null,sh.name),el('span','sub2',(sh.sub?sh.sub+' · ':'')+sh.where+' · about '+sh.dur+' min'+(anyLive&&sh.src!=='live'?' · usual times, not in today’s live list':'')));hd.append(tt);if(mine!=null)hd.append(el('span','lb ls','In my day'));c.append(hd);const lab=el('label','pdseen'),ck=el('input','pdcheck');ck.type='checkbox';ck.checked=!!st.done['s-'+sh.id];ck.onchange=()=>setComplete('s-'+sh.id,ck.checked);lab.append(ck,el('span',null,ck.checked?'Watched':'Mark watched'));c.append(lab);
   const ch=el('div','chips');sh.times.forEach(t=>{const past=today&&t<now;const on=mine===t;const b=btn('chip'+(past?' past':''),(on?'✓ ':'')+fmt(t),()=>{mutate(s=>{if(s.cfg.shows[sh.id]===t)delete s.cfg.shows[sh.id];else s.cfg.shows[sh.id]=t})});b.setAttribute('aria-pressed',String(on));if(past)b.setAttribute('aria-label',fmt(t)+', already started');ch.append(b)});c.append(ch);
   w.append(c)});
  w.append(el('div','foot2','Tap a chosen time again to take the show out of your day. Your rides move around it automatically.'))}
+function reminderBanner(w,p){const s=stateOf(DAY),n=s.reminder??20;if(!n||trip.days[DAY-1].date!==todayISO())return;const now=nowMin(),x=p.items.filter(i=>i.kind==='show'&&!s.done[i.id]&&i.show>=now&&i.show-now<=n).sort((a,b)=>a.show-b.show)[0];if(x){const b=el('div','note','Show reminder: '+x.name+' · '+(x.show-now)+' min. Check official showtime.');b.setAttribute('role','status');w.append(b)}}
+function reminderSettings(){sheet('Show reminders',(sh,close)=>{sh.append(el('p',null,'Reminders appear while the app is open. Background alerts are not enabled.'));const c=el('div','chips');for(const n of [0,10,15,20,30]){const b=btn('chip',n?n+' min before':'Off',()=>{close();mutate(s=>{s.reminder=n})});b.setAttribute('aria-pressed',String((stateOf(DAY).reminder??20)===n));c.append(b)}sh.append(c)})}
+function installHelp(){sheet('Install ParkDay',sh=>sh.append(el('p',null,'iPhone: in Safari tap Share, then Add to Home Screen. Android: use browser menu, Install app or Add to Home screen.')))}
+setInterval(()=>{if(!document.hidden&&valid(trip)&&trip.days[DAY-1]?.date===todayISO()&&!document.querySelector('.shw')&&!document.querySelector('.pddrag')&&['today','plan'].includes(VIEW))redraw()},60000);
 function replanNow(){const st=stateOf(DAY);const p=planOf(DAY);const last=p.items.filter(i=>st.done[i.id]&&i.area).at(-1);st.replanAt=nowMin();st.replanDay=trip.days[DAY-1].date;st.replanArea=last?last.area:'MS';save(DAY,st);redraw()}
 const V3FILTER={q:'',status:'all',fit:'any',pa:false,sort:'short',kind:'ride'};
 const v3icons={ride:'<path d="M3 20v-5c0-4 5-4 5 0v5M8 15c0-6 7-6 7 0v5M15 15V8c0-7 6-7 6 0v12"/>',show:'<circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/>',meet:'<circle cx="12" cy="14" r="6"/><circle cx="6" cy="6" r="4"/><circle cx="18" cy="6" r="4"/>',food:'<path d="M4 3v7q0 3 3 3t3-3V3M7 3v18M19 3c-4 3-4 8-4 10h4v8z"/>',search:'<circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/>',filter:'<path d="M3 6h18M3 12h18M3 18h18"/><circle cx="9" cy="6" r="2" fill="#fff"/><circle cx="16" cy="12" r="2" fill="#fff"/><circle cx="8" cy="18" r="2" fill="#fff"/>'};
@@ -637,5 +648,5 @@ function startApp(){if(!valid(trip)||P.get('edit')){step=P.get('edit')?0:-1;rend
 window.MDP3.signOut=signOut;
 })();
 </script>
-</body>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('./dayplan-v3-sw.js',{scope:'./dayplan-v3.html'}).catch(()=>{});</script></body>
 </html>
