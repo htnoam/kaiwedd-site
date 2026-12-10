@@ -589,7 +589,14 @@ function signInScreen(){INQ=true;const s=screen(true);const c=el('div','center')
   const go=btn('btn gold','Sign in',async()=>{const code=inp.value.replace(/\D/g,'');if(code.length<6){msg.textContent='Enter the code from the email.';return}go.disabled=true;
    const {error}=await sb.auth.verifyOtp({email:em,token:code,type:'email'});go.disabled=false;if(error){msg.textContent='That code didn’t work. Check it, or send a new one.';return}location.replace(location.pathname)});
   inp.onkeydown=e=>{if(e.key==='Enter')go.click()};inp.oninput=()=>{msg.textContent=''};
-  const again=btn('alink','Use another email or send again',()=>step1(em));box.append(t,inp,go,msg,again);inp.focus()}
+  const again=btn('alink','Use another email or send again',()=>step1(em));const pl=btn('alink','Tapped the link and got an error page?',()=>pasteStep(em));box.append(t,inp,go,msg,again,pl);inp.focus()}
+ function pasteStep(em){box.replaceChildren();const t=el('p','sub','Copy the full address from the top of that error page, then paste it here.');t.style.color='#E3E9F6';
+  const inp=el('input','ain');inp.placeholder='Paste the address';inp.setAttribute('aria-label','Address of the error page');inp.autocapitalize='off';inp.spellcheck=false;
+  const go=btn('btn gold','Sign in',async()=>{const v=inp.value.trim();const q=new URLSearchParams((v.split('#')[1]||v.split('?')[1]||'').replace(/^[?#]/,''));
+   const at=q.get('access_token'),rt=q.get('refresh_token');
+   if(!at||!rt){msg.textContent=q.get('error')||q.get('error_code')?'That link has expired. Send a new code and paste the new address.':'That doesn’t look like the right address. Copy it from the top of the error page.';return}
+   go.disabled=true;const {error}=await sb.auth.setSession({access_token:at,refresh_token:rt});go.disabled=false;if(error){msg.textContent='That didn’t work. Send a new code and try again.';return}location.replace(location.pathname)});
+  inp.oninput=()=>{msg.textContent=''};box.append(t,inp,go,msg,btn('alink','Back',()=>step2(em)));inp.focus()}
  step1()}
 async function signOut(){if(!confirmOut())return;try{await sb.auth.signOut()}catch(e){}myKeys().forEach(k=>localStorage.removeItem(k));location.replace(location.pathname)}
 function confirmOut(){return window.confirm('Sign out on this phone? Your plan stays saved in your account.')}
