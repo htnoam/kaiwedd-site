@@ -271,6 +271,34 @@ h1{font-size:24px}
 .rr.done .rn b{text-decoration:line-through;color:var(--muted)}
 .rplus{flex:none;width:34px;height:34px;border-radius:17px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-size:19px;font-weight:600;line-height:1;padding:0;display:grid;place-items:center}
 .rplus.in{background:#E3ECFB;border-color:#E3ECFB;color:var(--blue);font-size:14px}
+/* entry screen and plan preview */
+.wl{padding:calc(env(safe-area-inset-top,0px) + 24px) 20px 12px;display:flex;flex-direction:column;align-items:center;gap:10px;flex:1}
+.wl .castle{width:118px!important;height:118px!important}
+.wl .step{margin-top:0;color:#E7C873}
+.wl h1{color:#fff;text-align:center;font-size:30px}
+.wl .sub{color:#C9D3EA;text-align:center;margin-bottom:6px}
+.ec{width:100%;display:flex;gap:14px;align-items:flex-start;text-align:left;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:14px 12px 13px 14px;color:#fff}
+.ec:active{background:rgba(255,255,255,.13)}
+.ec .eic{flex:none;width:42px;height:42px;border-radius:13px;background:rgba(229,169,43,.16);color:#F2C14E;display:grid;place-items:center}.ec .eic svg{width:22px;height:22px}
+.ec .etx{flex:1;min-width:0}.ec b{display:block;font-size:17px;margin-bottom:1px}
+.ec .tl{display:block;color:#F2C14E;font-size:13px;font-weight:650;margin-bottom:5px}
+.ec .ds{display:block;color:#C9D3EA;font-size:13px;line-height:1.45}
+.ec .pl{display:inline-block;margin-top:8px;font-size:11.5px;font-weight:700;color:#DCE4F5;background:rgba(255,255,255,.1);border-radius:10px;padding:3px 9px}
+.ec .chv{flex:none;align-self:center;color:#8A94AD;font-size:20px}
+.wl .notice{padding:8px 6px 0}
+.empt{background:#fff;border:1px dashed #C9D3E3;border-radius:16px;padding:18px 14px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}
+.empt b{font-size:16px}.empt span{font-size:13px;color:var(--muted);line-height:1.45}
+.addgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:8px}
+.addgrid button{height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:14px;color:var(--navy)}
+.addgrid .pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+.optc{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:#fff;text-align:left;width:100%}
+.optc.on{border:2px solid var(--navy);background:#F3F6FD;padding:11px 13px}
+.optc .rd{flex:none;width:20px;height:20px;border-radius:10px;border:2px solid #B9C3D8;margin-top:2px;box-sizing:border-box}
+.optc.on .rd{border:6px solid var(--navy)}
+.optc b{display:block;font-size:14.5px}.optc span span{font-size:12.5px;color:var(--muted);line-height:1.4}
+.pvl{display:flex;flex-direction:column}.pvr{display:flex;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:14px}.pvr:first-child{border-top:0}
+.pvr .tm{flex:none;width:44px;font-weight:750;color:var(--navy)}
+.shw{z-index:25}.pvr.done .n{text-decoration:line-through;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -422,15 +450,10 @@ function noticeEl(){const n=el('p','notice',NOTICE);return n}
 function logoEl(size){const im=el('img','castle');im.src='./magic-v2-assets/castle.svg';im.alt='';im.style.width=im.style.height=size+'px';return im}
 const NOTICE='ParkDay Paris is an independent planner. It is not affiliated with or endorsed by Disneyland Paris or The Walt Disney Company.';
 function screen(dark){app.replaceChildren();document.body.classList.toggle('dark',!!dark);const s=el('div','scr'+(dark?' sky':''));app.append(s);window.scrollTo(0,0);return s}
-function head(s,n){const q=el('div','q');const top=el('div','top');const back=btn('back','‹',()=>{step--;render()});back.setAttribute('aria-label','Back');
+function head(s,n){const q=el('div','q');const top=el('div','top');const back=btn('back','‹',()=>{if(step===0&&valid(trip)){location.href='./dayplan.html';return}step--;render()});back.setAttribute('aria-label','Back');
  const pr=el('div','prog');const i=el('i');i.style.width=((n+1)/NQ*100)+'%';pr.append(i);pr.setAttribute('role','progressbar');pr.setAttribute('aria-valuenow',String(n+1));pr.setAttribute('aria-valuemax',String(NQ));
  const sk=btn('skip','Skip',()=>{step++;render()});top.append(back,pr,sk);q.append(top,el('div','step','QUESTION '+(n+1)+' OF '+NQ));s.append(q);return q}
 function foot(s,label,fn){const f=el('div','foot');const b=btn('btn',label,fn);f.append(b);s.append(f);return b}
-function welcome(){const s=screen(true);const c=el('div','center');const im=logoEl(210);
- c.append(im,el('div','step','PARKDAY PARIS'),el('h1',null,'Your perfect park day, planned'));
- const p=el('p','sub','Answer 6 quick questions. Pick the shows you want to see and your must-do rides. We build the day around your shows and put each ride where its queue is shortest.');p.style.color='#C9D3EA';c.append(p);
- const w=el('div');w.style.width='100%';w.style.marginTop='18px';w.append(btn('btn gold','Let’s start',()=>{step=0;render()}),el('span','ghost','Takes about a minute'));c.append(w);s.append(c,noticeEl());
- c.querySelector('h1').style.color='#fff';c.querySelector('.step').style.color='#E7C873'}
 function dates(){const s=screen();const q=head(s,0);q.append(el('h1',null,'When are you going?'),el('p','sub','Pick your first day in the park.'));
  const f=el('div','datef');const l=el('label',null,'First day');l.htmlFor='start';const inp=el('input');inp.type='date';inp.id='start';inp.value=A.start;inp.onchange=()=>{if(inp.value)A.start=inp.value};f.append(l,inp);q.append(f);
  q.append(el('b',null,'How many days?'));const ch=el('div','chips');[1,2,3,4].forEach(n=>{const b=btn('chip',n+(n===1?' day':' days'),()=>{const cur=A.days.slice();while(cur.length<n)cur.push(cur.length%2?'daw':'dlp');A.days=cur.slice(0,n);draw()});b.dataset.n=n;ch.append(b)});q.append(ch);
@@ -493,7 +516,7 @@ const dayKey=n=>'mdp3-d'+n;
 function stateOf(n){if(trip&&trip.days&&trip.days[n-1])usePark(trip.days[n-1].park);const s=ls.get(dayKey(n),null)||{};s.done=s.done||{};s.removed=s.removed||{};s.pins=s.pins||{};s.extra=s.extra||[];
  if(!s.cfg)s.cfg=JSON.parse(JSON.stringify(trip.def));
  /* Adventure World day with no must-dos for this park yet: start from its headliners (the questionnaire picks Disneyland Park rides) */
- if(PARKC==='daw'&&!s.cfg.must.some(id=>byId[id]))s.cfg.must=['frozen','ratatouille','crush','raiponce'].filter(id=>fit(byId[id],trip.party).s==='all');return s}
+ if(PARKC==='daw'&&trip.def.must.length&&s.cfg.mode!=='manual'&&!s.cfg.must.some(id=>byId[id]))s.cfg.must=['frozen','ratatouille','crush','raiponce'].filter(id=>fit(byId[id],trip.party).s==='all');return s}
 const save=(n,s)=>ls.set(dayKey(n),s);
 
 /* ================= the engine: anchors first, rides around them ================= */
@@ -576,13 +599,63 @@ function build(n,opt){opt=opt||{};
  return {ctx,items:out,end,start,unplaced,stats:{must:rides.filter(i=>i.must).length,sug:rides.filter(i=>i.sug).length,wait:rides.reduce((s,i)=>s+(i.wait||0),0)}}}
 window.MDP3={build,showsFor,CAT};
 
+/* ================= entry: Quick Start, Build My Day, Manual Planner ================= */
+const ENTRY_IC={quick:'<path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/>',build:'<path d="M4 20L15 9"/><path d="M15 4v3M18.5 5.5l-2 2M20 9h-3M13 4.5l1 1"/>',manual:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>'};
+function welcome(){const s=screen(true);const c=el('div','wl');const im=logoEl(118);
+ const h=el('h1',null,'Your day. Your way.');c.append(im,el('div','step','PARKDAY PARIS'),h,el('p','sub','Choose how you’d like to experience the park.'));
+ const card=(k,title,tag,desc,pill,fn)=>{const b=btn('ec','');const ic=el('span','eic');ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ENTRY_IC[k]+'</svg>';
+  const tx=el('span','etx');tx.append(el('b',null,title),el('span','tl',tag),el('span','ds',desc),el('span','pl',pill));b.append(ic,tx,el('span','chv','›'));b.onclick=fn;c.append(b)};
+ card('quick','Quick Start','Jump straight into the magic.','Browse rides, check wait times and discover shows. Add activities as you go.','No questionnaire required',()=>quickPick('quick'));
+ card('build','Build My Day','Let us plan the perfect day for you.','Get a personalized itinerary based on your group, preferences, favourite rides and shows.','Personalized automatic planning',()=>{step=0;render()});
+ card('manual','Manual Planner','Your adventure, your rules.','Choose your favourite rides and shows, arrange your activities and create your own itinerary.','Full control over your schedule',()=>quickPick('manual'));
+ if(valid(trip))c.append(btn('alink','Back to my plan',()=>{location.href='./dayplan.html'}));
+ else if(sb&&!USER)c.append(btn('alink','Already have a plan? Sign in',()=>{location.href=location.pathname+'?signin=1'}));
+ c.append(noticeEl());s.append(c)}
+/* date and park only (Quick Start, Manual Planner, and "Dates and parks" from the trip menu) */
+function quickPick(mode){const s=screen();const q=el('div','q');const top=el('div','top');const back=btn('back','‹',()=>{if(mode==='edit')location.href='./dayplan.html';else{step=-1;render()}});back.setAttribute('aria-label','Back');top.append(back);q.append(top);
+ q.append(el('div','step',mode==='quick'?'QUICK START':mode==='manual'?'MANUAL PLANNER':'YOUR TRIP'),el('h1',null,'Which park, which day?'),el('p','sub','That’s all we need. You can change it any time.'));
+ const f=el('div','datef');const l=el('label',null,'First day');l.htmlFor='start';const inp=el('input');inp.type='date';inp.id='start';inp.value=A.start;inp.onchange=()=>{if(inp.value){A.start=inp.value;draw()}};f.append(l,inp);q.append(f);
+ const box=el('div');box.style.display='contents';q.append(box);
+ function draw(){box.replaceChildren();A.days.forEach((p,i)=>{const c=el('div','card');c.append(el('b',null,'Day '+(i+1)+' · '+shortDay(addDays(A.start,i))));const ch=el('div','chips');
+  [['dlp','Disneyland Park'],['daw','Adventure World']].concat(A.days.length>1?[['rest','Rest day']]:[]).forEach(([k,t])=>{const b=btn('chip',t,()=>{A.days[i]=k;draw()});b.setAttribute('aria-pressed',String(p===k));ch.append(b)});c.append(ch);box.append(c)});
+  const r=el('div','addrow');if(A.days.length<4)r.append(btn('lnkb','+ Add another day',()=>{A.days.push(A.days.at(-1)==='dlp'?'daw':'dlp');draw()}));if(A.days.length>1)r.append(btn('lnkb','Remove last day',()=>{A.days.pop();draw()}));box.append(r)}
+ if(mode!=='edit'&&!valid(trip))A.days=A.days.slice(0,1);draw();s.append(q);
+ foot(s,mode==='quick'?'Show me the rides':mode==='manual'?'Start my plan':'Save',()=>quickGo(mode))}
+function quickGo(mode){const days=A.days.map((p,i)=>({date:addDays(A.start,i),park:p}));
+ if(mode==='edit'){trip.start=A.start;trip.days=days;ls.set(KEY3,trip);location.href='./dayplan.html';return}
+ const def=Object.assign(JSON.parse(JSON.stringify(DEF)),{must:[],shows:{},lunch:null,dinner:null,nap:false,mode:'manual'});
+ trip={v:3,start:A.start,days,party:A.party,def,entry:mode};ls.set(KEY3,trip);
+ days.forEach((d,i)=>{const old=ls.get(dayKey(i+1),null);ls.set(dayKey(i+1),{cfg:Object.assign(JSON.parse(JSON.stringify(def)),{order:[]}),done:old&&old.done||{},removed:{},pins:{},extra:[],order:[]})});
+ history.replaceState(null,'','./dayplan.html');INQ=false;VIEW=mode==='quick'?'rides':'plan';openDay(pickDay())}
+/* has the person already got something in this day? */
+const hasPlan=s=>!!s&&((s.order&&s.order.length)||Object.keys(s.done||{}).length||Object.keys(s.pins||{}).length||(s.extra||[]).length||(s.cfg&&((s.cfg.must||[]).length||Object.keys(s.cfg.shows||{}).length)));
+/* Build My Day from an existing trip: start from what they already chose */
+function prefillFromTrip(){if(!valid(trip))return;const must=A.def.must.slice(),shows=Object.assign({},A.def.shows);
+ trip.days.forEach((d,i)=>{const s=ls.get(dayKey(i+1),null);if(!s||!s.cfg||d.park!=='dlp')return;(s.cfg.must||[]).forEach(id=>{if(!must.includes(id)&&!(s.removed||{})[id])must.push(id)});Object.assign(shows,s.cfg.shows||{})});
+ A.def.must=must;A.def.shows=shows;if(A.def.lunch==null&&trip.entry)A.def.lunch=720}
+/* the trip menu (gear) */
+function tripSheet(){const d=trip.days[DAY-1];const man=isManual(DAY);sheet('Your trip',(sh,close)=>{const box=el('div','opts');
+ const o=(t,s,fn)=>{const b=btn('optb','');b.append(el('b',null,t),el('span',null,s));b.onclick=()=>{close();fn()};box.append(b)};
+ o('Dates and parks',trip.days.map(x=>shortDay(x.date)+' · '+PARK[x.park]).join(', '),()=>{location.href='./dayplan.html?edit=dates'});
+ const P2=trip.party;o('Your group and preferences',P2.adults+' adult'+(P2.adults===1?'':'s')+((P2.kids||[]).length?', '+P2.kids.length+' child'+(P2.kids.length===1?'':'ren'):'')+((P2.babies||0)?', '+P2.babies+' bab'+(P2.babies===1?'y':'ies'):'')+' · rides, shows, times',()=>{location.href='./dayplan.html?edit=1'});
+ if(d.park!=='rest')o('How you plan this day',man?'Manual · switch to Automatic':'Automatic · switch to Manual',()=>{if(man)toAuto();else toManual()});
+ if(d.park!=='rest')o('Day settings','Arrival, leaving, breaks, suggestions',settingsSheet);
+ sh.append(box,el('p','muted','Changing these never deletes your plan without asking first.'))})}
+/* preview a new automatic plan before it replaces what they have */
+function previewScreen(newCfgs,apply,keep,only){const s=screen();const q=el('div','q');q.append(el('div','step','YOUR NEW PLAN'),el('h1',null,'Here’s your new day'),el('p','sub','Have a look before it replaces your current plan. Ticks, breaks and pinned times stay.'));
+ trip.days.forEach((d,i)=>{if(d.park==='rest'||(only&&i+1!==only))return;const n=i+1;const orig=ls.get(dayKey(n),null);const tmp=Object.assign({},orig||{},{cfg:newCfgs[i]});ls.set(dayKey(n),tmp);let pl=null;try{pl=build(n)}catch(e){}ls.set(dayKey(n),orig);if(!pl)return;
+  const c=el('div','card');c.append(el('b',null,'Day '+n+' · '+shortDay(d.date)+' · '+PARK[d.park]));const l=el('div','pvl');
+  pl.items.filter(i=>i.kind!=='free'&&i.kind!=='you').forEach(i=>{const r=el('div','pvr'+((orig&&orig.done||{})[i.id]?' done':''));r.append(el('span','tm',i.kind==='show'?fmt(i.show):fmtU(i.t)),el('span','n',i.name));l.append(r)});
+  if(pl.unplaced.length)l.append(el('div','sub2',pl.unplaced.length+' must-do'+(pl.unplaced.length===1?'':'s')+' did not fit; you can pin a time later.'));c.append(l);q.append(c)});
+ s.append(q);const f=el('div','foot');f.style.display='flex';f.style.flexDirection='column';f.style.gap='8px';f.append(btn('btn','Use this plan',apply),btn('closeb','Keep my current plan',keep));s.append(f)}
+
 /* ================= questionnaire ================= */
 const firstPark=()=>{const i=A.days.indexOf('dlp');return addDays(A.start,i<0?0:i)};
 const A=valid(trip)?{start:trip.start,days:trip.days.map(d=>d.park),party:JSON.parse(JSON.stringify(trip.party)),def:JSON.parse(JSON.stringify(trip.def))}:
  {start:todayISO(),days:['dlp','daw'],party:{adults:2,kids:[],babies:0},def:JSON.parse(JSON.stringify(DEF))};
 const STEPS=['dates','parks','who','shows','rides','times'];const NQ=STEPS.length;
 let step=-1;
-function render(){INQ=true;if(step<0)return welcome();if(step>=STEPS.length)return building();({dates,parks,who,shows,rides,times})[STEPS[step]]()}
+function render(){INQ=true;usePark(A.days.includes('dlp')?'dlp':A.days[0]==='daw'?'daw':'dlp');if(step<0)return welcome();if(step>=STEPS.length)return building();({dates,parks,who,shows,rides,times})[STEPS[step]]()}
 function shows(){const s=screen();const q=head(s,3);const date=firstPark();const SH=showsFor(date);
  q.append(el('h1',null,'Which shows do you want to see?'),el('p','sub','Shows have fixed times, so we build your day around them. Tap a time to choose it.'));
  SH.forEach(sh=>{const c=el('div','card');const hd=el('div','shh');const tt=el('div');tt.append(el('b',null,sh.name),el('span','sub2',(sh.sub?sh.sub+' · ':'')+sh.where+' · about '+sh.dur+' min'));hd.append(tt);c.append(hd);
@@ -612,8 +685,18 @@ function times(){const s=screen();const q=head(s,5);q.append(el('h1',null,'Your 
  foot(s,'Build my day',()=>{step++;render()})}
 function building(){const days=A.days.map((p,i)=>({date:addDays(A.start,i),park:p}));
  const t={v:3,start:A.start,days,party:A.party,def:A.def};
- const old=trip;trip=t;ls.set(KEY3,t);
- days.forEach((d,i)=>{const st=ls.get(dayKey(i+1),null);if(st){st.cfg=JSON.parse(JSON.stringify(A.def));ls.set(dayKey(i+1),st)}});
+ const old=trip;
+ /* new settings for each day: your answers, Automatic; shows and rides chosen for other parks stay */
+ const dlpIds=new Set(PARKS.dlp.cat.map(r=>r.id)),dlpShow=new Set(['parade','claus','sing','tree','night']);
+ const cfgs=days.map((d,i)=>{const st=ls.get(dayKey(i+1),null);const c=JSON.parse(JSON.stringify(A.def));c.mode='auto';
+  if(st&&st.cfg){if(d.park!=='dlp'){c.must=(st.cfg.must||[]).filter(id=>!dlpIds.has(id));c.shows=Object.assign(Object.fromEntries(Object.entries(st.cfg.shows||{}).filter(([k])=>!dlpShow.has(k)||k==='night')),A.def.shows.night!=null?{night:A.def.shows.night}:{})}c.fill=A.def.fill}
+  return c});
+ const existing=old&&days.some((d,i)=>hasPlan(ls.get(dayKey(i+1),null)));
+ const applyAll=()=>{trip=t;ls.set(KEY3,t);days.forEach((d,i)=>{const st=ls.get(dayKey(i+1),null);if(st){st.cfg=cfgs[i];ls.set(dayKey(i+1),st)}});animate()};
+ if(existing){trip=Object.assign({},t,{entry:old.entry});ls.set(KEY3,trip);INQ=false;
+  previewScreen(cfgs,applyAll,()=>{/* keep the plan, keep the new group and preferences */history.replaceState(null,'','./dayplan.html');VIEW='plan';openDay(pickDay())});return}
+ applyAll()}
+function animate(){
  const s=screen(true);const c=el('div','center');const im=logoEl(150);
  const h=el('h1',null,'Building your day…');h.style.color='#fff';c.append(im,h);
  const items=['Shows locked in at their times','Must-do rides in their best windows','Meals and breaks where you want them',A.def.fill?'Short rides filling the gaps':'Free time kept free'];
@@ -667,7 +750,7 @@ const LABEL={show:['Show','ls'],meal:['Your time','ly'],break:['Your time','ly']
 const KIND={ride:'Ride',show:'Show',meal:'Meal',break:'Break',you:'Your time',free:'Free time'};
 function drawApp(){if(!valid(trip))return;if(DRAG)return;const d=trip.days[DAY-1];usePark(d.park);document.body.classList.remove('dark');const y=window.scrollY;app.replaceChildren();const a=el('div','app');app.append(a);
  const hd=el('div','hd');const r=el('div','hdr');const tx=el('div');tx.append(el('div','kick',longDate(d.date).toUpperCase()),el('div','hello',PARK[d.park]));
- const g=btn('gear','⚙',()=>{location.href='./dayplan.html?edit=1'});g.setAttribute('aria-label','Change my answers and dates');r.append(tx,g);hd.append(r);
+ const g=btn('gear','⚙',tripSheet);g.setAttribute('aria-label','Your trip: dates, group, preferences');r.append(tx,g);hd.append(r);
  const db=el('div','dayb');trip.days.forEach((x,i)=>{const b=btn(null,'Day '+(i+1)+' · '+(x.park==='dlp'?'Park':x.park==='daw'?'Adv. World':'Rest'),()=>{DAY=i+1;drawApp();refreshData()});b.setAttribute('aria-current',String(i+1===DAY));db.append(b)});hd.append(db);
  if(d.date===todayISO()&&d.park==='dlp'){const lv=el('div','live'+(liveFresh()?' on':''));lv.append(el('i'),el('span',null,liveFresh()?'Live queues and show times · updated '+fmt(parisMin(new Date(LIVE.at))):'Live data unavailable · using usual times'));hd.append(lv)}
  a.append(hd);const w=el('div','wrap');a.append(w);reminderBanner(w);
@@ -726,8 +809,18 @@ function modeSwitch(){const man=isManual(DAY);const s=el('div','seg');s.setAttri
  const mk=(label,sub,v)=>{const b=btn(null,'');b.setAttribute('role','radio');b.setAttribute('aria-checked',String(man===v));b.append(el('b',null,label),el('span',null,sub));b.onclick=()=>{if(man===v)return;if(v)toManual();else toAuto()};return b};
  s.append(mk('Automatic','by queues and shows',false),mk('Manual','your own order',true));return s}
 function toManual(){const pl=planOf(DAY);const s=stateOf(DAY);pl.items.forEach(i=>{if(i.kind==='ride'&&i.sug&&!s.cfg.must.includes(i.id))s.cfg.must.push(i.id)});s.order=pl.items.filter(i=>i.kind!=='free'&&i.kind!=='you').map(i=>i.id).concat(pl.unplaced||[]);s.cfg.mode='manual';save(DAY,s);redraw();toast('Manual: your day keeps this order')}
-function toAuto(){sheet('Switch to Automatic?',(sh,close)=>{sh.append(el('p',null,'Automatic rearranges your rides around your shows and queue times. Your activities and ticks stay. Your manual order is kept, so you can switch back.'));
- const ac=el('div','acts');ac.append(btn('pri','Switch to Automatic',()=>{close();mutate(s=>{s.cfg.mode='auto'})}),btn(null,'Cancel',close));sh.append(ac)})}
+function toAuto(){const st=stateOf(DAY);const pl=planOf(DAY);const acts=pl.items.filter(i=>i.kind!=='free'&&i.kind!=='you');const nd=acts.filter(i=>st.done[i.id]).length;
+ if(!acts.length){mutate(s=>{s.cfg.mode='auto';s.cfg.fill=true});toast('Automatic: we fill your day with rides');return}
+ let pick='keep';sheet('Plan my day automatically?',(sh,close)=>{sh.append(el('p',null,'You have '+acts.length+' activit'+(acts.length===1?'y':'ies')+(nd?' and '+nd+' ticked off':'')+'. How should we use them?'));
+  const box=el('div','opts');const opts=[['keep','Keep my activities, fill the gaps','Your rides and shows stay in. We add rides where queues are short.'],['replan','Re-plan my activities','We reorder them by queues and shows. Nothing is added or deleted.'],['fresh','Start a fresh plan','Replaces your current plan. You see it before anything changes. Ticks stay.']];
+  const draw=()=>box.querySelectorAll('.optc').forEach(b=>b.classList.toggle('on',b.dataset.k===pick));
+  opts.forEach(([k,t,d])=>{const b=btn('optc','');b.dataset.k=k;b.setAttribute('role','radio');b.append(el('span','rd'),(()=>{const x=el('span');x.append(el('b',null,t),el('span',null,d));return x})());b.onclick=()=>{pick=k;draw();box.querySelectorAll('.optc').forEach(z=>z.setAttribute('aria-checked',String(z.dataset.k===pick)))};box.append(b)});sh.append(box);draw();
+  const ac=el('div','acts');ac.append(btn(null,'Cancel',close),btn('pri','Plan my day',()=>{close();
+   if(pick==='keep')mutate(s=>{s.cfg.mode='auto';s.cfg.fill=true});
+   else if(pick==='replan')mutate(s=>{s.cfg.mode='auto';s.cfg.fill=false});
+   else{const n=DAY;const c=Object.assign(JSON.parse(JSON.stringify(trip.def)),{mode:'auto',fill:true});const cfgs=trip.days.map((d,i)=>i+1===n?c:stateOf(i+1).cfg);usePark(trip.days[n-1].park);
+    previewScreen(cfgs,()=>{const s=ls.get(dayKey(n),null)||{};s.cfg=c;s.pins={};s.removed={};s.order=[];ls.set(dayKey(n),s);VIEW='plan';openDay(n)},()=>{VIEW='plan';openDay(n)},n)}
+   if(pick!=='fresh')toast('Automatic: your activities are kept')}));sh.append(ac)})}
 function planView(w,pl){const st=stateOf(DAY);const man=!!pl.manual;
  w.append(modeSwitch(),progressEl(pl,st));
  w.append(el('div','why',(man?'Your own order. Times for rides are estimates; shows and meals keep their times. ':'')+pl.stats.must+' ride'+(pl.stats.must===1?'':'s')+(pl.stats.sug?' and '+pl.stats.sug+' suggested':'')+' · about '+pl.stats.wait+' min of queueing · '+fmtD(pl.start)+'–'+fmtU(pl.end)));
@@ -736,7 +829,11 @@ function planView(w,pl){const st=stateOf(DAY);const man=!!pl.manual;
   b.append(el('div','ws','Your day is full around your shows and meals. Pin it to a time, leave later, or drop something.'));w.append(b)}
  const late=pl.items.filter(i=>i.late);if(late.length){const b=el('div','warnb');b.append(el('b',null,'⚠ Show time clash'),el('div','ws',late.map(i=>i.name+' at '+fmt(i.show)).join(', ')+': the activities before it run late. Drag it higher or remove something.'));w.append(b)}
  const hint=el('div','foot2','Drag ⋮⋮ to reorder. Tick the circle when done. Tap an activity for more.');hint.style.textAlign='left';w.append(hint);
- const l=el('div','list');pl.items.forEach(i=>l.append(row(i,st,{drag:true})));w.append(l);
+ const shown=pl.items.filter(i=>i.kind!=='you');
+ if(!shown.length){const e=el('div','empt');e.append(el('b',null,'Your plan is empty'),el('span',null,man?'Add the rides, shows and breaks you want, in any order. Drag them into place later. Nothing moves unless you move it.':'Add rides and shows, or turn on suggestions in Day settings.'));
+  const g=el('div','addgrid');g.append(btn('pri','+ Add rides',()=>{VIEW='rides';drawApp();window.scrollTo(0,0)}),btn(null,'+ Add shows',()=>{VIEW='shows';drawApp();window.scrollTo(0,0)}),btn(null,'+ Add a meal',addMealSheet),btn(null,'+ Add a break',addBreakSheet));e.append(g);w.append(e);
+  if(man){const b=el('div','better');b.append(el('b',null,'Prefer a ready-made plan?'),el('span','why','Switch to Automatic any time. We keep everything you add.'));const rw=el('div','row');rw.append(btn(null,'Plan it for me',toAuto));b.append(rw);w.append(b)}}
+ const l=el('div','list');pl.items.forEach(i=>l.append(row(i,st,{drag:true})));if(shown.length)w.append(l);
  enableDrag(l,(from,to)=>applyOrder(moveInOrder(pl,from,to),pl));
  const add=el('div','addrow');add.append(btn('addb','+ Ride',()=>{VIEW='rides';drawApp();window.scrollTo(0,0)}),btn('addb','+ Show',()=>{VIEW='shows';drawApp();window.scrollTo(0,0)}),btn('addb','+ Break',addBreakSheet));w.append(add);
  const sec=el('div','addrow');if(!man)sec.append(btn('lnkb','Order of my must-dos',orderSheet));sec.append(btn('lnkb','Day settings',settingsSheet));w.append(sec);
@@ -786,6 +883,8 @@ function addRideSheet(r){const man=isManual(DAY);sheet('Add '+r.name,(sh,close)=
  o('Next','Do it right after what you are doing now',()=>addRideTo(r,'next'));o('End of my day','Add it at the end',()=>addRideTo(r,'end'));
  o('Choose a spot…','Put it after an activity you pick',()=>spotSheet(r));sh.append(box)})}
 function spotSheet(r){const pl=planOf(DAY);const st=stateOf(DAY);sheet('Add '+r.name+' after…',(sh,close)=>{const l=el('div','list');pl.items.filter(i=>i.kind!=='free'&&i.kind!=='you'&&!st.done[i.id]).forEach(i=>{const b=btn('qrow pick','');b.append(el('span','tm',i.kind==='show'?fmt(i.show):(i.est?'~':'')+fmtU(i.t)),el('span','n',i.name));b.onclick=()=>{close();addRideTo(r,'after',i.id)};l.append(b)});sh.append(l)})}
+function addMealSheet(){sheet('Add a meal',(sh,close)=>{let k='lunch';const ch=el('div','chips');[['lunch','Lunch'],['dinner','Dinner']].forEach(([v,t],j)=>{const b=btn('chip',t,()=>{k=v;ti.value=v==='lunch'?'12:30':'18:30';ch.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});b.setAttribute('aria-pressed',String(j===0));ch.append(b)});sh.append(ch);
+  const pin=el('div','pinrow');const ti=timeInput(750);pin.append(el('span',null,'At'),ti,btn('lnkb','Add',()=>{close();mutate(s=>{s.cfg[k]=parseT(ti.value)})}));sh.append(pin)})}
 function addBreakSheet(){sheet('Add a break',(sh,close)=>{let name='Snack break',dur=20;const ch=el('div','chips');[['Snack break',20],['Rest',45],['Shopping',30],['Photos at the castle',20]].forEach(([n,dd],k)=>{const b=btn('chip',n,()=>{name=n;dur=dd;ch.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});b.setAttribute('aria-pressed',String(k===0));ch.append(b)});sh.append(ch);
   const pin=el('div','pinrow');const ti=timeInput(900);pin.append(el('span',null,'At'),ti,btn('lnkb','Add',()=>{close();mutate(s=>{s.extra.push({id:'x-'+Date.now(),name,t:parseT(ti.value),d:dur})})}));sh.append(pin)})}
 function orderSheet(){sheet('Order of my must-dos',(sh,close)=>{sh.append(el('p','muted','Higher on the list gets the better time when two rides want the same window.'));const l=el('div','list');sh.append(l);
@@ -809,6 +908,7 @@ function todayView(w,pl){const d=trip.days[DAY-1];const st=stateOf(DAY);const to
  const missed=inDay&&!man?acts.filter(i=>!st.done[i.id]&&i.kind==='ride'&&i.t+i.d<now-10):[];
  if(missed.length){const b=el('div','better');b.append(el('b',null,missed.length+(missed.length===1?' earlier ride':' earlier rides')+' not ticked off'),el('div','why','Tick them in My day if you did them, or re-plan so the rest fits from now.'));const rw=el('div','row');rw.append(btn(null,'Re-plan from now',replanNow));b.append(rw);w.append(b)}
  const cur=inDay&&!man?(open.find(i=>i.kind!=='ride'&&i.kind!=='you'&&i.t<=now+10&&i.t+i.d>now)||open[0]):open[0];
+ if(!acts.length){const c=el('div','now');c.append(el('div','k2','NOTHING PLANNED YET'),el('div','nowT','Start with a ride'),el('div','why','See what’s on and add rides or shows as you go. They’ll show up here, next one first.'));const ac=el('div','acts big');ac.append(btn('pri','Browse rides',()=>{VIEW='rides';drawApp();window.scrollTo(0,0)}),btn(null,'Shows',()=>{VIEW='shows';drawApp();window.scrollTo(0,0)}));c.append(ac);w.append(c);return}
  if(!cur){const c=el('div','now');c.append(el('div','k2','ALL DONE'),el('div','nowT','What a day!'),el('div','why','Everything in your day is ticked off.'));w.append(c);return}
  const c=el('div','now');c.setAttribute('aria-live','polite');c.append(el('div','k2',(inDay?'NEXT UP':'FIRST UP')+' · '+(KIND[cur.kind]||'').toUpperCase()),el('div','nowT',cur.name));
  const m=el('div','meta');if(cur.area)m.append(el('span',null,AREA[cur.area]));let lv=null;
@@ -865,6 +965,7 @@ function ridesView(w,pl){const d=trip.days[DAY-1];const st=stateOf(DAY);const to
  const inDayIds=new Set(pl.items.filter(i=>i.kind==='ride').map(i=>i.id));
  let all=CAT.filter(r=>r.kind!=='walk'&&r.kind!=='meet').map(r=>{const lv=today?liveFor(r):null;const u=expWait(r,now,ctx);const closed=!!(lv&&!lv.open);const w0=closed?null:(lv&&lv.w!=null?lv.w:u);return {r,lv,u,closed,w:w0,isLive:!!(lv&&lv.w!=null&&!closed)}});
  const cnt={all:all.length,inplan:all.filter(x=>inDayIds.has(x.r.id)).length,done:all.filter(x=>st.done[x.r.id]).length};
+ if(trip.entry==='quick'&&!trip.hintOff&&!trip.def.must.length){const b=el('div','inst');b.append(el('b',null,'Want us to plan your day?'),el('span',null,'A few quick questions and we build it around your favourite rides and shows. Anything you add now is kept.'));const r=el('div','row');r.append(btn(null,'Build my day',()=>{location.href='./dayplan.html?edit=1'}),btn('lnkb','Not now',()=>{trip.hintOff=true;ls.set(KEY3,trip);redraw()}));b.append(r);w.append(b)}
  const seg=el('div','rseg');seg.setAttribute('role','tablist');seg.setAttribute('aria-label','Show rides');
  [['inplan','In my plan'],['all','All rides'],['done','Done']].forEach(([v,l])=>{const b=btn(status===v?'on':null,'',()=>{RF.status=v;saveRF();redraw()});b.append(document.createTextNode(l),el('em',null,String(cnt[v])));b.setAttribute('role','tab');b.setAttribute('aria-selected',String(status===v));seg.append(b)});w.append(seg);
  const bar=el('div','rbar');const qc=el('div','chips rq');const q=(l,on,fn)=>{const b=btn('chip',l,()=>{fn();saveRF();redraw()});b.setAttribute('aria-pressed',String(on));qc.append(b)};
@@ -942,7 +1043,8 @@ function signInScreen(){INQ=true;const s=screen(true);const c=el('div','center')
  step1()}
 async function signOut(){if(!confirmOut())return;try{await sb.auth.signOut()}catch(e){}myKeys().forEach(k=>localStorage.removeItem(k));location.replace(location.pathname)}
 function confirmOut(){return window.confirm('Sign out on this phone? Your plan stays saved in your account.')}
-function startApp(){if(!valid(trip)||P.get('edit')){step=P.get('edit')?0:-1;render()}
+function startApp(){if(valid(trip)&&P.get('edit')==='dates'){INQ=true;quickPick('edit');return}
+ if(!valid(trip)||P.get('edit')){if(P.get('edit'))prefillFromTrip();step=P.get('edit')?0:-1;render()}
  else openDay(P.get('day')?Math.max(1,Math.min(trip.days.length,parseInt(P.get('day'),10)||1)):pickDay())}
 (async function boot(){
  if(!sb){startApp();return}/* sign-in service unreachable: work on this phone only */
