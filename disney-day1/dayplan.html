@@ -122,6 +122,7 @@ h1{margin:0;font-size:28px;line-height:1.15;font-weight:800;letter-spacing:-.01e
 .addrow{display:flex;gap:8px;flex-wrap:wrap}.addb{flex:1;height:46px;border-radius:14px;border:1px dashed #AFC0E0;background:#fff;color:var(--blue);font-weight:700;font-size:14.5px}
 .pinrow{display:flex;align-items:center;gap:10px;font-weight:650}.tin{height:44px;border:1px solid var(--line);border-radius:12px;padding:0 10px;font:inherit;font-size:16px;color:var(--ink);background:#F7F9FD}
 .mv{width:40px;height:40px;border-radius:20px;border:1px solid var(--line);background:#fff;font-size:17px;flex:none}
+.chip.past{opacity:.45;text-decoration:line-through}
 .closeb{height:46px;border-radius:14px;border:1px solid var(--line);background:#fff;font-weight:700}
 .muted{color:var(--muted)!important}
 .sh b{font-size:14.5px}
@@ -287,7 +288,9 @@ function showsFor(date){const H=hoursFor(date);const L=[];
   L.push({id:'tree',name:'Tree Lighting Ceremony',times:[1175],dur:15,lead:15,area:'MS',where:'Main Street',re:/tree/i});
  }else L.push({id:'parade',name:'Disney Stars on Parade',times:[1050],dur:30,lead:25,area:'MS',where:'Main Street',re:/parade/i});
  L.push({id:'night',name:'Disney Tales of Magic',sub:'nighttime show',times:[H.c],dur:20,lead:30,area:'MS',where:'In front of the castle',re:/tales of magic|illuminations|nighttime/i});
- const today=date===todayISO();L.forEach(s=>{s.src='usual';if(today){const t=[...new Set(showTimes(s.re).map(x=>x.t))];if(t.length){s.times=t;s.src='live'}}});return L}
+ const today=date===todayISO();L.forEach(s=>{s.src='usual';if(today){const t=[...new Set(showTimes(s.re).map(x=>x.t))];if(t.length){s.times=t;s.src='live'}}});
+ if(today&&liveFresh()){const known=L.map(s=>s.re);const seen={};LIVE.list.filter(e=>e.entityType==='SHOW'&&e.name&&!known.some(re=>re.test(e.name))).forEach(e=>{const ts=(e.showtimes||[]).map(x=>x.startTime&&parisMin(new Date(x.startTime))).filter(x=>x!=null);if(!ts.length)return;const id='l-'+norm(e.name).replace(/ /g,'-');if(seen[id])return;seen[id]=1;L.push({id,name:e.name,times:[...new Set(ts)].sort((a,b)=>a-b),dur:20,lead:10,area:null,where:'see the park app for the place',re:/$^/,src:'live',extra:true})})}
+ return L}
 const showById=(date,id)=>showsFor(date).find(s=>s.id===id);
 function nearestTime(times,t){return times.slice().sort((a,b)=>Math.abs(a-t)-Math.abs(b-t))[0]}
 
@@ -448,9 +451,9 @@ function drawApp(){if(!valid(trip))return;const d=trip.days[DAY-1];document.body
  if(d.park==='rest'){w.append(el('div','empty','Rest day. Nothing planned.'));return}
  if(d.park==='daw'){w.append(el('div','empty','Adventure World comes next. This planner covers Disneyland Park for now.'));return}
  const pl=planOf(DAY);
- const tabs=el('nav','tabs');const tw=el('div');tabs.append(tw);const T=[['today','Today','<path d="M12 3l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6L12 15.4 7 18.2l1.2-5.6L4 8.8l5.6-.6z"/>'],['plan','My day','<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'],['queues','Queues','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>']];
+ const tabs=el('nav','tabs');const tw=el('div');tabs.append(tw);const T=[['today','Today','<path d="M12 3l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6L12 15.4 7 18.2l1.2-5.6L4 8.8l5.6-.6z"/>'],['plan','My day','<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'],['shows','Shows','<path d="M4 20h16M6 20V9l6-5 6 5v11M10 20v-5h4v5"/>'],['queues','Queues','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>']];
  T.forEach(([k,l,svg])=>{const b=btn(null,'',()=>{VIEW=k;drawApp();window.scrollTo(0,0)});b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+svg+'</svg>';b.append(el('span',null,l));b.setAttribute('aria-selected',String(VIEW===k));b.setAttribute('role','tab');tw.append(b)});a.append(tabs);
- if(VIEW==='plan')planView(w,pl);else if(VIEW==='queues')queueView(w);else todayView(w,pl);
+ if(VIEW==='plan')planView(w,pl);else if(VIEW==='shows')showsView(w,pl);else if(VIEW==='queues')queueView(w);else todayView(w,pl);
  if(drawApp.keep){window.scrollTo(0,y);drawApp.keep=false}}
 const redraw=()=>{drawApp.keep=true;drawApp()};
 function labelFor(i){if(i.kind==='ride')return i.pinned?['Pinned','lp']:i.must?['Must-do','lm']:['Suggested','lg'];return LABEL[i.kind]||['','lf']}
@@ -531,6 +534,14 @@ function todayView(w,pl){const d=trip.days[DAY-1];const st=stateOf(DAY);const to
  const sh=el('div','sect');sh.append(el('b',null,'Up next'),btn('lnkb','My whole day ›',()=>{VIEW='plan';drawApp();window.scrollTo(0,0)}));w.append(sh);
  const l=el('div','list');open.filter(i=>i!==cur&&i!==nx).slice(0,3).forEach(i=>l.append(row(i,st)));w.append(l);
  if(inDay)w.append(btn('lnkb','↻ Re-plan the rest of my day from now',replanNow))}
+function showsView(w,pl){const d=trip.days[DAY-1];const st=stateOf(DAY);const today=d.date===todayISO();const now=nowMin();const SH=showsFor(d.date);
+ const anyLive=SH.some(s=>s.src==='live');
+ w.append(el('div','why',anyLive?'All of today’s shows and times. Tap a time to put it in your day.':'All shows and their usual times for '+shortDay(d.date)+'. Tap a time to put it in your day. Times are confirmed from the park on the day.'));
+ SH.slice().sort((a,b)=>a.times[0]-b.times[0]).forEach(sh=>{const c=el('div','card');const mine=st.cfg.shows[sh.id];
+  const hd=el('div','nmrow');const tt=el('div');tt.append(el('b',null,sh.name),el('span','sub2',(sh.sub?sh.sub+' · ':'')+sh.where+' · about '+sh.dur+' min'+(anyLive&&sh.src!=='live'?' · usual times, not in today’s live list':'')));hd.append(tt);if(mine!=null)hd.append(el('span','lb ls','In my day'));c.append(hd);
+  const ch=el('div','chips');sh.times.forEach(t=>{const past=today&&t<now;const on=mine===t;const b=btn('chip'+(past?' past':''),(on?'✓ ':'')+fmt(t),()=>{mutate(s=>{if(s.cfg.shows[sh.id]===t)delete s.cfg.shows[sh.id];else s.cfg.shows[sh.id]=t})});b.setAttribute('aria-pressed',String(on));if(past)b.setAttribute('aria-label',fmt(t)+', already started');ch.append(b)});c.append(ch);
+  w.append(c)});
+ w.append(el('div','foot2','Tap a chosen time again to take the show out of your day. Your rides move around it automatically.'))}
 function replanNow(){const st=stateOf(DAY);const p=planOf(DAY);const last=p.items.filter(i=>st.done[i.id]&&i.area).at(-1);st.replanAt=nowMin();st.replanDay=trip.days[DAY-1].date;st.replanArea=last?last.area:'MS';save(DAY,st);redraw()}
 function queueView(w){const d=trip.days[DAY-1];const today=d.date===todayISO();const H=hoursFor(d.date);const ctx={o:H.o,c:H.c,emt:null,season:season(d.date)};const now=today?Math.max(nowMin(),H.o):H.o+120;
  w.append(el('div','why',today&&liveFresh()?'Queues right now, with the usual queue for this hour.':'Usual queues at '+fmt(now)+' (2025 averages).'));
