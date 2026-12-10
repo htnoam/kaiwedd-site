@@ -123,6 +123,8 @@ h1{margin:0;font-size:28px;line-height:1.15;font-weight:800;letter-spacing:-.01e
 .pinrow{display:flex;align-items:center;gap:10px;font-weight:650}.tin{height:44px;border:1px solid var(--line);border-radius:12px;padding:0 10px;font:inherit;font-size:16px;color:var(--ink);background:#F7F9FD}
 .mv{width:40px;height:40px;border-radius:20px;border:1px solid var(--line);background:#fff;font-size:17px;flex:none}
 .chip.past{opacity:.45;text-decoration:line-through}
+.auth{width:100%;display:flex;flex-direction:column;gap:10px;margin-top:8px}.ain{height:54px;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:17px;padding:0 16px;width:100%}.ain::placeholder{color:#9FAACC}.amsg{min-height:20px;color:#FFD38A;font-size:14px}.alink{border:0;background:none;color:#C9D3EA;font-size:14px;text-decoration:underline;padding:6px}
+.acct{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted);padding:4px 2px;flex-wrap:wrap}
 .closeb{height:46px;border-radius:14px;border:1px solid var(--line);background:#fff;font-weight:700}
 .muted{color:var(--muted)!important}
 .sh b{font-size:14.5px}
@@ -130,6 +132,7 @@ h1{margin:0;font-size:28px;line-height:1.15;font-weight:800;letter-spacing:-.01e
 </head>
 <body>
 <div id="app"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script>
 (function(){
 'use strict';
@@ -471,6 +474,7 @@ function planView(w,pl){const st=stateOf(DAY);
  const l=el('div','list');pl.items.forEach(i=>l.append(row(i,st)));w.append(l);
  const add=el('div','addrow');add.append(btn('addb','+ Ride',addRideSheet),btn('addb','+ Show',addShowSheet),btn('addb','+ Break',addBreakSheet));w.append(add);
  const sec=el('div','addrow');sec.append(btn('lnkb','Order of my must-dos',orderSheet),btn('lnkb','Day settings',settingsSheet));w.append(sec);
+ if(USER){const acc=el('div','acct');acc.append(el('span',null,'Signed in as '+USER.email),btn('lnkb','Sign out',signOut));w.append(acc)}
  w.append(el('div','foot2','Usual queue for each hour from 2025 data; live queues and show times on the day. Park hours '+fmt(pl.ctx.o)+'–'+fmt(pl.ctx.c)+(pl.ctx.src==='official'?'':' (usual hours)')+'.'))}
 /* ---------- sheets ---------- */
 function sheet(title,build){const wr=el('div','shw');const sh=el('div','sh');sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');sh.setAttribute('aria-label',title);
@@ -549,9 +553,50 @@ function queueView(w){const d=trip.days[DAY-1];const today=d.date===todayISO();c
   const q=el('div','qrow');const n=el('span','n',r.name);n.append(el('span','a',AREA[r.area]+(r.h?' · '+(r.h/100).toFixed(2)+' m':'')));q.append(n);
   if(lv&&!lv.open)q.append(el('span','pill hi','closed'));else if(lv&&lv.w!=null){q.append(pillFor(lv.w,''));q.append(el('span','pill nt','usual '+u))}else q.append(pillFor(u,'~'));l.append(q)});w.append(l)}
 
-/* ================= start ================= */
-if(!valid(trip)||P.get('edit')){step=P.get('edit')?0:-1;render()}
-else openDay(P.get('day')?Math.max(1,Math.min(trip.days.length,parseInt(P.get('day'),10)||1)):pickDay());
+/* ================= accounts: email sign-in, plan saved per user ================= */
+const SB_URL='https://kqncdtcvlbsnjpnookft.supabase.co',SB_KEY='sb_publishable_baM7kWrdXx7a5TeFqv-Yuw_WMl_P6qk';
+const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,detectSessionInUrl:true,flowType:'implicit'}}):null;
+let USER=null,pushT=null,pulling=false;
+const myKeys=()=>Object.keys(localStorage).filter(k=>k.startsWith('mdp3-'));
+function snapshot(){const o={};myKeys().forEach(k=>{try{o[k]=JSON.parse(localStorage.getItem(k))}catch(e){}});return o}
+async function push(){if(!sb||!USER||pulling)return;try{await sb.from('user_plans').upsert({user_id:USER.id,data:snapshot(),updated_at:new Date().toISOString()})}catch(e){}}
+const _set=ls.set;ls.set=function(k,v){_set(k,v);if(USER&&String(k).startsWith('mdp3-')){clearTimeout(pushT);pushT=setTimeout(push,800)}};
+async function pull(){/* returns true when the page must reload with the saved plan */
+ const {data,error}=await sb.from('user_plans').select('data').eq('user_id',USER.id).maybeSingle();if(error)return false;
+ const remote=data&&data.data&&Object.keys(data.data).length?data.data:null;
+ if(!remote){await push();return false}
+ const canon=o=>JSON.stringify(Object.keys(o).sort().map(k=>[k,o[k]]));
+ if(canon(remote)===canon(snapshot()))return false;
+ if(sessionStorage.getItem('mdp3-pulled')===canon(remote))return false;try{sessionStorage.setItem('mdp3-pulled',canon(remote))}catch(e){}
+ pulling=true;myKeys().forEach(k=>localStorage.removeItem(k));Object.entries(remote).forEach(([k,v])=>localStorage.setItem(k,JSON.stringify(v)));pulling=false;return true}
+function signInScreen(){INQ=true;const s=screen(true);const c=el('div','center');const im=el('img','castle');im.src='./magic-v2-assets/castle.svg';im.alt='';im.style.width='150px';im.style.height='150px';c.append(im);
+ const h=el('h1',null,'Your park day, planned');h.style.color='#fff';const p=el('p','sub','Sign in with your email to save your plan and open it on any phone. No password: we email you a code.');p.style.color='#C9D3EA';c.append(h,p);
+ const box=el('div','auth');c.append(box);s.append(c);
+ const msg=el('div','amsg');msg.setAttribute('role','status');
+ function step1(pre){box.replaceChildren();const inp=el('input','ain');inp.type='email';inp.autocomplete='email';inp.placeholder='name@example.com';inp.setAttribute('aria-label','Email');inp.value=pre||'';
+  const go=btn('btn gold','Send me a code',async()=>{const em=inp.value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){msg.textContent='Enter a valid email address.';return}
+   go.disabled=true;go.textContent='Sending…';msg.textContent='';const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname}});go.disabled=false;go.textContent='Send me a code';
+   if(error){msg.textContent=/rate|limit|security purposes/i.test(error.message)?'Too many emails just now. Wait a minute and try again.':'Couldn’t send the email. Try again.';return}step2(em)});
+  inp.onkeydown=e=>{if(e.key==='Enter')go.click()};inp.oninput=()=>{msg.textContent=''};box.append(inp,go,msg);inp.focus()}
+ function step2(em){box.replaceChildren();const t=el('p','sub','We sent an email to '+em+'. Tap the link in it, or type the code from it here.');t.style.color='#E3E9F6';
+  const inp=el('input','ain');inp.inputMode='numeric';inp.autocomplete='one-time-code';inp.maxLength=8;inp.placeholder='Code';inp.setAttribute('aria-label','Code from the email');
+  const go=btn('btn gold','Sign in',async()=>{const code=inp.value.replace(/\D/g,'');if(code.length<6){msg.textContent='Enter the code from the email.';return}go.disabled=true;
+   const {error}=await sb.auth.verifyOtp({email:em,token:code,type:'email'});go.disabled=false;if(error){msg.textContent='That code didn’t work. Check it, or send a new one.';return}location.replace(location.pathname)});
+  inp.onkeydown=e=>{if(e.key==='Enter')go.click()};inp.oninput=()=>{msg.textContent=''};
+  const again=btn('alink','Use another email or send again',()=>step1(em));box.append(t,inp,go,msg,again);inp.focus()}
+ step1()}
+async function signOut(){if(!confirmOut())return;try{await sb.auth.signOut()}catch(e){}myKeys().forEach(k=>localStorage.removeItem(k));location.replace(location.pathname)}
+function confirmOut(){return window.confirm('Sign out on this phone? Your plan stays saved in your account.')}
+function startApp(){if(!valid(trip)||P.get('edit')){step=P.get('edit')?0:-1;render()}
+ else openDay(P.get('day')?Math.max(1,Math.min(trip.days.length,parseInt(P.get('day'),10)||1)):pickDay())}
+(async function boot(){
+ if(!sb){startApp();return}/* sign-in service unreachable: work on this phone only */
+ let session=null;try{session=(await sb.auth.getSession()).data.session}catch(e){}
+ if(!session){signInScreen();return}
+ USER=session.user;if(location.hash.includes('access_token'))history.replaceState(null,'',location.pathname+location.search);
+ if(await pull()){location.reload();return}
+ startApp()})();
+window.MDP3.signOut=signOut;
 })();
 </script>
 </body>
