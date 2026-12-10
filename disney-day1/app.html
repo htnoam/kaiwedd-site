@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FBF7F4">
+<title>היום שלנו בדיסני</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500&family=Heebo:wght@400;500;600;700&display=swap">
+<style>
+:root{--ink:#2E2A3B;--muted:#6E6878;--line:#F0E6E8;--rose:#A4506A;--blush:#E9C3CD;--gold:#B8913A;--plum:#3A2E46;--ivory:#FBF7F4}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ivory);color:var(--ink);font-family:Heebo,-apple-system,Arial,sans-serif}
+main{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px calc(env(safe-area-inset-bottom,0px) + 110px)}
+.serif{font-family:'Frank Ruhl Libre',serif;font-weight:500}
+.hero{background:#fff;border:1px solid var(--blush);outline:1px solid #F4E4E8;outline-offset:-6px;border-radius:22px;padding:16px;display:flex;gap:14px;align-items:center;box-shadow:0 10px 30px -18px rgba(120,60,80,.35)}
+.arch{width:78px;height:92px;flex:none;border-radius:39px 39px 6px 6px;border:1.5px solid #D9BE7A;background:linear-gradient(180deg,#DCE7F3,#FBEFF1);display:flex;align-items:flex-end;justify-content:center;padding:8px 5px 0}
+.arch img{width:100%;height:100%;object-fit:contain;object-position:bottom}
+.kick{font-size:10.5px;letter-spacing:.16em;color:var(--gold);font-weight:600}
+h1{margin:4px 0 0;font-size:26px;line-height:1.15}
+h1:after{content:'';display:block;width:84px;height:1px;margin-top:8px;background:linear-gradient(90deg,transparent,var(--rose),transparent)}
+.sub{font-size:13.5px;color:var(--muted);margin:6px 0 0;line-height:1.5}
+.field{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:12px}
+.field label{flex:1;font-size:14px;font-weight:600}
+.field input{height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit;font-size:15px;color:var(--ink);background:#FBF7F4}
+.days{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.day{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.dh{display:flex;align-items:center;gap:8px}
+.dh b{font-size:17px}.dh span{flex:1;font-size:12.5px;color:var(--muted)}
+.rm{width:34px;height:34px;border-radius:17px;border:1px solid var(--line);background:#fff;color:var(--muted);font-size:16px;line-height:1}
+.opts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.opt{min-height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;font:inherit;font-size:13px;color:var(--ink);padding:4px 6px;line-height:1.2}
+.opt[aria-pressed="true"]{border:1.5px solid var(--rose);background:#FBF0F3;color:var(--rose);font-weight:700}
+.add{margin-top:10px;width:100%;height:52px;border:1.5px dashed var(--blush);border-radius:18px;background:none;color:var(--rose);font:inherit;font-weight:700;font-size:14.5px}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(env(safe-area-inset-bottom,0px) + 14px);background:linear-gradient(0deg,var(--ivory) 70%,rgba(251,247,244,0))}
+.btn{display:flex;align-items:center;justify-content:center;max-width:528px;margin:0 auto;width:100%;height:52px;border-radius:15px;border:0;background:var(--plum);color:#fff;font:inherit;font-size:16px;font-weight:700;text-decoration:none}
+.rest{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 18px;text-align:center}
+.rest h2{margin:0;font-size:22px}
+.rest p{color:var(--muted);font-size:14px;line-height:1.6;margin:8px 0 0}
+.list{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.list a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.list a:first-child{border-top:0}
+.num{width:38px;height:38px;border-radius:19px;border:1px solid var(--blush);display:flex;align-items:center;justify-content:center;color:var(--rose);font-family:'Frank Ruhl Libre',serif;font-size:16px;flex:none}
+.list a.on .num{background:var(--rose);border-color:var(--rose);color:#fff}
+.list .t{flex:1;display:flex;flex-direction:column}.list .t b{font-size:15px;text-align:start}.list .t i{font-style:normal;font-size:12.5px;color:var(--muted)}
+.edit{display:block;text-align:center;margin-top:14px;font-size:13.5px;color:var(--rose);font-weight:600}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+(function(){
+const PARK={dlp:'Disneyland Park',daw:'Adventure World',rest:'יום מנוחה'};
+const HE=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+const P=new URLSearchParams(location.search);
+let trip=null;try{trip=JSON.parse(localStorage.getItem('parkday-trip')||'null')}catch(e){}
+const valid=t=>t&&Array.isArray(t.days)&&t.days.length;
+const todayISO=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris'}).format(new Date());
+const addDays=(iso,n)=>{const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const label=iso=>{const d=new Date(iso+'T12:00:00');return HE[d.getDay()]+' · '+d.getDate()+'.'+(d.getMonth()+1)};
+const url=(i,p)=>p==='rest'?'./app.html?day='+(i+1):'./app-'+p+'.html?day='+(i+1);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const app=document.getElementById('app');
+function hero(kick,title,sub){const h=el('div','hero');const a=el('div','arch');const im=el('img');im.src='./magic-v2-assets/castle.svg';im.alt='';a.append(im);const b=el('div');b.style.flex='1';const k=el('div','kick',kick);const t=el('h1','serif',title);b.append(k,t);if(sub)b.append(el('p','sub',sub));h.append(b,a);return h}
+function save(){try{localStorage.setItem('parkday-trip',JSON.stringify(trip))}catch(e){}}
+function bar(text,href,onclick){const w=el('div','bar');const b=href?el('a','btn',text):el('button','btn',text);if(href)b.href=href;else b.type='button';if(onclick)b.onclick=onclick;w.append(b);document.body.append(w)}
+
+/* ---------- editor ---------- */
+function editor(){
+ const t=valid(trip)?JSON.parse(JSON.stringify(trip)):{start:todayISO(),days:[{park:'dlp'},{park:'daw'}]};
+ if(!t.start)t.start=(t.days[0]&&t.days[0].date)||todayISO();
+ app.replaceChildren(hero(valid(trip)?'עריכת הטיול':'ברוכים הבאים','איך נראה הטיול שלכם?','בחרו מה עושים בכל יום. אפשר לשנות בכל רגע, גם באמצע הטיול.'));
+ const f=el('div','field');const l=el('label',null,'היום הראשון בפארק');l.htmlFor='start';const inp=el('input');inp.type='date';inp.id='start';inp.value=t.start;inp.onchange=()=>{if(inp.value){t.start=inp.value;draw()}};f.append(l,inp);app.append(f);
+ const box=el('div','days');app.append(box);
+ const add=el('button','add','+ הוספת יום');add.type='button';add.onclick=()=>{if(t.days.length<7){t.days.push({park:'dlp'});draw()}};app.append(add);
+ function draw(){box.replaceChildren();t.days.forEach((d,i)=>{d.date=addDays(t.start,i);const c=el('div','day');const h=el('div','dh');h.append(el('b','serif','יום '+(i+1)),el('span',null,label(d.date)));
+   if(t.days.length>1){const rm=el('button','rm','×');rm.type='button';rm.setAttribute('aria-label','הסרת יום '+(i+1));rm.onclick=()=>{t.days.splice(i,1);draw()};h.append(rm)}
+   const o=el('div','opts');['dlp','daw','rest'].forEach(p=>{const b=el('button','opt',PARK[p]);b.type='button';if(p!=='rest')b.dir='ltr';b.setAttribute('aria-pressed',String(d.park===p));b.onclick=()=>{d.park=p;draw()};o.append(b)});
+   c.append(h,o);box.append(c)});add.hidden=t.days.length>=7}
+ draw();
+ bar(valid(trip)?'שמירה':'יוצאים לדרך',null,()=>{t.days.forEach((d,i)=>d.date=addDays(t.start,i));trip=t;save();const today=todayISO();let i=t.days.findIndex(d=>d.date===today);if(i<0)i=0;location.href=url(i,t.days[i].park)});
+}
+/* ---------- rest day / trip overview ---------- */
+function overview(day){
+ const d=trip.days[day-1];
+ app.replaceChildren(hero('DISNEYLAND PARIS','הטיול שלנו',null));
+ if(d&&d.park==='rest'){const r=el('div','rest');r.append(el('h2','serif','יום '+day+' · יום מנוחה'),el('p',null,label(d.date)+'. אין מסלול להיום. אפשר להפוך אותו ליום בפארק דרך "עריכת הטיול".'));app.append(r)}
+ const list=el('div','list');trip.days.forEach((x,i)=>{const a=el('a',i===day-1?'on':'');a.href=url(i,x.park);const n=el('span','num',String(i+1));const tt=el('span','t');const b=el('b',null,PARK[x.park]);if(x.park!=='rest')b.dir='ltr';tt.append(b,el('i',null,label(x.date)));a.append(n,tt);list.append(a)});app.append(list);
+ const e=el('a','edit','עריכת הטיול ›');e.href='./app.html?edit=1';app.append(e)}
+
+if(!valid(trip)||P.get('edit'))editor();
+else if(P.get('day'))overview(Math.max(1,parseInt(P.get('day'),10)||1));
+else{const today=todayISO();let i=trip.days.findIndex(d=>d.date===today);if(i<0)i=0;const d=trip.days[i];if(d.park==='rest')overview(i+1);else location.replace(url(i,d.park))}
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./app-sw.js',{scope:'./app'}).catch(()=>{});
+})();
+</script>
+</body>
+</html>
