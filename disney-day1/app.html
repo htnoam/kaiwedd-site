@@ -28,7 +28,8 @@ h1:after{content:'';display:block;width:84px;height:1px;margin-top:8px;backgroun
 .dh{display:flex;align-items:center;gap:8px}
 .dh b{font-size:17px}.dh span{flex:1;font-size:12.5px;color:var(--muted)}
 .rm{width:34px;height:34px;border-radius:17px;border:1px solid var(--line);background:#fff;color:var(--muted);font-size:16px;line-height:1}
-.opts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.opt.rest{grid-column:1/-1;min-height:40px}
 .opt{min-height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;font:inherit;font-size:13px;color:var(--ink);padding:4px 6px;line-height:1.2}
 .opt[aria-pressed="true"]{border:1.5px solid var(--rose);background:#FBF0F3;color:var(--rose);font-weight:700}
 .add{margin-top:10px;width:100%;height:52px;border:1.5px dashed var(--blush);border-radius:18px;background:none;color:var(--rose);font:inherit;font-weight:700;font-size:14.5px}
@@ -75,7 +76,7 @@ function editor(){
  const add=el('button','add','+ הוספת יום');add.type='button';add.onclick=()=>{if(t.days.length<7){t.days.push({park:'dlp'});draw()}};app.append(add);
  function draw(){box.replaceChildren();t.days.forEach((d,i)=>{d.date=addDays(t.start,i);const c=el('div','day');const h=el('div','dh');h.append(el('b','serif','יום '+(i+1)),el('span',null,label(d.date)));
    if(t.days.length>1){const rm=el('button','rm','×');rm.type='button';rm.setAttribute('aria-label','הסרת יום '+(i+1));rm.onclick=()=>{t.days.splice(i,1);draw()};h.append(rm)}
-   const o=el('div','opts');['dlp','daw','rest'].forEach(p=>{const b=el('button','opt',PARK[p]);b.type='button';if(p!=='rest')b.dir='ltr';b.setAttribute('aria-pressed',String(d.park===p));b.onclick=()=>{d.park=p;draw()};o.append(b)});
+   const o=el('div','opts');['dlp','daw','rest'].forEach(p=>{const b=el('button','opt'+(p==='rest'?' rest':''),PARK[p]);b.type='button';if(p!=='rest')b.dir='ltr';b.setAttribute('aria-pressed',String(d.park===p));b.onclick=()=>{d.park=p;draw()};o.append(b)});
    c.append(h,o);box.append(c)});add.hidden=t.days.length>=7}
  draw();
  bar(valid(trip)?'שמירה':'יוצאים לדרך',null,()=>{t.days.forEach((d,i)=>d.date=addDays(t.start,i));trip=t;save();const today=todayISO();let i=t.days.findIndex(d=>d.date===today);if(i<0)i=0;location.href=url(i,t.days[i].park)});
