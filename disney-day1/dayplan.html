@@ -511,10 +511,25 @@ function showsFor(date){const H=hoursFor(date);const L=[];
   L.push({id:'sing',name:'Let’s Sing Christmas',times:[885,945,1100],dur:20,lead:10,area:'MS',where:'check the park app for the spot',re:/sing/i});
   L.push({id:'tree',name:'Tree Lighting Ceremony',times:[1175],dur:15,lead:15,area:'MS',where:'Main Street',re:/tree/i});
  }else L.push({id:'parade',name:'Disney Stars on Parade',times:[1050],dur:30,lead:25,area:'MS',where:'Main Street',re:/parade/i});
+ if(PARKC==='dlp')dlpMore(L,date);
  if(PARKC==='dlp')L.push({id:'night',name:'Disney Tales of Magic',sub:'nighttime show',times:[H.c],dur:20,lead:30,area:'MS',where:'In front of the castle',re:/tales of magic|illuminations|nighttime/i});
  const today=date===todayISO();L.forEach(s=>{s.src='usual';if(today){const t=[...new Set(showTimes(s.re).map(x=>x.t))];if(t.length){s.times=t;s.src='live'}}});
  if(today&&liveFresh()){const known=L.map(s=>s.re);const seen={};LIVE.list.filter(e=>e.entityType==='SHOW'&&e.name&&!known.some(re=>re.test(e.name))).forEach(e=>{const ts=(e.showtimes||[]).map(x=>x.startTime&&parisMin(new Date(x.startTime))).filter(x=>x!=null);if(!ts.length)return;const id='l-'+norm(e.name).replace(/ /g,'-');if(seen[id])return;seen[id]=1;L.push({id,name:e.name,times:[...new Set(ts)].sort((a,b)=>a-b),dur:20,lead:10,area:null,where:'see the park app for the place',re:/$^/,src:'live',extra:true})})}
  return L}
+/* Disneyland Park: more shows and character meets with set times (usual times: the park's published times for 10 Dec 2026) */
+function dlpMore(L,date){const X=XMAS(date);
+ L.push({id:'lionking',name:'The Lion King: Rhythms of the Pride Lands',times:[730,790,945,1005],dur:30,lead:15,area:'FR',where:'Frontierland Theater',re:/lion king/i});
+ if(X){L.push({id:'princesshol',name:'Disney Princess Holiday Season Celebration',times:[795],dur:10,lead:10,area:'FA',where:'check the park app for the place',re:/princess holiday/i});
+  L.push({id:'aurora',name:'Princess Aurora’s Magical Wishes',times:[865],dur:10,lead:10,area:'FA',where:'check the park app for the place',re:/aurora/i});
+  L.push({id:'gathering',name:'Holiday Gathering',times:[780],dur:10,lead:10,area:null,where:'check the park app for the place',re:/holiday gathering/i})}
+ const M=(id,name,times,area,re)=>L.push({id,name,times,dur:5,lead:10,area,where:'check the park app for the place',re,meet:true});
+ M('meet-aladdin','Meet a Character from Aladdin',[570,600,630,780,810,840,870,900],'AD',/aladdin/i);
+ M('meet-baloo','Meet Baloo',[570,600,630,660,780,810,840,870,900],'AD',/baloo/i);
+ M('meet-donald','Meet Donald Duck or his friends',[570,600,630,660,690,720,750,780,810,840],null,/donald/i);
+ M('meet-pooh','Meet Winnie the Pooh',[570,600,630,660,690,720,750,780,810,840],'FA',/winnie|pooh/i);
+ M('meet-mystery','Mysterious Meeting',[600,630,660,690,870,900],null,/mysterious meeting/i);
+ M('meet-goofy','Meet Goofy',[600,630,660,690,870,900],null,/meet goofy/i);
+ M('meet-stitch','Meet Stitch',[620,650,680,710,740,770,800,830,860,890,920,950],'DI',/meet stitch/i)}
 /* Adventure World shows: usual times are the park's published times for 10 Dec 2026; live times replace them on the day */
 function dawShows(L,H){
  L.push({id:'magician',name:'Mickey and the Magician',times:[780,845,910,1045,1110],dur:30,lead:15,area:'TS',where:'Animagique Theater',re:/magician/i});
@@ -523,6 +538,14 @@ function dawShows(L,H){
  L.push({id:'minnie',name:'Minnie’s Dream Factory',times:[720,780,840,980,1040],dur:25,lead:10,area:null,where:'check the park app for the place',re:/dream factory/i});
  L.push({id:'elsa',name:'Ring in the Season with Elsa and Anna',times:[720,765,810,985,1030,1085],dur:10,lead:10,area:'WF',where:'World of Frozen',re:/elsa and anna|ring in the season/i});
  L.push({id:'goofy',name:'Goofy’s Imaginary Orchestra',times:[580,645,865,945],dur:7,lead:5,area:null,where:'check the park app for the place',re:/goofy/i});
+ L.push({id:'academy',name:'Animation Academy',sub:'drawing class',times:[630,660,690,720,750,780,810,840,870,900,930,960,990,1020],dur:20,lead:5,area:'TS',where:'Toon Studio',re:/animation academy/i});
+ L.push({id:'stitchlive',name:'Stitch Live!',times:[630,650,670,690,710,730,750,770,790,810,830,850,870,890,910,930,950,970,990,1010,1030,1050,1070,1090],dur:15,lead:5,area:null,where:'check the park app for the place',re:/stitch live/i});
+ L.push({id:'carollers',name:'The Arendelle Carollers',times:[740,790,960,1005,1055],dur:10,lead:5,area:'WF',where:'World of Frozen',re:/carollers/i});
+ const M=(id,name,times,area,re)=>L.push({id,name,times,dur:5,lead:10,area,where:'check the park app for the place',re,meet:true});
+ M('meet-dmickey','Meet Mickey',[600,630,660,690,720,750,780,810,840,870,900,930],null,/meet mickey/i);
+ M('meet-toystory','Meet a Toy Story Character',[645,675,705,735,765,915,945],'PX',/toy story character/i);
+ M('meet-jessie','Meet Jessie',[630,660,690,720,750,900,930,960],'PX',/jessie/i);
+ M('meet-tigger','Meet Tigger',[600,630,660,690,720,870,900,930],null,/tigger/i);
  L.push({id:'strange',name:'Doctor Strange: Mystery of the Mystics!',times:[1220,1265],dur:10,lead:10,area:'AC',where:'Avengers Campus',re:/doctor strange/i});
  L.forEach(x=>{x.times=x.times.filter(t=>t+x.dur<=H.c)});
  L.push({id:'night',name:'Disney Cascade of Lights',sub:'nighttime show',times:[H.c-10],dur:20,lead:30,area:'AW',where:'Adventure Bay',re:/cascade of lights/i})}
@@ -706,7 +729,7 @@ let step=-1;
 function render(){INQ=true;usePark(A.days.includes('dlp')?'dlp':A.days[0]==='daw'?'daw':'dlp');if(step<0)return welcome();if(step>=STEPS.length)return building();({dates,parks,who,shows,rides,times})[STEPS[step]]()}
 function shows(){const s=screen();const q=head(s,3);const date=firstPark();const SH=showsFor(date);
  q.append(el('h1',null,'Which shows do you want to see?'),el('p','sub','Shows have fixed times, so we build your day around them. Tap a time to choose it.'));
- SH.forEach(sh=>{const c=el('div','card');const hd=el('div','shh');const tt=el('div');tt.append(el('b',null,sh.name),el('span','sub2',(sh.sub?sh.sub+' · ':'')+sh.where+' · about '+sh.dur+' min'));hd.append(tt);c.append(hd);
+ SH.filter(sh=>!sh.meet).forEach(sh=>{const c=el('div','card');const hd=el('div','shh');const tt=el('div');tt.append(el('b',null,sh.name),el('span','sub2',(sh.sub?sh.sub+' · ':'')+sh.where+' · about '+sh.dur+' min'));hd.append(tt);c.append(hd);
   const ch=el('div','chips');sh.times.forEach(t=>{const b=btn('chip',fmt(t),()=>{if(A.def.shows[sh.id]===t)delete A.def.shows[sh.id];else A.def.shows[sh.id]=t;draw()});b.dataset.t=t;ch.append(b)});
   const draw=()=>ch.querySelectorAll('.chip').forEach(b=>{const on=A.def.shows[sh.id]===+b.dataset.t;b.setAttribute('aria-pressed',String(on));b.textContent=(on?'✓ ':'')+fmt(+b.dataset.t)});draw();c.append(ch);q.append(c)});
  const n=el('div','note');n.append(el('b',null,'✦'),el('span',null,'These are the usual times for '+shortDay(date)+'. On the day, the app updates them from the park’s live times.'));q.append(n);
@@ -998,13 +1021,14 @@ function replanNow(){const st=stateOf(DAY);const p=planOf(DAY);const last=p.item
 function showsView(w,pl){const d=trip.days[DAY-1];const st=stateOf(DAY);const today=d.date===todayISO();const now=nowMin();const SH=showsFor(d.date);
  const anyLive=SH.some(s=>s.src==='live');
  w.append(el('div','why','Tap a time to put a show in your day. '+(anyLive?'Times marked “confirmed” come from the park today; the rest are usual times.':'These are usual times for '+shortDay(d.date)+'; on the day they’re replaced by the park’s confirmed times.')));
- SH.slice().sort((a,b)=>a.times[0]-b.times[0]).forEach(sh=>{const c=el('div','card'+(st.done['s-'+sh.id]?' seen':''));const mine=st.cfg.shows[sh.id];const watched=!!st.done['s-'+sh.id];
+ const card=sh=>{const c=el('div','card'+(st.done['s-'+sh.id]?' seen':''));const mine=st.cfg.shows[sh.id];const watched=!!st.done['s-'+sh.id];
   const hd=el('div','nmrow');const tt=el('div');tt.append(el('b',null,sh.name),el('span','sub2',(sh.sub?sh.sub+' · ':'')+sh.where+' · about '+sh.dur+' min · '+(sh.src==='live'?'confirmed today':'usual times')));hd.append(tt);if(mine!=null)hd.append(el('span','lb ls','In my day'));c.append(hd);
   const ch=el('div','chips');sh.times.forEach(t=>{const past=today&&t<now;const on=mine===t;const b=btn('chip'+(past?' past':''),(on?'✓ ':'')+fmt(t),()=>{mutate(s=>{if(s.cfg.shows[sh.id]===t){delete s.cfg.shows[sh.id]}else{s.cfg.shows[sh.id]=t;if(!s.remind)s.remind={};if(s.remind[sh.id]===undefined)s.remind[sh.id]=20}})});b.setAttribute('aria-pressed',String(on));if(past)b.setAttribute('aria-label',fmt(t)+', already started');ch.append(b)});c.append(ch);
-  const foot=el('div','cardfoot');const wb=btn('seenb'+(watched?' on':''),watched?'✓ Watched':'Mark as watched',()=>setDone('s-'+sh.id,!watched));wb.setAttribute('aria-pressed',String(watched));foot.append(wb);c.append(foot);
-  if(mine!=null)remindRow(c,sh.id);
-  w.append(c)});
- const meets=CAT.filter(r=>r.kind==='meet');if(meets.length){const h=el('div','sect');h.append(el('b',null,'Character meets'));w.append(h);}
+  const foot=el('div','cardfoot');const wb=btn('seenb'+(watched?' on':''),watched?(sh.meet?'✓ Met':'✓ Watched'):(sh.meet?'Mark as met':'Mark as watched'),()=>setDone('s-'+sh.id,!watched));wb.setAttribute('aria-pressed',String(watched));foot.append(wb);c.append(foot);
+  w.append(c)};
+ const byT=(a,b)=>a.times[0]-b.times[0];SH.filter(x=>!x.meet&&x.times.length).sort(byT).forEach(card);
+ const meets=CAT.filter(r=>r.kind==='meet');const tm=SH.filter(x=>x.meet&&x.times.length).sort(byT);if(meets.length||tm.length){const h=el('div','sect');h.append(el('b',null,'Character meets'));w.append(h);}
+ tm.forEach(card);
  meets.forEach(r=>{const c=el('div','card'+(st.done[r.id]?' seen':''));const met=!!st.done[r.id];const inDayIds=new Set(pl.items.map(i=>i.id));
   const hd=el('div','nmrow');const tt=el('div');tt.append(el('b',null,r.name),el('span','sub2',AREA[r.area]+' · no set times: you queue · usually about '+r.avg+' min'));hd.append(tt);if(inDayIds.has(r.id))hd.append(el('span','lb lm','In my day'));c.append(hd);
   const foot=el('div','cardfoot');const mb=btn('seenb'+(met?' on':''),met?'✓ Met':'Mark as met',()=>setDone(r.id,!met));mb.setAttribute('aria-pressed',String(met));foot.append(mb);if(!inDayIds.has(r.id))foot.append(btn('lnkb','+ Add to my day',()=>addRideSheet(r)));c.append(foot);w.append(c)});
