@@ -314,6 +314,13 @@ h1{font-size:24px}
 .beta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 12px;font-size:12.5px;color:var(--muted)}
 .beta .bp{font-size:10px;font-weight:800;letter-spacing:.1em;color:#fff;background:var(--navy);border-radius:6px;padding:2px 6px}
 .beta .lnkb{margin-left:auto;padding:4px 0}
+/* tips and queue-drop alert */
+.tips{background:#EEF3FC;border:1px solid #CFDBF2;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:13px;color:#3D4766}
+.tips b{font-size:14px;color:var(--ink)}.tip{display:flex;gap:10px;align-items:center}.tk{flex:none;width:24px;text-align:center;font-weight:800;color:var(--navy)}
+.tips .lnkb{align-self:flex-end;padding:2px 0}
+.qdrop{background:#E9F6EF;border:1px solid #9CCFB3;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:13px;color:#2C5B43}
+.qdrop b{font-size:15px;color:var(--ok)}.qdrop .row{display:flex;gap:12px;align-items:center;margin-top:4px}
+.qdrop .row button:not(.lnkb){height:40px;border-radius:12px;border:0;background:var(--ok);color:#fff;font-weight:700;padding:0 16px;font-size:14px}
 </style>
 </head>
 <body>
@@ -797,6 +804,7 @@ function drawApp(){if(!valid(trip))return;if(DRAG)return;const d=trip.days[DAY-1
  a.append(hd);const w=el('div','wrap');a.append(w);reminderBanner(w);
  if(d.park==='rest'){w.append(el('div','empty','Rest day. Nothing planned.'));return}
  const pl=planOf(DAY);
+ if(VIEW!=='shows')dropBanner(w,pl);
  const tabs=el('nav','tabs');const tw=el('div');tw.setAttribute('role','tablist');tabs.append(tw);const T=[['plan','My day','<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'],['rides','Rides','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],['shows','Shows','<path d="M4 20h16M6 20V9l6-5 6 5v11M10 20v-5h4v5"/>']];
  if(VIEW==='queues')VIEW='rides';if(VIEW==='today')VIEW='plan';
  T.forEach(([k,l,svg])=>{const b=btn(null,'',()=>{VIEW=k;drawApp();window.scrollTo(0,0)});b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+svg+'</svg>';b.append(el('span',null,l));b.setAttribute('aria-selected',String(VIEW===k));b.setAttribute('role','tab');tw.append(b)});a.append(tabs);
@@ -822,7 +830,7 @@ function row(i,st,opt){opt=opt||{};const done=!!st.done[i.id];const r=el('div','
  if(i.kind==='ride'&&!done){m.append(pillFor(i.wait,'~'));if(i.sw)m.append(el('span','tag','Rider Switch'))}
  if(i.kind==='show')m.append(el('span',null,'be there '+fmtD(i.t)));if(i.kind==='free')m.append(el('span',null,'until '+fmtU(i.t+i.d)));
  bd.append(m);if(i.late)bd.append(el('span','warnline','⚠ You may miss this show: what comes before it runs past '+fmt(i.t)+'. Move it up or remove something.'));
- else if(!done&&i.why&&i.kind!=='free'&&!opt.compact)bd.append(el('span','ws',i.why));
+ else if(!done&&i.why&&i.kind!=='free'&&!opt.compact&&!opt.drag)bd.append(el('span','ws',i.why));
  bd.setAttribute('aria-label',i.name+(done?', done':'')+'. Open details');bd.onclick=()=>sheetFor(i);r.append(bd);
  if(i.kind!=='free'&&i.kind!=='you')r.append(checkBtn(i,st));return r}
 /* ---------- drag and drop (touch and mouse), with auto-scroll ---------- */
@@ -875,7 +883,9 @@ function planView(w,pl){const st=stateOf(DAY);const man=!!pl.manual;
   pl.unplaced.forEach(id=>{const q=el('div','qrow');const n=el('span','n',byId[id].name);n.append(el('span','a',bestWindow(byId[id])));q.append(n,btn('lnkb','Pin a time',()=>pinSheet(byId[id])));b.append(q)});
   b.append(el('div','ws','Your day is full around your shows and meals. Pin it to a time, leave later, or drop something.'));w.append(b)}
  const late=pl.items.filter(i=>i.late);if(late.length){const b=el('div','warnb');b.append(el('b',null,'⚠ Show time clash'),el('div','ws',late.map(i=>i.name+' at '+fmt(i.show)).join(', ')+': the activities before it run late. Drag it higher or remove something.'));w.append(b)}
- const hint=el('div','foot2','Drag ⋮⋮ to reorder. Tick the circle when done. Tap an activity for more.');hint.style.textAlign='left';w.append(hint);
+ if(pl.items.length&&!ls.get('mdp3-tips',0)){const tp=el('div','tips');tp.append(el('b',null,'Three quick tips'));
+  [['⋮⋮','Drag the handle to change the order.'],['○','Tick the circle when you’ve done it.'],['ⓘ','Tap an activity for details, times and more.']].forEach(([k,t])=>{const r=el('div','tip');r.append(el('span','tk',k),el('span',null,t));tp.append(r)});
+  tp.append(btn('lnkb','Got it',()=>{ls.set('mdp3-tips',1);redraw()}));w.append(tp)}
  if(onDay&&pl.items.length)w.append(el('div','secl','YOUR DAY'));
  const shown=pl.items.filter(i=>i.kind!=='you');
  if(!shown.length){const e=el('div','empt');e.append(el('b',null,'Your plan is empty'),el('span',null,man?'Add the rides, shows and breaks you want, in any order. Drag them into place later. Nothing moves unless you move it.':'Add rides and shows, or turn on suggestions in Day settings.'));
@@ -1008,6 +1018,16 @@ function askNotify(){if(!('Notification' in window)||Notification.permission!=='
 let REM_SHOWN={};
 function dueReminders(){if(!valid(trip))return [];const d=trip.days[DAY-1];if(!d||d.date!==todayISO())return [];const st=stateOf(DAY);const now=nowMin();const out=[];
  Object.entries(st.cfg.shows||{}).forEach(([id,t])=>{const s=showById(d.date,id);if(!s)return;const tt=s.times.includes(t)?t:nearestTime(s.times,t);const m=(st.remind&&st.remind[id]!==undefined)?st.remind[id]:20;if(m==null||st.done['s-'+id])return;if(now>=tt-m&&now<tt)out.push({id,name:s.name,t:tt,left:tt-now,where:s.where})});return out}
+/* a ride in your day is much shorter than usual right now: suggest going */
+let DROP_SHOWN={};
+function dropBanner(w,pl){const d=trip.days[DAY-1];if(d.date!==todayISO()||!liveFresh())return;const st=stateOf(DAY);const now=nowMin();if(now<pl.ctx.o||now>pl.ctx.c-20)return;st.qdis=st.qdis||{};
+ let best=null;pl.items.forEach(i=>{if(i.kind!=='ride'||st.done[i.id])return;const r=byId[i.id];if(!r||r.kind==='walk')return;const q=st.qdis[i.id];if(q!=null&&now-q<60)return;
+  const lv=liveFor(r);if(!lv||!lv.open||lv.w==null)return;const u=expWait(r,now,pl.ctx);if(u==null)return;const gain=u-lv.w;
+  if(gain>=15&&lv.w<=Math.max(10,u*0.5)){const sc=gain+(i.must?20:0);if(!best||sc>best.sc)best={i,r,lv,u,sc}}});
+ if(!best)return;const {r,lv,u}=best;const b=el('div','qdrop');b.setAttribute('role','status');
+ b.append(el('b',null,r.name+': '+lv.w+' min now'),el('span',null,'Usually about '+u+' min at this time. A good moment to go.'));
+ const rw=el('div','row');rw.append(btn(null,'Go now',()=>{addRideTo(r,'next')}),btn('lnkb','Not now',()=>{mutate(s=>{s.qdis=s.qdis||{};s.qdis[r.id]=nowMin()})}));b.append(rw);w.append(b);
+ const key=r.id+'@'+Math.floor(now/60);if(!DROP_SHOWN[key]){DROP_SHOWN[key]=1;if('Notification' in window&&Notification.permission==='granted'&&navigator.serviceWorker&&navigator.serviceWorker.controller){navigator.serviceWorker.ready.then(reg=>reg.showNotification('ParkDay Paris',{body:r.name+' is at '+lv.w+' min now (usually '+u+')',tag:'drop-'+r.id,icon:'./parkday/icon-192.png'})).catch(()=>{})}}}
 function reminderBanner(w){const due=dueReminders();const st=stateOf(DAY);due.forEach(x=>{const key=x.id+'@'+x.t;if(st.dismissed&&st.dismissed[key])return;const b=el('div','rem');b.setAttribute('role','alert');b.append(el('b',null,x.name+' starts at '+fmt(x.t)),el('span',null,'In '+x.left+' min · '+x.where));b.append(btn('lnkb','OK',()=>{mutate(s=>{s.dismissed=s.dismissed||{};s.dismissed[key]=1})}));w.append(b)})}
 setInterval(()=>{if(document.hidden||!valid(trip)||DRAG)return;const due=dueReminders();const fresh=due.filter(x=>!REM_SHOWN[x.id+'@'+x.t]);if(!fresh.length)return;fresh.forEach(x=>{REM_SHOWN[x.id+'@'+x.t]=1;
  if('Notification' in window&&Notification.permission==='granted'&&navigator.serviceWorker&&navigator.serviceWorker.controller){navigator.serviceWorker.ready.then(reg=>reg.showNotification('ParkDay Paris',{body:x.name+' starts at '+fmt(x.t)+' · '+x.where,tag:'show-'+x.id,icon:'./parkday/icon-192.png'})).catch(()=>{})}});redraw()},30000);
