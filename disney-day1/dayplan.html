@@ -1145,9 +1145,14 @@ function confirmOut(){return window.confirm('Sign out on this phone? Your plan s
 function startApp(){if(valid(trip)&&P.get('edit')==='dates'){INQ=true;quickPick('edit');return}
  if(!valid(trip)||P.get('edit')){if(P.get('edit'))prefillFromTrip();step=P.get('edit')?0:-1;render()}
  else openDay(P.get('day')?Math.max(1,Math.min(trip.days.length,parseInt(P.get('day'),10)||1)):pickDay())}
+/* anonymous visit counter: one row per phone per day, a random id kept on this phone (no name, email or IP) */
+function countVisit(signedIn){try{const day=todayISO();if(localStorage.getItem('pd-vday')===day)return;let id=localStorage.getItem('pd-vid');
+ if(!id){id=(crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)));localStorage.setItem('pd-vid',id)}
+ sb.from('visits').upsert({visit_date:day,device_id:id,signed_in:!!signedIn},{onConflict:'visit_date,device_id',ignoreDuplicates:true}).then(r=>{if(!r.error)localStorage.setItem('pd-vday',day)},()=>{})}catch(e){}}
 (async function boot(){
  if(!sb){startApp();return}/* sign-in service unreachable: work on this phone only */
  let session=null;try{session=(await sb.auth.getSession()).data.session}catch(e){}
+ countVisit(!!session);
  if(!session){if(localStorage.getItem('mdp3-guest')==='1'&&!P.get('signin')){startApp();return}signInScreen();return}
  USER=session.user;try{localStorage.removeItem('mdp3-guest')}catch(e){}if(location.hash.includes('access_token'))history.replaceState(null,'',location.pathname+location.search);
  if(await pull()){location.reload();return}

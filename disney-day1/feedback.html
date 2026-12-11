@@ -39,11 +39,13 @@ a{color:var(--blue);font-weight:650}
 .lnk{border:0;background:none;color:var(--blue);font-weight:700;padding:6px 0;font-size:14px}
 .note{font-size:13px;color:var(--muted);line-height:1.5}
 .err{font-size:13px;color:var(--hi);min-height:18px}
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.sbox{background:#F7F9FD;border-radius:12px;padding:8px 6px;text-align:center;display:flex;flex-direction:column}.sn{font-size:22px;font-weight:800}.sk{font-size:11px;color:var(--muted)}
+.bars{display:flex;align-items:flex-end;gap:4px;height:84px;padding-top:4px}.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px}.bar i{display:block;width:100%;max-width:18px;background:var(--blue);border-radius:4px 4px 0 0}.bv{font-size:10px;color:var(--muted)}.bd{font-size:10px;color:var(--muted)}
 .empty{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--muted);font-size:14px}
 </style>
 </head>
 <body>
-<div class="app"><div class="hd"><div class="kick">PARKDAY PARIS · OWNER</div><div class="hello">Feedback</div><div class="hsub" id="who"></div></div><main class="wrap" id="main"></main></div>
+<div class="app"><div class="hd"><div class="kick">PARKDAY PARIS · OWNER</div><div class="hello">Visitors and feedback</div><div class="hsub" id="who"></div></div><main class="wrap" id="main"></main></div>
 <script>
 (function(){
 const OWNER='htnoam@gmail.com';
@@ -53,15 +55,23 @@ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=nu
 const btn=(c,x,fn)=>{const b=el('button',c,x);b.type='button';if(fn)b.onclick=fn;return b};
 const KIND={bug:'Something’s wrong',idea:'Idea or request',question:'Question'};
 const when=iso=>new Date(iso).toLocaleString('en-GB',{timeZone:'Asia/Jerusalem',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-let FILTER='new',ROWS=[];
+let FILTER='new',ROWS=[],VIS=[];
 function signIn(){main.replaceChildren();who.textContent='Sign in with the owner email to read feedback.';
  const b=el('div','box');const em=el('input');em.type='email';em.value=OWNER;em.setAttribute('aria-label','Email');const msg=el('div','err');
  const code=el('input');code.inputMode='numeric';code.placeholder='Code from the email';code.setAttribute('aria-label','Code from the email');code.style.display='none';
  const go=btn('btn','Send me a code',async()=>{msg.textContent='';if(code.style.display==='none'){go.disabled=true;const {error}=await sb.auth.signInWithOtp({email:em.value.trim(),options:{emailRedirectTo:location.origin+location.pathname}});go.disabled=false;if(error){msg.textContent=error.message;return}code.style.display='';go.textContent='Sign in';b.insertBefore(el('div','note','Check your email. Type the code here, or tap the link in the email.'),code)}
   else{go.disabled=true;const {error}=await sb.auth.verifyOtp({email:em.value.trim(),token:code.value.trim(),type:'email'});go.disabled=false;if(error){msg.textContent='That code didn’t work. Ask for a new one.';return}start()}});
  b.append(em,code,msg,go);main.append(b)}
-async function load(){const {data,error}=await sb.from('feedback').select('id,created_at,kind,message,reply_email,context,status').order('created_at',{ascending:false}).limit(300);if(error)throw error;ROWS=data||[]}
-function draw(){main.replaceChildren();const n=ROWS.filter(r=>r.status==='new').length;
+async function load(){try{const since=new Date(Date.now()-90*864e5).toISOString().slice(0,10);const v=await sb.from('visits').select('visit_date,device_id,signed_in').gte('visit_date',since).limit(20000);VIS=v.error?[]:(v.data||[])}catch(e){VIS=[]}
+ const {data,error}=await sb.from('feedback').select('id,created_at,kind,message,reply_email,context,status').order('created_at',{ascending:false}).limit(300);if(error)throw error;ROWS=data||[]}
+function stats(){const c=el('div','card');c.append(el('b',null,'Visitors (phones that opened the app)'));
+ const day=d=>new Date(Date.now()-d*864e5).toLocaleDateString('en-CA',{timeZone:'Europe/Paris'});const uniq=f=>new Set(VIS.filter(f).map(v=>v.device_id)).size;
+ const t=day(0),y=day(1),w7=day(6),w30=day(29);
+ const g=el('div','sgrid');[['Today',uniq(v=>v.visit_date===t)],['Yesterday',uniq(v=>v.visit_date===y)],['Last 7 days',uniq(v=>v.visit_date>=w7)],['Last 30 days',uniq(v=>v.visit_date>=w30)]].forEach(([k,n])=>{const x=el('div','sbox');x.append(el('span','sn',String(n)),el('span','sk',k));g.append(x)});c.append(g);
+ const bars=el('div','bars');const vals=[...Array(14)].map((_,i)=>{const d=day(13-i);return [d,uniq(v=>v.visit_date===d)]});const mx=Math.max(1,...vals.map(x=>x[1]));
+ vals.forEach(([d,n])=>{const b=el('div','bar');const f=el('i');f.style.height=Math.max(2,Math.round(n/mx*48))+'px';b.title=d+': '+n;b.append(el('span','bv',n?String(n):''),f,el('span','bd',d.slice(8)));bars.append(b)});c.append(bars);
+ const signed=uniq(v=>v.visit_date>=w30&&v.signed_in);c.append(el('div','ctx','Last 30 days: '+signed+' signed in, the rest used it as guests. Counted once per phone per day; no names or emails are stored.'));main.append(c)}
+function draw(){main.replaceChildren();stats();const n=ROWS.filter(r=>r.status==='new').length;
  const ch=el('div','chips');[['new','New ('+n+')'],['all','All ('+ROWS.length+')'],['bug','Problems'],['idea','Ideas'],['question','Questions']].forEach(([k,t])=>{const b=btn('chip',t,()=>{FILTER=k;draw()});b.setAttribute('aria-pressed',String(FILTER===k));ch.append(b)});
  const top=el('div','row');top.append(ch,btn('lnk','Refresh',async()=>{await load();draw()}));main.append(top);
  const list=ROWS.filter(r=>FILTER==='all'?true:FILTER==='new'?r.status==='new':r.kind===FILTER);
