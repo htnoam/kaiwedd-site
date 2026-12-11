@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14283C">
+<meta name="robots" content="noindex,nofollow">
+<title>ParkDay Paris · feedback</title>
+<link rel="icon" type="image/png" sizes="192x192" href="./parkday/icon-192.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<style>
+:root{--ink:#13234A;--muted:#6B7491;--line:#E4E8F1;--navy:#14283C;--blue:#1D4E9E;--gold:#E5A92B;--bg:#F4F6FB;--ok:#1F7A4D;--okb:#E5F4EC;--mid:#8A5A00;--midb:#FFF3D6;--hi:#A3322B;--hib:#FBE7E5}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Heebo,Arial,sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;cursor:pointer;color:inherit}
+.app{max-width:720px;margin:0 auto;min-height:100vh;padding-bottom:30px}
+.hd{background:linear-gradient(160deg,#1B2E5C,#0E1B3A);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 14px) 18px 16px;border-radius:0 0 18px 18px}
+.kick{font-size:10px;letter-spacing:.12em;font-weight:700;color:#E7C873}
+.hello{font-size:20px;font-weight:750;margin-top:1px}
+.hsub{font-size:12px;color:#C9D3EA;margin-top:4px}
+.wrap{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 13px;display:flex;flex-direction:column;gap:8px}
+.card.new{border-left:4px solid var(--gold)}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;height:21px;padding:0 8px;border-radius:11px;font-size:11.5px;font-weight:700}
+.bug{background:var(--hib);color:var(--hi)}.idea{background:#E3ECFB;color:var(--blue)}.question{background:var(--midb);color:var(--mid)}
+.when{font-size:12px;color:var(--muted);margin-left:auto}
+.msg{font-size:15px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.ctx{font-size:12px;color:var(--muted);line-height:1.45}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{height:32px;padding:0 12px;border-radius:16px;border:1px solid var(--line);background:#fff;font-size:13px}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:650}
+.st{height:28px;padding:0 10px;border-radius:14px;border:1px solid var(--line);background:#fff;font-size:12px}
+.st[aria-pressed="true"]{background:var(--okb);border-color:#BFE3CF;color:var(--ok);font-weight:700}
+a{color:var(--blue);font-weight:650}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.box input{height:46px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;font-size:16px;background:#F7F9FD;color:var(--ink)}
+.btn{height:48px;border-radius:14px;border:0;background:var(--navy);color:#fff;font-weight:700;font-size:15px}
+.lnk{border:0;background:none;color:var(--blue);font-weight:700;padding:6px 0;font-size:14px}
+.note{font-size:13px;color:var(--muted);line-height:1.5}
+.err{font-size:13px;color:var(--hi);min-height:18px}
+.empty{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="app"><div class="hd"><div class="kick">PARKDAY PARIS · OWNER</div><div class="hello">Feedback</div><div class="hsub" id="who"></div></div><main class="wrap" id="main"></main></div>
+<script>
+(function(){
+const OWNER='htnoam@gmail.com';
+const sb=window.supabase?window.supabase.createClient('https://kqncdtcvlbsnjpnookft.supabase.co','sb_publishable_baM7kWrdXx7a5TeFqv-Yuw_WMl_P6qk',{auth:{persistSession:true,detectSessionInUrl:true,flowType:'implicit'}}):null;
+const main=document.getElementById('main'),who=document.getElementById('who');
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const btn=(c,x,fn)=>{const b=el('button',c,x);b.type='button';if(fn)b.onclick=fn;return b};
+const KIND={bug:'Something’s wrong',idea:'Idea or request',question:'Question'};
+const when=iso=>new Date(iso).toLocaleString('en-GB',{timeZone:'Asia/Jerusalem',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+let FILTER='new',ROWS=[];
+function signIn(){main.replaceChildren();who.textContent='Sign in with the owner email to read feedback.';
+ const b=el('div','box');const em=el('input');em.type='email';em.value=OWNER;em.setAttribute('aria-label','Email');const msg=el('div','err');
+ const code=el('input');code.inputMode='numeric';code.placeholder='Code from the email';code.setAttribute('aria-label','Code from the email');code.style.display='none';
+ const go=btn('btn','Send me a code',async()=>{msg.textContent='';if(code.style.display==='none'){go.disabled=true;const {error}=await sb.auth.signInWithOtp({email:em.value.trim(),options:{emailRedirectTo:location.origin+location.pathname}});go.disabled=false;if(error){msg.textContent=error.message;return}code.style.display='';go.textContent='Sign in';b.insertBefore(el('div','note','Check your email. Type the code here, or tap the link in the email.'),code)}
+  else{go.disabled=true;const {error}=await sb.auth.verifyOtp({email:em.value.trim(),token:code.value.trim(),type:'email'});go.disabled=false;if(error){msg.textContent='That code didn’t work. Ask for a new one.';return}start()}});
+ b.append(em,code,msg,go);main.append(b)}
+async function load(){const {data,error}=await sb.from('feedback').select('id,created_at,kind,message,reply_email,context,status').order('created_at',{ascending:false}).limit(300);if(error)throw error;ROWS=data||[]}
+function draw(){main.replaceChildren();const n=ROWS.filter(r=>r.status==='new').length;
+ const ch=el('div','chips');[['new','New ('+n+')'],['all','All ('+ROWS.length+')'],['bug','Problems'],['idea','Ideas'],['question','Questions']].forEach(([k,t])=>{const b=btn('chip',t,()=>{FILTER=k;draw()});b.setAttribute('aria-pressed',String(FILTER===k));ch.append(b)});
+ const top=el('div','row');top.append(ch,btn('lnk','Refresh',async()=>{await load();draw()}));main.append(top);
+ const list=ROWS.filter(r=>FILTER==='all'?true:FILTER==='new'?r.status==='new':r.kind===FILTER);
+ if(!list.length){main.append(el('div','empty',FILTER==='new'?'No new feedback. All caught up.':'Nothing here yet.'));return}
+ list.forEach(r=>{const c=el('div','card'+(r.status==='new'?' new':''));const h=el('div','row');h.append(el('span','pill '+r.kind,KIND[r.kind]||r.kind),el('span','when',when(r.created_at)));c.append(h,el('div','msg',r.message));
+  if(r.reply_email){const p=el('div','ctx');p.append('Reply to: ');const a=el('a',null,r.reply_email);a.href='mailto:'+encodeURIComponent(r.reply_email)+'?subject='+encodeURIComponent('Your ParkDay Paris feedback');p.append(a);c.append(p)}
+  const x=r.context||{};c.append(el('div','ctx',[x.screen&&('Screen: '+x.screen),x.park&&('Park: '+({dlp:'Disneyland Park',daw:'Adventure World',rest:'Rest day'}[x.park]||x.park)),x.date&&('Date: '+x.date),x.mode&&('Plan: '+x.mode),x.entry&&('Started with: '+x.entry),x.signedIn!=null&&(x.signedIn?'Signed in':'Guest'),x.ua&&(/iPhone|iPad/.test(x.ua)?'iPhone/iPad':/Android/.test(x.ua)?'Android':'Computer'),x.ver&&('Version '+x.ver)].filter(Boolean).join(' · ')));
+  const s=el('div','row');[['new','New'],['read','Read'],['done','Done']].forEach(([k,t])=>{const b=btn('st',t,async()=>{const {error}=await sb.from('feedback').update({status:k}).eq('id',r.id);if(!error){r.status=k;draw()}});b.setAttribute('aria-pressed',String(r.status===k));s.append(b)});c.append(s);main.append(c)})}
+async function start(){const {data}=await sb.auth.getSession();const u=data.session&&data.session.user;if(!u){signIn();return}
+ if(location.hash.includes('access_token'))history.replaceState(null,'',location.pathname);
+ who.textContent='Signed in as '+u.email;
+ if((u.email||'').toLowerCase()!==OWNER){main.replaceChildren(el('div','empty','This page is only for the app owner.'),btn('lnk','Sign out',async()=>{await sb.auth.signOut();signIn()}));return}
+ try{await load();draw()}catch(e){main.replaceChildren(el('div','empty','Couldn’t load feedback. Check your connection and tap Refresh.'),btn('lnk','Refresh',start))}}
+if(!sb){main.append(el('div','empty','Couldn’t reach the sign-in service. Check your connection and reload.'));return}
+start();
+})();
+</script>
+</body>
+</html>

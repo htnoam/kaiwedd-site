@@ -307,6 +307,13 @@ h1{font-size:24px}
 .it.cur{box-shadow:inset 4px 0 0 var(--gold);background:#FFFCF3}
 .secl{font-size:11px;letter-spacing:.12em;font-weight:800;color:var(--muted);padding:4px 2px 0}
 .sh .seg{margin-bottom:2px}
+/* feedback */
+.fbt,.fbe{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:#F7F9FD;resize:vertical}
+.fbe{height:44px}
+.sh .btn{height:50px}
+.beta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 12px;font-size:12.5px;color:var(--muted)}
+.beta .bp{font-size:10px;font-weight:800;letter-spacing:.1em;color:#fff;background:var(--navy);border-radius:6px;padding:2px 6px}
+.beta .lnkb{margin-left:auto;padding:4px 0}
 </style>
 </head>
 <body>
@@ -607,6 +614,31 @@ function build(n,opt){opt=opt||{};
  return {ctx,items:out,end,start,unplaced,stats:{must:rides.filter(i=>i.must).length,sug:rides.filter(i=>i.sug).length,wait:rides.reduce((s,i)=>s+(i.wait||0),0)}}}
 window.MDP3={build,showsFor,CAT};
 
+/* ================= feedback (beta) ================= */
+const APP_VER='2026-12-11';
+/* Web3Forms access key: messages are also emailed to the owner. Empty = saved in the database only. */
+const W3F_KEY='';
+let FB_LAST=0;
+function feedbackSheet(){let kind='bug';sheet('Send feedback',(sh,close)=>{
+ sh.append(el('p','muted','ParkDay Paris is a free beta. Tell us what’s broken, what you’d like, or ask anything.'));
+ const ch=el('div','chips');[['bug','Something’s wrong'],['idea','Idea or request'],['question','Question']].forEach(([k,t])=>{const b=btn('chip',t,()=>{kind=k;ch.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});b.setAttribute('aria-pressed',String(k===kind));ch.append(b)});sh.append(ch);
+ const ta=el('textarea','fbt');ta.rows=5;ta.maxLength=4000;ta.placeholder='Write it in any language…';ta.setAttribute('aria-label','Your message');sh.append(ta);
+ const em=el('input','fbe');em.type='email';em.placeholder='Your email, if you’d like a reply (optional)';em.setAttribute('aria-label','Your email (optional)');em.value=USER&&USER.email||'';sh.append(em);
+ const msg=el('div','amsg');msg.setAttribute('role','status');msg.style.color='var(--hi)';sh.append(msg);
+ sh.append(el('p','muted','We also send which screen you were on, the park, the date and your phone type, so we can understand the problem. Nothing else.'));
+ const send=btn('btn','Send',async()=>{const text=ta.value.trim();if(!text){msg.textContent='Write a few words first.';ta.focus();return}
+  if(Date.now()-FB_LAST<20000){msg.textContent='Thanks! Please wait a few seconds before sending another one.';return}
+  const reply=em.value.trim();if(reply&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(reply)){msg.textContent='That email doesn’t look right. Fix it or leave it empty.';em.focus();return}
+  send.disabled=true;send.textContent='Sending…';msg.textContent='';
+  const ok=await sendFeedback(kind,text,reply||null);send.disabled=false;send.textContent='Send';
+  if(ok){FB_LAST=Date.now();close();toast('Thanks! Your message was sent.')}else msg.textContent='Couldn’t send right now. Check your connection and try again. Your text is still here.'});
+ sh.append(send)})}
+function fbContext(){const d=valid(trip)?trip.days[DAY-1]:null;let mode=null;try{mode=d?(isManual(DAY)?'manual':'auto'):null}catch(e){}
+ return {screen:INQ?'questionnaire':VIEW,park:d?d.park:null,date:d?d.date:null,day:DAY,days:valid(trip)?trip.days.length:0,mode,entry:valid(trip)?trip.entry||'build':null,signedIn:!!USER,ver:APP_VER,width:window.innerWidth,ua:navigator.userAgent.slice(0,200),lang:navigator.language}}
+async function sendFeedback(kind,message,reply){const context=fbContext();let saved=false,mailed=false;
+ if(sb){try{const {error}=await sb.from('feedback').insert({kind,message,reply_email:reply,context});saved=!error}catch(e){}}
+ if(W3F_KEY){try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:W3F_KEY,subject:'ParkDay feedback: '+({bug:'Something’s wrong',idea:'Idea or request',question:'Question'})[kind],from_name:'ParkDay Paris',email:reply||undefined,message,type:kind,where:context.screen+' · '+(context.park||'')+' '+(context.date||'')+' · '+(context.mode||''),device:context.ua,version:context.ver})});const j=await r.json().catch(()=>({}));mailed=!!(r.ok&&j.success)}catch(e){}}
+ return saved||mailed}
 /* ================= entry: Quick Start, Build My Day, Manual Planner ================= */
 const ENTRY_IC={quick:'<path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/>',build:'<path d="M4 20L15 9"/><path d="M15 4v3M18.5 5.5l-2 2M20 9h-3M13 4.5l1 1"/>',manual:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>'};
 function welcome(){const s=screen(true);const c=el('div','wl');const im=logoEl(118);
@@ -648,6 +680,7 @@ function tripSheet(){const d=trip.days[DAY-1];const man=isManual(DAY);sheet('You
  const P2=trip.party;o('Your group and preferences',P2.adults+' adult'+(P2.adults===1?'':'s')+((P2.kids||[]).length?', '+P2.kids.length+' child'+(P2.kids.length===1?'':'ren'):'')+((P2.babies||0)?', '+P2.babies+' bab'+(P2.babies===1?'y':'ies'):'')+' · rides, shows, times',()=>{location.href='./dayplan.html?edit=1'});
  if(d.park!=='rest')o('How you plan this day',man?'Manual · switch to Automatic':'Automatic · switch to Manual',()=>{if(man)toAuto();else toManual()});
  if(d.park!=='rest')o('Day settings','Arrival, leaving, breaks, suggestions',settingsSheet);
+ o('Send feedback','Something wrong, an idea, or a question',feedbackSheet);
  sh.append(box,el('p','muted','Changing these never deletes your plan without asking first.'))})}
 /* preview a new automatic plan before it replaces what they have */
 function previewScreen(newCfgs,apply,keep,only){const s=screen();const q=el('div','q');q.append(el('div','step','YOUR NEW PLAN'),el('h1',null,'Here’s your new day'),el('p','sub','Have a look before it replaces your current plan. Ticks, breaks and pinned times stay.'));
@@ -860,6 +893,7 @@ function planView(w,pl){const st=stateOf(DAY);const man=!!pl.manual;
  installCard(w);
  if(USER){const acc=el('div','acct');acc.append(el('span',null,'Signed in as '+USER.email),btn('lnkb','Sign out',signOut));w.append(acc)}
  else if(sb){const acc=el('div','acct');acc.append(el('span',null,'Saved on this phone only'),btn('lnkb','Sign in to save it',()=>{location.href=location.pathname+'?signin=1'}));w.append(acc)}
+ {const bt=el('div','beta');bt.append(el('span','bp','BETA'),el('span',null,'Free trial version. Tell us what you think.'),btn('lnkb','Send feedback',feedbackSheet));w.append(bt)}
  w.append(el('div','foot2','Usual queue for each hour from '+QYR+' data; live queues and show times on the day. Park hours '+fmt(pl.ctx.o)+'–'+fmt(pl.ctx.c)+(pl.ctx.src==='official'?'':' (usual hours)')+'. '+NOTICE))}
 /* ---------- sheets ---------- */
 function sheet(title,build){const wr=el('div','shw');const sh=el('div','sh');sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');sh.setAttribute('aria-label',title);
