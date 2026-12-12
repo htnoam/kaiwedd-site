@@ -369,6 +369,7 @@ h1{font-size:24px}
 .c-mv{background:var(--navy);border:1px solid var(--navy);color:#fff}
 .c-show{background:var(--midb);border:1px solid #F2DDA6;color:var(--mid)}
 .tl .it .meta .pill{height:22px;box-sizing:border-box;display:inline-flex;align-items:center}
+.center .opts .optb{text-align:left}.center .opts .optb b{color:var(--ink);font-size:15.5px}.center .opts .optb span{color:#59627D}
 </style>
 </head>
 <body>
@@ -727,7 +728,7 @@ function welcome(){const s=screen(true);const c=el('div','wl');const im=logoEl(1
  card('build','Build My Day','Let us plan the perfect day for you.','Get a personalized itinerary based on your group, preferences, favourite rides and shows.','Personalized automatic planning',()=>{track('entry',{how:'build'});step=0;render()});
  card('manual','Manual Planner','Your adventure, your rules.','Choose your favourite rides and shows, arrange your activities and create your own itinerary.','Full control over your schedule',()=>{track('entry',{how:'manual'});quickPick('manual')});
  if(valid(trip))c.append(btn('alink','Back to my plan',()=>{location.href='./dayplan.html'}));
- else if(sb&&!USER)c.append(btn('alink','Already have a plan? Sign in',()=>{location.href=location.pathname+'?signin=1'}));
+ else if(sb&&!USER)c.append(btn('alink','Already have an account? Sign in',()=>{location.href=location.pathname+'?signin=1'}));
  c.append(noticeEl());s.append(c)}
 /* date and park only (Quick Start, Manual Planner, and "Dates and parks" from the trip menu) */
 function quickPick(mode){evScreen('pick-'+mode);const s=screen();const q=el('div','q');const top=el('div','top');const back=btn('back','‹',()=>{if(mode==='edit')location.href='./dayplan.html';else{step=-1;render()}});back.setAttribute('aria-label','Back');top.append(back);q.append(top);
@@ -758,6 +759,7 @@ function tripSheet(){const d=trip.days[DAY-1];const man=isManual(DAY);sheet('You
  const P2=trip.party;o('Your group and preferences',P2.adults+' adult'+(P2.adults===1?'':'s')+((P2.kids||[]).length?', '+P2.kids.length+' child'+(P2.kids.length===1?'':'ren'):'')+((P2.babies||0)?', '+P2.babies+' bab'+(P2.babies===1?'y':'ies'):'')+' · rides, shows, times',()=>{location.href='./dayplan.html?edit=1'});
  if(d.park!=='rest')o('How you plan this day',man?'Manual · switch to Automatic':'Automatic · switch to Manual',()=>{if(man)toAuto();else toManual()});
  if(d.park!=='rest')o('Day settings','Arrival, leaving, breaks, suggestions',settingsSheet);
+ if(sb&&!USER)o('Save to your account','Sign in so your plan opens on any phone',()=>{location.href=location.pathname+'?signin=1'});
  o('Install the app','Open it full screen from your home screen',installSheet);
  o('Send feedback','Something wrong, an idea, or a question',feedbackSheet);
  sh.append(box,el('p','muted','Changing these never deletes your plan without asking first.'))})}
@@ -973,6 +975,7 @@ function planView(w,pl){const st=stateOf(DAY);const man=!!pl.manual;
  const hide=new Set(nDone&&!SHOWDONE?fold.map(i=>i.id):[]);
  const inNow=onDay&&now>=pl.start-60&&now<pl.end;let nowPut=!inNow;
  pl.items.forEach(i=>{if(hide.has(i.id))return;if(!nowPut&&!st.done[i.id]&&(i.kind==='show'?i.show:i.t)>now){const nl=el('div','nowl');nl.append(el('span',null,'NOW '+fmt(now)));l.append(nl);nowPut=true}const r=row(i,st,{drag:true});if(cur&&i.id===cur.id)r.classList.add('cur');l.append(r)});if(shown.length)w.append(l);
+ if(!USER&&sb&&shown.length&&!ls.get('pd-savehint',0)){const sv=el('div','inst insx savec');const xb=btn('qno','',()=>{ls.set('pd-savehint',1);redraw()});xb.innerHTML=ICO.x;xb.setAttribute('aria-label','Hide');sv.append(xb,el('b',null,'Save your plan to your account'),el('span',null,'So it opens on any phone, and isn’t lost if this one is.'));const rw=el('div','row');rw.append(btn(null,'Save it',()=>{track('save_invite');location.href=location.pathname+'?signin=1'}));sv.append(rw);w.append(sv)}
  enableDrag(l,(from,to,rows)=>{const all=activities(pl).map(i=>i.id);applyOrder(moveInOrder(pl,all.indexOf(rows[from].dataset.id),all.indexOf(rows[to].dataset.id)),pl)});
  const add=el('div','addrow');add.append(btn('addb','+ Ride',()=>{VIEW='rides';drawApp();window.scrollTo(0,0)}),btn('addb','+ Show',()=>{VIEW='shows';drawApp();window.scrollTo(0,0)}),btn('addb','+ Break',addBreakSheet));w.append(add);
  const sec=el('div','addrow');if(!man)sec.append(btn('lnkb','Order of my must-dos',orderSheet));sec.append(btn('lnkb','Day settings',settingsSheet));w.append(sec);
@@ -1190,14 +1193,24 @@ const myKeys=()=>Object.keys(localStorage).filter(k=>k.startsWith('mdp3-')&&k!==
 function snapshot(){const o={};myKeys().forEach(k=>{try{o[k]=JSON.parse(localStorage.getItem(k))}catch(e){}});return o}
 async function push(){if(!sb||!USER||pulling)return;try{await sb.from('user_plans').upsert({user_id:USER.id,data:snapshot(),updated_at:new Date().toISOString()})}catch(e){}}
 const _set=ls.set;ls.set=function(k,v){_set(k,v);if(USER&&String(k).startsWith('mdp3-')){clearTimeout(pushT);pushT=setTimeout(push,800)}};
-async function pull(){/* returns true when the page must reload with the saved plan */
+async function pull(wasGuest){/* returns true when the page must reload with the saved plan; {ask} when a plan made before signing in differs from the saved one */
  const {data,error}=await sb.from('user_plans').select('data').eq('user_id',USER.id).maybeSingle();if(error)return false;
  const remote=data&&data.data&&Object.keys(data.data).length?data.data:null;
  if(!remote){await push();return false}
  const canon=o=>JSON.stringify(Object.keys(o).sort().map(k=>[k,o[k]]));
  if(canon(remote)===canon(snapshot()))return false;
  if(sessionStorage.getItem('mdp3-pulled')===canon(remote))return false;try{sessionStorage.setItem('mdp3-pulled',canon(remote))}catch(e){}
- pulling=true;myKeys().forEach(k=>localStorage.removeItem(k));Object.entries(remote).forEach(([k,v])=>localStorage.setItem(k,JSON.stringify(v)));pulling=false;return true}
+ if(wasGuest&&remote['mdp3-trip']&&localStorage.getItem('mdp3-trip'))return {ask:remote};
+ applyRemote(remote);return true}
+function applyRemote(remote){pulling=true;myKeys().forEach(k=>localStorage.removeItem(k));Object.entries(remote).forEach(([k,v])=>localStorage.setItem(k,JSON.stringify(v)));pulling=false}
+function planSummary(t){try{return t.days.map(x=>shortDay(x.date)+' · '+PARK[x.park]).join(', ')}catch(e){return 'A saved plan'}}
+function twoPlansScreen(remote){track('two_plans');INQ=true;const s=screen(true);const c=el('div','center');c.append(logoEl(110),el('div','step','PARKDAY PARIS'));c.querySelector('.step').style.color='#E7C873';
+ c.append(el('h1',null,'You have two plans'),el('p','sub','The plan on this phone is different from the one saved in your account. Which one do you want to keep?'));
+ let here=null;try{here=JSON.parse(localStorage.getItem('mdp3-trip'))}catch(e){}
+ const box=el('div','opts');box.style.width='100%';const o=(t,sub,fn)=>{const b=btn('optb','');b.append(el('b',null,t),el('span',null,sub));b.onclick=fn;box.append(b)};
+ o('Keep the plan on this phone',planSummary(here)+' · replaces the saved one',async()=>{track('two_plans_keep',{which:'phone'});await push();location.reload()});
+ o('Use the plan saved in my account',planSummary(remote['mdp3-trip'])+' · replaces this phone’s plan',()=>{track('two_plans_keep',{which:'account'});applyRemote(remote);location.reload()});
+ c.append(box,el('p','muted','Nothing changes until you choose.'));s.append(c)}
 function signInScreen(){INQ=true;const s=screen(true);const c=el('div','center');const im=logoEl(150);c.append(im,el('div','step','PARKDAY PARIS'));c.querySelector('.step').style.color='#E7C873';
  const h=el('h1',null,'Your park day, planned');h.style.color='#fff';const p=el('p','sub','Sign in with your email to save your plan and open it on any phone. No password: we email you a code.');p.style.color='#C9D3EA';c.append(h,p);
  const box=el('div','auth');c.append(box);s.append(c,noticeEl());
@@ -1235,9 +1248,9 @@ function countVisit(signedIn){try{const day=todayISO();if(localStorage.getItem('
  if(!sb){startApp();return}/* sign-in service unreachable: work on this phone only */
  let session=null;try{session=(await sb.auth.getSession()).data.session}catch(e){}
  countVisit(!!session);track('open',{signedIn:!!session,link:location.hash.includes('access_token')});if(session&&location.hash.includes('access_token'))track('signin_done',{via:'link'});
- if(!session){if(localStorage.getItem('mdp3-guest')==='1'&&!P.get('signin')){startApp();return}signInScreen();return}
- USER=session.user;try{localStorage.removeItem('mdp3-guest')}catch(e){}if(location.hash.includes('access_token'))history.replaceState(null,'',location.pathname+location.search);
- if(await pull()){location.reload();return}
+ if(!session){if(!P.get('signin')){if(localStorage.getItem('mdp3-guest')!=='1'){try{localStorage.setItem('mdp3-guest','1')}catch(e){}track('guest',{auto:true})}startApp();return}signInScreen();return}
+ const wasGuest=localStorage.getItem('mdp3-guest')==='1';USER=session.user;try{localStorage.removeItem('mdp3-guest')}catch(e){}if(location.hash.includes('access_token'))history.replaceState(null,'',location.pathname+location.search);
+ const pr=await pull(wasGuest);if(pr&&pr.ask){twoPlansScreen(pr.ask);return}if(pr){location.reload();return}
  startApp()})();
 window.MDP3.signOut=signOut;
 /* installable app: service worker scoped to this page only */
