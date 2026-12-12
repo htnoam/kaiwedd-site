@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14283C">
+<meta name="robots" content="noindex,nofollow">
+<title>ParkDay Paris · feedback</title>
+<link rel="icon" type="image/png" sizes="192x192" href="./parkday/icon-192.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<style>
+:root{--ink:#13234A;--muted:#6B7491;--line:#E4E8F1;--navy:#14283C;--blue:#1D4E9E;--gold:#E5A92B;--bg:#F4F6FB;--ok:#1F7A4D;--okb:#E5F4EC;--mid:#8A5A00;--midb:#FFF3D6;--hi:#A3322B;--hib:#FBE7E5}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Heebo,Arial,sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;cursor:pointer;color:inherit}
+.app{max-width:720px;margin:0 auto;min-height:100vh;padding-bottom:30px}
+.hd{background:linear-gradient(160deg,#1B2E5C,#0E1B3A);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 14px) 18px 16px;border-radius:0 0 18px 18px}
+.kick{font-size:10px;letter-spacing:.12em;font-weight:700;color:#E7C873}
+.hello{font-size:20px;font-weight:750;margin-top:1px}
+.hsub{font-size:12px;color:#C9D3EA;margin-top:4px}
+.wrap{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 13px;display:flex;flex-direction:column;gap:8px}
+.card.new{border-left:4px solid var(--gold)}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;height:21px;padding:0 8px;border-radius:11px;font-size:11.5px;font-weight:700}
+.bug{background:var(--hib);color:var(--hi)}.idea{background:#E3ECFB;color:var(--blue)}.question{background:var(--midb);color:var(--mid)}
+.when{font-size:12px;color:var(--muted);margin-left:auto}
+.msg{font-size:15px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.ctx{font-size:12px;color:var(--muted);line-height:1.45}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{height:32px;padding:0 12px;border-radius:16px;border:1px solid var(--line);background:#fff;font-size:13px}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:650}
+.st{height:28px;padding:0 10px;border-radius:14px;border:1px solid var(--line);background:#fff;font-size:12px}
+.st[aria-pressed="true"]{background:var(--okb);border-color:#BFE3CF;color:var(--ok);font-weight:700}
+a{color:var(--blue);font-weight:650}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.box input{height:46px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;font-size:16px;background:#F7F9FD;color:var(--ink)}
+.btn{height:48px;border-radius:14px;border:0;background:var(--navy);color:#fff;font-weight:700;font-size:15px}
+.lnk{border:0;background:none;color:var(--blue);font-weight:700;padding:6px 0;font-size:14px}
+.note{font-size:13px;color:var(--muted);line-height:1.5}
+.err{font-size:13px;color:var(--hi);min-height:18px}
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.sbox{background:#F7F9FD;border-radius:12px;padding:8px 6px;text-align:center;display:flex;flex-direction:column}.sn{font-size:22px;font-weight:800}.sk{font-size:11px;color:var(--muted)}
+.bars{display:flex;align-items:flex-end;gap:4px;height:84px;padding-top:4px}.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px}.bar i{display:block;width:100%;max-width:18px;background:var(--blue);border-radius:4px 4px 0 0}.bv{font-size:10px;color:var(--muted)}.bd{font-size:10px;color:var(--muted)}
+.funnel{display:flex;flex-direction:column;gap:5px;margin-top:4px}.funnel b{font-size:13px}.frow{display:grid;grid-template-columns:150px 1fr 34px;gap:8px;align-items:center;font-size:12.5px}.fb{background:#EEF2F8;border-radius:6px;height:12px;overflow:hidden}.fb i{display:block;height:100%;background:var(--gold)}.fn{text-align:right;font-weight:700}
+.empty{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="app"><div class="hd"><div class="kick">PARKDAY PARIS · OWNER</div><div class="hello">Visitors and feedback</div><div class="hsub" id="who"></div></div><main class="wrap" id="main"></main></div>
+<script>
+(function(){
+const OWNER='htnoam@gmail.com';
+const sb=window.supabase?window.supabase.createClient('https://kqncdtcvlbsnjpnookft.supabase.co','sb_publishable_baM7kWrdXx7a5TeFqv-Yuw_WMl_P6qk',{auth:{persistSession:true,detectSessionInUrl:true,flowType:'implicit'}}):null;
+const main=document.getElementById('main'),who=document.getElementById('who');
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const btn=(c,x,fn)=>{const b=el('button',c,x);b.type='button';if(fn)b.onclick=fn;return b};
+const KIND={bug:'Something’s wrong',idea:'Idea or request',question:'Question'};
+const when=iso=>new Date(iso).toLocaleString('en-GB',{timeZone:'Asia/Jerusalem',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+let FILTER='new',ROWS=[],VIS=[],EV=[];
+function signIn(){main.replaceChildren();who.textContent='Sign in with the owner email to read feedback.';
+ const b=el('div','box');const em=el('input');em.type='email';em.value=OWNER;em.setAttribute('aria-label','Email');const msg=el('div','err');
+ const code=el('input');code.inputMode='numeric';code.placeholder='Code from the email';code.setAttribute('aria-label','Code from the email');code.style.display='none';
+ const go=btn('btn','Send me a code',async()=>{msg.textContent='';if(code.style.display==='none'){go.disabled=true;const {error}=await sb.auth.signInWithOtp({email:em.value.trim(),options:{emailRedirectTo:location.origin+location.pathname}});go.disabled=false;if(error){msg.textContent=error.message;return}code.style.display='';go.textContent='Sign in';b.insertBefore(el('div','note','Check your email and type the code here.'),code)}
+  else{go.disabled=true;const {error}=await sb.auth.verifyOtp({email:em.value.trim(),token:code.value.trim(),type:'email'});go.disabled=false;if(error){msg.textContent='That code didn’t work. Ask for a new one.';return}start()}});
+ b.append(em,code,msg,go);main.append(b)}
+async function load(){try{const since=new Date(Date.now()-90*864e5).toISOString().slice(0,10);const v=await sb.from('visits').select('visit_date,device_id,signed_in').gte('visit_date',since).limit(20000);VIS=v.error?[]:(v.data||[])}catch(e){VIS=[]}
+ try{const since=new Date(Date.now()-30*864e5).toISOString();const e=await sb.from('events').select('at,device_id,session_id,name,screen,props').gte('at',since).order('at',{ascending:true}).limit(50000);EV=e.error?[]:(e.data||[])}catch(e){EV=[]}
+ const {data,error}=await sb.from('feedback').select('id,created_at,kind,message,reply_email,context,status').order('created_at',{ascending:false}).limit(300);if(error)throw error;ROWS=data||[]}
+function stats(){const c=el('div','card');c.append(el('b',null,'Visitors (phones that opened the app)'));
+ const day=d=>new Date(Date.now()-d*864e5).toLocaleDateString('en-CA',{timeZone:'Europe/Paris'});const uniq=f=>new Set(VIS.filter(f).map(v=>v.device_id)).size;
+ const t=day(0),y=day(1),w7=day(6),w30=day(29);
+ const g=el('div','sgrid');[['Today',uniq(v=>v.visit_date===t)],['Yesterday',uniq(v=>v.visit_date===y)],['Last 7 days',uniq(v=>v.visit_date>=w7)],['Last 30 days',uniq(v=>v.visit_date>=w30)]].forEach(([k,n])=>{const x=el('div','sbox');x.append(el('span','sn',String(n)),el('span','sk',k));g.append(x)});c.append(g);
+ const bars=el('div','bars');const vals=[...Array(14)].map((_,i)=>{const d=day(13-i);return [d,uniq(v=>v.visit_date===d)]});const mx=Math.max(1,...vals.map(x=>x[1]));
+ vals.forEach(([d,n])=>{const b=el('div','bar');const f=el('i');f.style.height=Math.max(2,Math.round(n/mx*48))+'px';b.title=d+': '+n;b.append(el('span','bv',n?String(n):''),f,el('span','bd',d.slice(8)));bars.append(b)});c.append(bars);
+ const signed=uniq(v=>v.visit_date>=w30&&v.signed_in);c.append(el('div','ctx','Last 30 days: '+signed+' signed in, the rest used it as guests. Counted once per phone per day; no names or emails are stored.'));main.append(c)}
+function usage(){const c=el('div','card');c.append(el('b',null,'How people use it (last 30 days)'));
+ if(!EV.length){c.append(el('div','ctx','No usage recorded yet. Numbers appear as people use the app.'));main.append(c);return}
+ const S=new Map();EV.forEach(e=>{let x=S.get(e.session_id);if(!x){x={dev:e.device_id,t0:+new Date(e.at),t1:0,names:new Set(),last:null,n:0};S.set(e.session_id,x)}x.t1=+new Date(e.at);x.names.add(e.name);if(e.name==='screen'&&e.screen)x.last=e.screen;x.n++});
+ const ss=[...S.values()];const mins=ss.map(x=>(x.t1-x.t0)/60000).sort((a,b)=>a-b);const med=mins.length?mins[Math.floor(mins.length/2)]:0;const avg=mins.reduce((a,b)=>a+b,0)/Math.max(1,mins.length);
+ const ACT=['add_ride','add_show','tick','drag','mode','qdrop_go'];const did=x=>ACT.some(a=>x.names.has(a));
+ const g=el('div','sgrid');[['Visits',ss.length],['Median visit',med<1?'<1 min':Math.round(med)+' min'],['Average visit',Math.round(avg)+' min'],['Over 5 min',Math.round(100*mins.filter(m=>m>=5).length/Math.max(1,mins.length))+'%']].forEach(([k,n])=>{const x=el('div','sbox');x.append(el('span','sn',String(n)),el('span','sk',k));g.append(x)});c.append(g);
+ const devs=new Set(ss.map(x=>x.dev));const dset=f=>new Set(ss.filter(f).map(x=>x.dev)).size;
+ const fun=[['Opened the app',devs.size],['Chose how to start',dset(x=>x.names.has('entry'))],['Set up a trip',dset(x=>x.names.has('trip_created'))],['Did something in the plan',dset(did)]];
+ const ft=el('div','funnel');ft.append(el('b',null,'Phones, step by step'));fun.forEach(([k,n])=>{const r=el('div','frow');const bar=el('i');bar.style.width=Math.max(2,Math.round(100*n/Math.max(1,devs.size)))+'%';r.append(el('span','fk',k),el('span','fb',''),el('span','fn',String(n)));r.children[1].append(bar);ft.append(r)});c.append(ft);
+ const cnt=n=>EV.filter(e=>e.name===n).length;
+ c.append(el('div','ctx','Actions: '+[['rides added',cnt('add_ride')],['shows added',cnt('add_show')],['ticked off',cnt('tick')],['reordered',cnt('drag')],['mode switches',cnt('mode')],['filters used',cnt('filter')],['“go now” taps',cnt('qdrop_go')],['feedback sent',cnt('feedback_sent')]].map(([k,n])=>n+' '+k).join(' · ')));
+ const rl=EV.filter(e=>e.name==='signin_failed'&&e.props&&e.props.reason==='rate_limit').length;
+ c.append(el('div','ctx','Sign-in: '+cnt('signin_start')+' started, '+cnt('signin_email_sent')+' emails sent, '+cnt('signin_done')+' signed in, '+rl+' blocked by the email limit · '+cnt('guest')+' chose to continue as guest'));
+ const NM={welcome:'Opening screen',signin:'Sign-in screen','pick-quick':'Choose park (Quick Start)','pick-manual':'Choose park (Manual)','q-dates':'Questions: dates','q-parks':'Questions: parks','q-who':'Questions: group','q-shows':'Questions: shows','q-rides':'Questions: rides','q-times':'Questions: times',plan:'My day',rides:'Rides',shows:'Shows',preview:'Plan preview'};
+ const lost=ss.filter(x=>!did(x)&&!x.names.has('trip_created')&&x.last);const lc={};lost.forEach(x=>{lc[x.last]=(lc[x.last]||0)+1});
+ const top=Object.entries(lc).sort((a,b)=>b[1]-a[1]).slice(0,5);if(top.length)c.append(el('div','ctx','Where visits ended without doing anything: '+top.map(([k,n])=>(NM[k]||k)+' ('+n+')').join(', ')));
+ main.append(c)}
+function draw(){main.replaceChildren();stats();usage();const n=ROWS.filter(r=>r.status==='new').length;
+ const ch=el('div','chips');[['new','New ('+n+')'],['all','All ('+ROWS.length+')'],['bug','Problems'],['idea','Ideas'],['question','Questions']].forEach(([k,t])=>{const b=btn('chip',t,()=>{FILTER=k;draw()});b.setAttribute('aria-pressed',String(FILTER===k));ch.append(b)});
+ const top=el('div','row');top.append(ch,btn('lnk','Refresh',async()=>{await load();draw()}));main.append(top);
+ const list=ROWS.filter(r=>FILTER==='all'?true:FILTER==='new'?r.status==='new':r.kind===FILTER);
+ if(!list.length){main.append(el('div','empty',FILTER==='new'?'No new feedback. All caught up.':'Nothing here yet.'));return}
+ list.forEach(r=>{const c=el('div','card'+(r.status==='new'?' new':''));const h=el('div','row');h.append(el('span','pill '+r.kind,KIND[r.kind]||r.kind),el('span','when',when(r.created_at)));c.append(h,el('div','msg',r.message));
+  if(r.reply_email){const p=el('div','ctx');p.append('Reply to: ');const a=el('a',null,r.reply_email);a.href='mailto:'+encodeURIComponent(r.reply_email)+'?subject='+encodeURIComponent('Your ParkDay Paris feedback');p.append(a);c.append(p)}
+  const x=r.context||{};c.append(el('div','ctx',[x.screen&&('Screen: '+x.screen),x.park&&('Park: '+({dlp:'Disneyland Park',daw:'Adventure World',rest:'Rest day'}[x.park]||x.park)),x.date&&('Date: '+x.date),x.mode&&('Plan: '+x.mode),x.entry&&('Started with: '+x.entry),x.signedIn!=null&&(x.signedIn?'Signed in':'Guest'),x.ua&&(/iPhone|iPad/.test(x.ua)?'iPhone/iPad':/Android/.test(x.ua)?'Android':'Computer'),x.ver&&('Version '+x.ver)].filter(Boolean).join(' · ')));
+  const s=el('div','row');[['new','New'],['read','Read'],['done','Done']].forEach(([k,t])=>{const b=btn('st',t,async()=>{const {error}=await sb.from('feedback').update({status:k}).eq('id',r.id);if(!error){r.status=k;draw()}});b.setAttribute('aria-pressed',String(r.status===k));s.append(b)});c.append(s);main.append(c)})}
+async function start(){const {data}=await sb.auth.getSession();const u=data.session&&data.session.user;if(!u){signIn();return}
+ if(location.hash.includes('access_token'))history.replaceState(null,'',location.pathname);
+ who.textContent='Signed in as '+u.email;
+ if((u.email||'').toLowerCase()!==OWNER){main.replaceChildren(el('div','empty','This page is only for the app owner.'),btn('lnk','Sign out',async()=>{await sb.auth.signOut();signIn()}));return}
+ try{await load();draw()}catch(e){main.replaceChildren(el('div','empty','Couldn’t load feedback. Check your connection and tap Refresh.'),btn('lnk','Refresh',start))}}
+if(!sb){main.append(el('div','empty','Couldn’t reach the sign-in service. Check your connection and reload.'));return}
+start();
+})();
+</script>
+</body>
+</html>
