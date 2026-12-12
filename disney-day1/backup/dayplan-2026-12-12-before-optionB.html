@@ -1,0 +1,1209 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14283C">
+<title>ParkDay Paris · your park day, planned</title>
+<link rel="manifest" href="./parkday/manifest.webmanifest">
+<link rel="apple-touch-icon" href="./parkday/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./parkday/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ParkDay">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root{--ink:#13234A;--muted:#6B7491;--line:#E4E8F1;--navy:#14283C;--blue:#1D4E9E;--gold:#E5A92B;--goldt:#B07A12;--bg:#F4F6FB;--ok:#1F7A4D;--okb:#E5F4EC;--mid:#8A5A00;--midb:#FFF3D6;--hi:#A3322B;--hib:#FBE7E5}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Heebo,Arial,sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;cursor:pointer;color:inherit}
+.scr{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;max-width:560px;margin:0 auto}
+.sky{background:radial-gradient(1.4px 1.4px at 26% 10%,#fff 98%,transparent),radial-gradient(1px 1px at 33% 30%,#fff 98%,transparent),radial-gradient(1px 1px at 4% 46%,#fff 98%,transparent),radial-gradient(1.2px 1.2px at 37% 52%,#fff 98%,transparent),radial-gradient(1px 1px at 72% 14%,#fff 98%,transparent),radial-gradient(1.3px 1.3px at 88% 40%,#fff 98%,transparent),radial-gradient(1px 1px at 60% 78%,#fff 98%,transparent),linear-gradient(160deg,#1B2E5C,#0E1B3A);color:#fff}
+body.dark{background:#0E1B3A}
+.q{padding:calc(env(safe-area-inset-top,0px) + 18px) 20px 0;display:flex;flex-direction:column;gap:14px;flex:1}
+.top{display:flex;align-items:center;gap:12px}
+.back{width:40px;height:40px;border-radius:20px;border:1px solid var(--line);background:#fff;color:var(--muted);font-size:20px;line-height:1}
+.prog{flex:1;height:6px;border-radius:3px;background:#DCE3EF;overflow:hidden}.prog i{display:block;height:100%;background:var(--gold);border-radius:3px;transition:width .25s}
+.skip{border:0;background:none;color:var(--muted);font-size:14px;padding:8px 2px}
+.step{font-size:11px;letter-spacing:.14em;color:var(--goldt);font-weight:700;margin-top:10px}
+h1{margin:0;font-size:28px;line-height:1.15;font-weight:800;letter-spacing:-.01em}
+.sub{margin:0;font-size:15px;line-height:1.5;color:var(--muted)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.card b{font-size:15px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:12px 16px;border-radius:16px;border:1px solid var(--line);background:#fff;color:var(--ink);text-align:left;font-size:16px;font-weight:650}
+.opt small{display:block;font-size:13px;font-weight:400;color:var(--muted);margin-top:2px}
+.opt[aria-pressed="true"]{border:2px solid var(--navy);background:#F3F6FD}
+.opt .ck{margin-left:auto;width:24px;height:24px;border-radius:12px;border:1.5px solid #C9D2E3;flex:none}
+.opt[aria-pressed="true"] .ck{background:var(--navy);border-color:var(--navy);box-shadow:inset 0 0 0 4px #fff}
+.ic{width:40px;height:40px;border-radius:12px;background:#EEF3FC;display:grid;place-items:center;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:15px}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:8px}.yn .chip{width:100%}
+.datef{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 14px}
+.datef label{flex:1;font-weight:650}
+.datef input{height:42px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit;font-size:15px;color:var(--ink);background:#F7F9FD}
+.cnt{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;border:1px solid var(--line);background:#fff}.cnt .t{flex:1}.cnt b{font-size:16px}.cnt small{display:block;font-size:13px;color:var(--muted)}
+.st{display:flex;align-items:center;gap:12px}.st button{width:40px;height:40px;border-radius:20px;border:1px solid #C9D2E3;background:#fff;color:var(--navy);font-size:20px;font-weight:600;line-height:1}.st button:disabled{opacity:.35}.st i{font-style:normal;font-size:18px;font-weight:800;min-width:16px;text-align:center}
+.kid{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}.kid b{font-size:13.5px}
+.hs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.hs button{white-space:pre-line;min-height:40px;border-radius:11px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:12.5px;line-height:1.1;padding:2px}
+.hs button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+.note{display:flex;gap:10px;align-items:flex-start;background:#FFF8E6;border:1px solid #F0D592;border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.45;color:#6A4B0E}
+.foot{position:sticky;bottom:0;padding:12px 20px calc(env(safe-area-inset-bottom,0px) + 18px);background:linear-gradient(0deg,var(--bg) 75%,rgba(244,246,251,0))}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;height:56px;border-radius:16px;border:0;background:var(--navy);color:#fff;font-size:17px;font-weight:700;text-decoration:none}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.ghost{display:block;text-align:center;color:#C9D3EA;font-size:14px;margin-top:10px}
+.center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 26px;gap:14px}
+.castle{width:210px;height:210px;object-fit:contain;filter:drop-shadow(0 0 18px rgba(255,214,150,.35))}
+.checks{display:flex;flex-direction:column;gap:12px;width:280px;text-align:left;font-size:15.5px;color:#E3E9F6}
+.checks div{opacity:.35;transition:opacity .3s}.checks div.on{opacity:1}.checks b{color:#F2C14E}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* ---- day app ---- */
+.app{max-width:560px;margin:0 auto;min-height:100vh;min-height:100dvh;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 84px)}
+.hd{background:linear-gradient(160deg,#1B2E5C,#0E1B3A);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 14px) 18px 16px;border-radius:0 0 22px 22px}
+.hdr{display:flex;align-items:center;gap:10px}
+.kick{font-size:11px;letter-spacing:.14em;font-weight:700;color:#E7C873}
+.hello{font-size:24px;font-weight:800;margin-top:2px}
+.dayb{margin-top:12px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}.dayb::-webkit-scrollbar{display:none}
+.dayb button{flex:none;height:36px;padding:0 14px;border-radius:18px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#DCE4F5;font-size:13.5px}
+.dayb button[aria-current="true"]{background:#fff;color:var(--navy);font-weight:700;border-color:#fff}
+.gear{margin-left:auto;width:38px;height:38px;border-radius:19px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-size:17px}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#C9D3EA;margin-top:8px}.live i{width:7px;height:7px;border-radius:4px;background:#8A94AD}.live.on i{background:#3DD68C}
+.wrap{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.now{background:#fff;border:2px solid var(--navy);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.k2{font-size:11px;letter-spacing:.14em;font-weight:800;color:var(--blue)}
+.nowT{font-size:22px;font-weight:800;line-height:1.2}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+.why{font-size:14px;line-height:1.45;color:#3D4766}
+.acts{display:flex;gap:8px;margin-top:4px}.acts button{flex:1;height:48px;border-radius:14px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:15px}
+.acts .pri{background:var(--navy);border-color:var(--navy);color:#fff}
+.pill{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:12px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.pill.lo{background:var(--okb);color:var(--ok)}.pill.md{background:var(--midb);color:var(--mid)}.pill.hi{background:var(--hib);color:var(--hi)}.pill.nt{background:#EEF1F7;color:var(--muted)}
+.tag{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:12px;font-size:12px;font-weight:650;background:#EEF3FC;color:var(--blue);white-space:nowrap}
+.better{background:#E9F6EF;border:1px solid #BFE3CF;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.better b{font-size:15px}.better .row{display:flex;gap:8px}.better button{height:40px;border-radius:12px;border:1px solid #9CCFB3;background:#fff;font-weight:700;padding:0 14px;font-size:14px}
+.fix{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.fix .tm{font-weight:800;font-size:15px;color:var(--navy);min-width:48px}.fix .tx{display:flex;flex-direction:column;font-size:13px;color:var(--muted)}.fix .tx b{font-size:15px;color:var(--ink)}
+.sect{display:flex;align-items:center;justify-content:space-between;margin-top:4px}.sect b{font-size:15px}
+.lnkb{border:0;background:none;color:var(--blue);font-weight:700;font-size:14px;padding:6px 0}
+.list{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.it{display:flex;gap:12px;padding:12px 14px;border-top:1px solid var(--line);width:100%;text-align:left;background:#fff;border-left:0;border-right:0;border-bottom:0}
+.it:first-child{border-top:0}
+.it .tm{flex:none;width:46px;font-weight:800;font-size:14px;color:var(--navy);padding-top:1px}
+.it .bd{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.it .nm{font-size:15.5px;font-weight:700;line-height:1.25}
+.it .ws{font-size:13px;color:var(--muted);line-height:1.4}
+.it.blk{background:#F7F9FD}.it.blk .nm{color:#3D4766}
+.it.done .nm{text-decoration:line-through;color:var(--muted)}.it.done .tm{color:#A9B1C6}
+.it.cur{box-shadow:inset 4px 0 0 var(--gold)}
+.it .dt{flex:none;width:26px;height:26px;border-radius:13px;border:1.5px solid #C9D2E3;align-self:center}
+.it.done .dt{background:var(--navy);border-color:var(--navy);box-shadow:inset 0 0 0 5px #fff}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sum div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column}.sum b{font-size:18px}.sum span{font-size:12px;color:var(--muted)}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+.tabs div{display:flex;width:100%;max-width:560px}
+.tabs button{flex:1;height:62px;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;color:var(--muted)}
+.tabs button[aria-selected="true"]{color:var(--navy);font-weight:800}
+.tabs svg{width:22px;height:22px}
+.shw{position:fixed;inset:0;background:rgba(14,27,58,.45);display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.sh{background:#fff;width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:10px 18px calc(env(safe-area-inset-bottom,0px) + 18px);display:flex;flex-direction:column;gap:10px;max-height:85vh;overflow:auto}
+.grab{width:40px;height:5px;border-radius:3px;background:#D6DCE8;align-self:center}
+.sh h3{margin:4px 0 0;font-size:20px}.sh p{margin:0;font-size:14.5px;line-height:1.5;color:#3D4766}
+.sh .acts button{height:50px}
+.rm{border:0;background:none;color:var(--hi);font-weight:700;padding:10px 0;font-size:14.5px}
+.empty{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center;color:var(--muted);font-size:14.5px;line-height:1.5}
+.qrow{display:flex;align-items:center;gap:10px;padding:11px 14px;border-top:1px solid var(--line)}.qrow:first-child{border-top:0}.qrow .n{flex:1;font-size:14.5px;font-weight:650}.qrow .a{font-size:12px;color:var(--muted);display:block;font-weight:400}
+.foot2{font-size:12px;color:var(--muted);text-align:center;line-height:1.5;padding:4px 10px}
+.shh{display:flex;align-items:flex-start;gap:10px}.sub2{display:block;font-size:13px;color:var(--muted);margin-top:2px;line-height:1.4}
+.rl{display:flex;flex-direction:column;gap:8px}
+.ropt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:#fff}
+.ropt[aria-pressed="true"]{border:2px solid var(--navy);padding:11px 13px;background:#F3F6FD}
+.rnum{flex:none;width:28px;height:28px;border-radius:14px;border:1.5px solid #C9D2E3;display:grid;place-items:center;font-weight:800;font-size:14px;color:#fff}
+.ropt[aria-pressed="true"] .rnum,.rnum.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.rtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.rtx b{font-size:15px}.rmeta{font-size:12.5px;color:var(--muted)}.rwin{font-size:12.5px;color:var(--blue)}
+.tag.warn{background:var(--midb);color:var(--mid)}
+.nmrow{display:flex;align-items:flex-start;gap:8px;justify-content:space-between}
+.lb{flex:none;font-size:11px;font-weight:700;padding:3px 8px;border-radius:10px;white-space:nowrap;margin-top:2px}
+.lb.ls{background:var(--midb);color:var(--mid)}.lb.lm{background:#E3ECFB;color:var(--blue)}.lb.lp{background:var(--navy);color:#fff}.lb.lg{background:#EEF1F7;color:var(--muted)}.lb.ly{background:#EEF1F7;color:#3D4766}.lb.lf{background:transparent;color:var(--muted)}
+.it.k-show{background:#FFFBF0}.it.k-meal,.it.k-break,.it.k-you{background:#F7F9FD}.it.k-free .nm{color:var(--muted);font-weight:600}
+.warnb{background:var(--hib);border:1px solid #F0C6C1;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}.warnb .qrow{background:#fff;border-radius:12px;border-top:0}
+.addrow{display:flex;gap:8px;flex-wrap:wrap}.addb{flex:1;height:46px;border-radius:14px;border:1px dashed #AFC0E0;background:#fff;color:var(--blue);font-weight:700;font-size:14.5px}
+.pinrow{display:flex;align-items:center;gap:10px;font-weight:650}.tin{height:44px;border:1px solid var(--line);border-radius:12px;padding:0 10px;font:inherit;font-size:16px;color:var(--ink);background:#F7F9FD}
+.mv{width:40px;height:40px;border-radius:20px;border:1px solid var(--line);background:#fff;font-size:17px;flex:none}
+.chip.past{opacity:.45;text-decoration:line-through}
+.auth{width:100%;display:flex;flex-direction:column;gap:10px;margin-top:8px}.ain{height:54px;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:17px;padding:0 16px;width:100%}.ain::placeholder{color:#9FAACC}.amsg{min-height:20px;color:#FFD38A;font-size:14px}.alink{border:0;background:none;color:#C9D3EA;font-size:14px;text-decoration:underline;padding:6px}
+.acct{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted);padding:4px 2px;flex-wrap:wrap}
+.logo{flex:none;filter:drop-shadow(0 6px 18px rgba(0,0,0,.35))}.logo svg{width:100%;height:100%;display:block}
+.notice{margin:0;padding:6px 26px calc(env(safe-area-inset-bottom,0px) + 16px);text-align:center;font-size:11.5px;line-height:1.5;color:#9FAACC}
+.it{align-items:flex-start}
+.it .bd{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;background:none;border:0;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.grip{flex:none;width:28px;height:44px;margin:-6px -6px -6px -8px;display:grid;place-items:center;color:#9AA5C0;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+.it.dragging{position:relative;z-index:6;box-shadow:0 10px 28px rgba(20,40,60,.22);background:#fff;border-radius:14px;transition:none}
+.it.dr{transition:transform .15s ease}.it.dr.dragging{transition:none}
+body.noselect{-webkit-user-select:none;user-select:none}
+.ck2{flex:none;width:44px;height:44px;margin:-6px -8px -6px 0;border:0;background:none;display:grid;place-items:center;position:relative}
+.ck2::before{content:"";width:26px;height:26px;border-radius:13px;border:2px solid #B9C3D8;background:#fff;box-sizing:border-box}
+.ck2.on::before{background:var(--ok);border-color:var(--ok)}
+.ck2.on::after{content:"";position:absolute;width:7px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:translate(0,-2px) rotate(45deg)}
+.ck2.lbl{width:auto;margin:0;padding:0 10px 0 4px;grid-auto-flow:column;gap:6px;font-size:13.5px;font-weight:700;color:var(--muted);height:40px}
+.ck2.lbl.on{color:var(--ok)}.ck2.lbl::after{left:13px}
+.it.done .bd .nm{text-decoration:line-through;color:var(--muted)}
+.it.late{background:#FFF5F4}.warnline{font-size:13px;color:var(--hi);font-weight:650;line-height:1.4}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 74px);background:#14283C;color:#fff;border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:14px;font-size:14px;z-index:20;max-width:calc(100% - 32px);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.toast .lnkb{color:#F2C14E;padding:4px 0}
+.prog2{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 14px;display:flex;flex-direction:column;gap:8px}
+.progt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px}.progt span{font-weight:800;color:var(--navy)}
+.bar{height:8px;border-radius:4px;background:#E6EBF4;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);border-radius:4px;transition:width .3s}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#E6EBF4;border-radius:16px;padding:4px}
+.seg button{border:0;border-radius:12px;background:transparent;padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:50px}
+.seg button b{font-size:15px}.seg button span{font-size:11.5px;color:var(--muted)}
+.seg button[aria-checked="true"]{background:#fff;box-shadow:0 1px 4px rgba(20,40,60,.12)}
+.acts.big button{height:56px;font-size:17px}
+.fbar{display:flex;flex-direction:column;gap:8px}
+.chips.scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}.chips.scroll::-webkit-scrollbar{display:none}.chips.scroll .chip{flex:none;height:40px}
+.frow{display:flex;gap:8px;align-items:center}.frow .chip{height:40px}
+.sortsel{margin-left:auto;height:40px;border-radius:20px;border:1px solid var(--line);background:#fff;font:inherit;font-size:14px;color:var(--ink);padding:0 12px}
+.rrow{padding:12px 14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}.rrow:first-child{border-top:0}
+.rrow.done .rname b{text-decoration:line-through;color:var(--muted)}
+.rtop{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.rname{display:flex;flex-direction:column;min-width:0}.rname b{font-size:15.5px;line-height:1.25}.rname .a{font-size:12.5px;color:var(--muted)}
+.rwait{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:none}.usual{font-size:11.5px;color:var(--muted)}
+.rtags{display:flex;flex-wrap:wrap;gap:6px}.rwhy{font-size:12.5px;color:var(--muted)}
+.tag.pa{background:#EFE8FB;color:#5B3BA5}.tag.ht{background:#EEF1F7;color:#3D4766}
+.tag.sc-gentle{background:var(--okb);color:var(--ok)}.tag.sc-scary{background:var(--midb);color:var(--mid)}.tag.sc-intense{background:var(--hib);color:var(--hi)}
+.ract{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.addr{height:40px;padding:0 16px;border-radius:20px;border:0;background:var(--navy);color:#fff;font-weight:700;font-size:14.5px}
+.lb.big{font-size:12.5px;padding:8px 12px;border-radius:16px}
+.card.seen{opacity:.75}.cardfoot{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.seenb{height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:14px}.seenb.on{background:var(--okb);border-color:#BFE3CF;color:var(--ok)}
+.remnote{font-weight:400;font-size:12px;line-height:1.4}
+.remrow{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted);font-weight:650}
+.chips.small .chip{height:36px;padding:0 12px;font-size:13.5px}
+.rem{background:#FFF3D6;border:1px solid #F0D592;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;color:#6A4B0E}.rem b{font-size:15px}.rem .lnkb{align-self:flex-end;color:#6A4B0E}
+.inst{background:#EEF3FC;border:1px solid #CFDBF2;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;font-size:13.5px;color:#3D4766}.inst b{font-size:15px;color:var(--ink)}.inst .row{display:flex;gap:12px;align-items:center;margin-top:4px}.inst .row button:not(.lnkb){height:40px;border-radius:12px;border:0;background:var(--navy);color:#fff;font-weight:700;padding:0 16px}
+.opts{display:flex;flex-direction:column;gap:8px}.optb{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:#fff;min-height:56px}.optb b{font-size:15.5px}.optb span{font-size:13px;color:var(--muted)}
+.qrow.pick{width:100%;border:0;border-top:1px solid var(--line);background:#fff;text-align:left;min-height:48px}.qrow.pick .tm{font-weight:800;color:var(--navy);width:54px;flex:none}
+.closeb{height:46px;border-radius:14px;border:1px solid var(--line);background:#fff;font-weight:700}
+.muted{color:var(--muted)!important}
+.sh b{font-size:14.5px}
+/* ---- compact pass: smaller, calmer sizes (remove this block to undo) ---- */
+.app{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 72px)}
+.hd{padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 12px;border-radius:0 0 18px 18px}
+.kick{font-size:10px;letter-spacing:.12em}
+.hello{font-size:20px;font-weight:750;margin-top:1px}
+.gear{width:34px;height:34px;border-radius:17px;font-size:15px}
+.dayb{margin-top:9px;gap:6px}.dayb button{height:30px;padding:0 12px;border-radius:15px;font-size:12.5px}
+.live{font-size:11px;margin-top:6px}
+.wrap{padding:12px 14px;gap:10px}
+.why{font-size:13px;line-height:1.45;color:var(--muted)}
+.app .card{padding:12px 13px;gap:9px;border-radius:14px}
+.app .card b,.sh b{font-size:14.5px;font-weight:700}
+.sub2{font-size:12px;margin-top:1px}
+.app .chips{gap:6px}
+.app .chip{height:32px;padding:0 12px;border-radius:16px;font-size:13.5px}
+.app .chip[aria-pressed="true"]{font-weight:650}
+.now{padding:13px 14px;gap:6px;border-radius:16px;border-width:1.5px}
+.k2{font-size:10px;letter-spacing:.12em}
+.nowT{font-size:19px;font-weight:750}
+.meta{font-size:12.5px}
+.app .acts button{height:42px;border-radius:12px;font-size:14.5px}
+.pill{height:21px;padding:0 7px;border-radius:11px;font-size:11.5px}
+.tag{height:21px;padding:0 7px;border-radius:11px;font-size:11px}
+.lb{font-size:10.5px;padding:2px 7px;margin-top:1px}
+.better{padding:10px 12px;border-radius:14px}.better b{font-size:14px}.better button{height:36px;font-size:13.5px}
+.fix{padding:10px 12px;border-radius:14px}.fix .tm{font-size:14px}.fix .tx{font-size:12px}.fix .tx b{font-size:14px}
+.sect b{font-size:14px}.lnkb{font-size:13.5px}
+.list{border-radius:14px}
+.it{gap:10px;padding:10px 12px}
+.it .tm{width:42px;font-size:13px;font-weight:750}
+.it .bd{gap:3px}
+.it .nm{font-size:14.5px}
+.it .ws{font-size:12px}
+.it .dt{width:22px;height:22px}
+.sum b{font-size:16px}.sum span{font-size:11.5px}.sum div{padding:8px 10px;border-radius:12px}
+.qrow{padding:9px 12px}.qrow .n{font-size:14px}.qrow .a{font-size:11.5px}
+.tabs button{height:54px;font-size:11px;gap:2px}.tabs svg{width:20px;height:20px}
+.sh{gap:9px;padding:8px 16px calc(env(safe-area-inset-bottom,0px) + 16px)}.sh h3{font-size:18px}.sh p{font-size:13.5px}.sh .acts button{height:44px}
+.addb{height:40px;font-size:13.5px;border-radius:12px}
+.empty{font-size:13.5px;padding:14px}
+.acct,.foot2{font-size:12px}
+/* questionnaire */
+h1{font-size:24px}
+.sub{font-size:14px}
+.q{gap:12px}
+.opt{min-height:54px;padding:10px 14px;border-radius:14px;font-size:15px;gap:12px}.opt small{font-size:12.5px}
+.ic{width:34px;height:34px;border-radius:10px}
+.chip{height:38px;padding:0 14px;border-radius:19px;font-size:14px}
+.btn{height:50px;border-radius:14px;font-size:16px}
+.datef,.cnt{padding:9px 12px;border-radius:14px}.cnt b{font-size:15px}
+.ropt{padding:10px 12px;border-radius:14px}.ropt[aria-pressed="true"]{padding:9px 11px}.rtx b{font-size:14px}.rnum{width:24px;height:24px;font-size:12.5px}
+/* compact pass: planner controls */
+.app .acts.big button{height:48px;font-size:15.5px}
+.prog2{padding:8px 12px;gap:6px;border-radius:14px}.progt{font-size:13px}.bar{height:6px}
+.seg{border-radius:14px;padding:3px}.seg button{min-height:42px;padding:5px 6px;border-radius:11px}.seg button b{font-size:14px}.seg button span{font-size:11px}
+.ck2::before{width:24px;height:24px;border-radius:12px}
+.toast{bottom:calc(env(safe-area-inset-bottom,0px) + 64px);font-size:13.5px;padding:9px 13px}
+.chips.scroll .chip,.frow .chip{height:34px}
+.sortsel{height:34px;border-radius:17px;font-size:13px}
+.rrow{padding:10px 12px;gap:5px}.rname b{font-size:14.5px}.rname .a{font-size:12px}.usual{font-size:11px}.rwhy{font-size:12px}
+.addr{height:36px;padding:0 14px;border-radius:18px;font-size:13.5px}
+.lb.big{font-size:12px;padding:6px 10px}
+.seenb{height:36px;border-radius:18px;font-size:13px}
+.remrow{font-size:12.5px}.chips.small .chip{height:32px;font-size:13px}
+.rem,.inst{padding:10px 12px;border-radius:14px;font-size:13px}.rem b,.inst b{font-size:14px}.inst .row button:not(.lnkb){height:36px}
+.optb{min-height:50px;padding:10px 12px;border-radius:12px}.optb b{font-size:14.5px}.optb span{font-size:12.5px}
+.qrow.pick{min-height:44px}
+/* rides tab: option 1 layout */
+.rseg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;background:#E6EBF4;border-radius:14px;padding:3px}
+.rseg button{border:0;border-radius:11px;background:transparent;height:36px;font-size:13px;font-weight:650;color:var(--muted);white-space:nowrap;padding:0 2px}
+.rseg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(20,40,60,.12)}
+.rseg em{font-style:normal;font-weight:500;color:var(--muted);margin-left:4px;font-size:11.5px}
+.rbar{display:flex;gap:6px;align-items:center}
+.rq{flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.rq::-webkit-scrollbar{display:none}.rq{gap:5px}.rq .chip{flex:none;white-space:nowrap;padding:0 9px;font-size:12.5px}
+.rbar .rfb{padding:0 10px;font-size:12.5px}
+.rfb{flex:none;height:32px;border-radius:16px;border:1px solid var(--line);background:#fff;padding:0 12px;font-weight:700;font-size:13px;display:flex;align-items:center;gap:6px}
+.rfb i{font-style:normal;background:var(--navy);color:#fff;border-radius:9px;font-size:11px;min-width:18px;height:18px;display:grid;place-items:center}
+.rnote{font-size:12px;color:var(--muted);padding:0 2px}
+.rr{display:flex;align-items:center;gap:8px;padding:6px 10px 6px 4px;border-top:1px solid var(--line);background:#fff}.rr:first-child{border-top:0}
+.rck{flex:none;width:40px;height:44px;border:0;background:none;position:relative;padding:0}
+.rck::before{content:"";position:absolute;left:9px;top:11px;width:22px;height:22px;border-radius:11px;border:2px solid #B9C3D8;box-sizing:border-box;background:#fff}
+.rck.on::before{background:var(--ok);border-color:var(--ok)}.rck.on::after{content:"";position:absolute;left:17px;top:14px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.rn{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;border:0;background:none;text-align:left;padding:4px 0}.rn b{font-size:14.5px;line-height:1.25}.rn span{font-size:12px;color:var(--muted)}
+.rr.done .rn b{text-decoration:line-through;color:var(--muted)}
+.rplus{flex:none;width:34px;height:34px;border-radius:17px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-size:19px;font-weight:600;line-height:1;padding:0;display:grid;place-items:center}
+.rplus.in{background:#E3ECFB;border-color:#E3ECFB;color:var(--blue);font-size:14px}
+/* entry screen and plan preview */
+.wl{padding:calc(env(safe-area-inset-top,0px) + 24px) 20px 12px;display:flex;flex-direction:column;align-items:center;gap:10px;flex:1}
+.wl .castle{width:118px!important;height:118px!important}
+.wl .step{margin-top:0;color:#E7C873}
+.wl h1{color:#fff;text-align:center;font-size:30px}
+.wl .sub{color:#C9D3EA;text-align:center;margin-bottom:6px}
+.ec{width:100%;display:flex;gap:14px;align-items:flex-start;text-align:left;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:14px 12px 13px 14px;color:#fff}
+.ec:active{background:rgba(255,255,255,.13)}
+.ec .eic{flex:none;width:42px;height:42px;border-radius:13px;background:rgba(229,169,43,.16);color:#F2C14E;display:grid;place-items:center}.ec .eic svg{width:22px;height:22px}
+.ec .etx{flex:1;min-width:0}.ec b{display:block;font-size:17px;margin-bottom:1px}
+.ec .tl{display:block;color:#F2C14E;font-size:13px;font-weight:650;margin-bottom:5px}
+.ec .ds{display:block;color:#C9D3EA;font-size:13px;line-height:1.45}
+.ec .pl{display:inline-block;margin-top:8px;font-size:11.5px;font-weight:700;color:#DCE4F5;background:rgba(255,255,255,.1);border-radius:10px;padding:3px 9px}
+.ec .chv{flex:none;align-self:center;color:#8A94AD;font-size:20px}
+.wl .notice{padding:8px 6px 0}
+.empt{background:#fff;border:1px dashed #C9D3E3;border-radius:16px;padding:18px 14px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}
+.empt b{font-size:16px}.empt span{font-size:13px;color:var(--muted);line-height:1.45}
+.addgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:8px}
+.addgrid button{height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:14px;color:var(--navy)}
+.addgrid .pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+.optc{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:#fff;text-align:left;width:100%}
+.optc.on{border:2px solid var(--navy);background:#F3F6FD;padding:11px 13px}
+.optc .rd{flex:none;width:20px;height:20px;border-radius:10px;border:2px solid #B9C3D8;margin-top:2px;box-sizing:border-box}
+.optc.on .rd{border:6px solid var(--navy)}
+.optc b{display:block;font-size:14.5px}.optc span span{font-size:12.5px;color:var(--muted);line-height:1.4}
+.pvl{display:flex;flex-direction:column}.pvr{display:flex;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:14px}.pvr:first-child{border-top:0}
+.pvr .tm{flex:none;width:44px;font-weight:750;color:var(--navy)}
+.shw{z-index:25}.pvr.done .n{text-decoration:line-through;color:var(--muted)}
+/* merged My day */
+.mline{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:7px 7px 7px 12px;font-size:13px;color:var(--muted)}
+.mline b{font-size:13.5px;color:var(--ink)}.mline button{flex:none;height:32px;border-radius:16px;border:0;background:#E3ECFB;color:var(--blue);font-weight:700;padding:0 14px;font-size:13px}
+.dsum{display:flex;align-items:center;gap:10px;width:100%;padding:11px 14px;background:#F7F9FD;color:var(--muted);font-size:13px;font-weight:650;border:0;border-bottom:1px solid var(--line);text-align:left}
+.dsum i{font-style:normal;margin-left:auto;color:var(--blue);font-weight:700}
+.it.cur{box-shadow:inset 4px 0 0 var(--gold);background:#FFFCF3}
+.secl{font-size:11px;letter-spacing:.12em;font-weight:800;color:var(--muted);padding:4px 2px 0}
+.sh .seg{margin-bottom:2px}
+/* feedback */
+.fbt,.fbe{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:#F7F9FD;resize:vertical}
+.fbe{height:44px}
+.sh .btn{height:50px}
+.beta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 12px;font-size:12.5px;color:var(--muted)}
+.beta .bp{font-size:10px;font-weight:800;letter-spacing:.1em;color:#fff;background:var(--navy);border-radius:6px;padding:2px 6px}
+.beta .lnkb{margin-left:auto;padding:4px 0}
+/* tips and queue-drop alert */
+.tips{background:#EEF3FC;border:1px solid #CFDBF2;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:13px;color:#3D4766}
+.tips b{font-size:14px;color:var(--ink)}.tip{display:flex;gap:10px;align-items:center}.tk{flex:none;width:24px;text-align:center;font-weight:800;color:var(--navy)}
+.tips .lnkb{align-self:flex-end;padding:2px 0}
+.qdrop{background:#E9F6EF;border:1px solid #9CCFB3;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:13px;color:#2C5B43}
+.qdrop b{font-size:15px;color:var(--ok)}.qdrop .row{display:flex;gap:12px;align-items:center;margin-top:4px}
+.qdrop .row button:not(.lnkb){height:40px;border-radius:12px;border:0;background:var(--ok);color:#fff;font-weight:700;padding:0 16px;font-size:14px}
+.tl .it{position:relative}
+.tdot{flex:none;width:12px;align-self:stretch;position:relative}
+.tdot:before{content:"";position:absolute;left:5px;top:-11px;bottom:-11px;width:2px;background:#DCE3EF}
+.tdot:after{content:"";position:absolute;left:0;top:3px;width:12px;height:12px;border-radius:6px;box-sizing:border-box;border:2.5px solid var(--navy);background:#fff}
+.tl .it:first-of-type .tdot:before{top:9px}
+.tl .k-show .tdot:after{border-color:var(--gold)}.tl .k-meal .tdot:after{border-color:var(--ok)}.tl .k-break .tdot:after,.tl .k-free .tdot:after,.tl .k-you .tdot:after{border-color:#9AA4BC}
+.tl .it.done .tdot:after{background:var(--ok);border-color:var(--ok)}
+.tl .it.cur .tdot:after{left:-2px;top:1px;width:16px;height:16px;border-radius:8px;border-color:var(--gold);box-shadow:0 0 0 4px #FCEFD2}
+.pre .ck2{display:none}
+.gsp{flex:none;width:28px;margin:-6px -6px -6px -8px}
+.nowl{display:flex;align-items:center;gap:8px;padding:6px 12px;background:#fff;border-top:1px solid var(--line)}.nowl:before,.nowl:after{content:"";flex:1;height:2px;background:var(--hi)}.nowl span{font-size:11px;font-weight:800;color:var(--hi);letter-spacing:.08em}
+.dsum2{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 4px;text-align:center}.dsum2 div{display:flex;flex-direction:column}.dsum2 b{font-size:16px;color:var(--navy)}.dsum2 span{font-size:11px;color:var(--muted)}
+.seg3{display:flex;height:8px;border-radius:4px;overflow:hidden;gap:2px}.seg3 .w{background:#C9D3E6}.seg3 .q{background:var(--gold)}.seg3 .r{background:var(--ok)}
+.segl{display:flex;gap:12px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script>
+(function(){
+'use strict';
+/* ================= storage & helpers ================= */
+let API='https://api.themeparks.wiki/v1/entity/dae968d5-630d-4719-8b06-3d107e944401';
+const PARK={dlp:'Disneyland Park',daw:'Adventure World',rest:'Rest day'};
+const P=new URLSearchParams(location.search);
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const parisFmt=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris'});
+const todayISO=()=>parisFmt.format(new Date());
+const addDays=(iso,n)=>{const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const longDate=iso=>new Date(iso+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+const shortDay=iso=>new Date(iso+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const btn=(c,x,fn)=>{const b=el('button',c,x);b.type='button';if(fn)b.onclick=fn;return b};
+/* planned times shown rounded to 5 minutes: up for start times, down for 'be there' and 'leave by' */
+const fmtU=m=>fmt(Math.ceil(Math.round(m)/5)*5),fmtD=m=>fmt(Math.floor(Math.round(m)/5)*5);
+const fmt=m=>{m=Math.round(m);const h=Math.floor(m/60)%24,mm=((m%60)+60)%60;return String(h).padStart(2,'0')+':'+String(mm).padStart(2,'0')};
+const parisMin=d=>{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit',hour12:false}).format(d).split(':');return (+p[0]%24)*60+(+p[1])};
+const nowMin=()=>parisMin(new Date());
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const app=document.getElementById('app');
+
+/* ================= catalogue (see the strategy playbook doc) ================= */
+let AREA={MS:'Main Street',FA:'Fantasyland',DI:'Discoveryland',FR:'Frontierland',AD:'Adventureland'};
+let WALK={MS:{MS:3,FA:8,DI:6,FR:9,AD:7},FA:{MS:8,FA:3,DI:7,FR:7,AD:10},DI:{MS:6,FA:7,DI:3,FR:12,AD:11},FR:{MS:9,FA:7,DI:12,FR:3,AD:6},AD:{MS:7,FA:10,DI:11,FR:6,AD:3}};
+/* hourly 2025 averages from queue-times.com, hours 9..22 (Hyperspace Mountain from 2019) */
+const CURVE={peter:[45,51,59,62,62,60,57,55,51,54,46,44,42,40],btm:[34,46,52,60,59,58,58,57,54,54,46,45,39,34],hyper:[20,22,35,40,40,41,43,44,39,42,37,32,27,17],dumbo:[21,28,39,43,43,39,36,32,28,29,26,24,26,18],buzz:[16,30,38,40,37,38,38,34,28,32,23,19,18,10],indy:[5,14,29,34,36,35,34,30,24,20,13,9,8,6],phantom:[5,8,16,19,20,22,22,20,16,13,9,7,6,5],pirates:[7,14,24,28,30,31,28,23,16,14,9,7,7,6],autopia:[28,33,37,40,36,37,36,36,32,39,34,34,31,30],orbitron:[15,33,39,43,39,38,37,36,31,34,29,28,28,28],smallworld:[5,7,13,19,18,16,13,10,7,6,6,5,5,5]};
+const SHAPE=[0.52,0.8,1.24,1.4,1.41,1.44,1.4,1.26,1.03,1.01,0.78,0.66,0.62,0.43];
+/* id, name, area, min height cm, ride minutes, base value, kind, likes tags, flags, live-name key, 2025 average wait */
+const RAW=[
+['peter','Peter Pan’s Flight','FA',0,5,10,'gentle',['princess'],'pa emt','peter pan',54],
+['btm','Big Thunder Mountain','FR',102,5,9,'thrill',['thrill'],'pa emt','big thunder',48],
+['hyper','Star Wars Hyperspace Mountain','DI',120,5,8,'big',['thrill','starwars'],'pa sr emt','hyperspace mountain',31],
+['indy','Indiana Jones and the Temple of Peril','AD',140,4,6,'big',['thrill','pirates'],'pa sr','indiana jones',23],
+['phantom','Phantom Manor','FR',0,7,7,'dark',[],'pa emt scary','phantom manor',14],
+['pirates','Pirates of the Caribbean','AD',0,10,8,'dark',['pirates'],'pa hc scary','pirates of the caribbean',19],
+['smallworld','it’s a small world','FA',0,11,6,'gentle',['gentle'],'pa hc kid','small world',11],
+['buzz','Buzz Lightyear Laser Blast','DI',0,5,7,'gentle',['pixar'],'pa emt','buzz lightyear',32],
+['startours','Star Tours: The Adventures Continue','DI',102,7,6,'thrill',['starwars','thrill'],'pa emt','star tours',16],
+['autopia','Autopia','DI',81,6,5,'gentle',['gentle'],'pa emt kid','autopia',34],
+['orbitron','Orbitron','DI',0,2,4,'spin',['gentle'],'emt kid','orbitron',33],
+['dumbo','Dumbo the Flying Elephant','FA',0,2,6,'spin',['gentle'],'emt kid','dumbo',33],
+['teacups','Mad Hatter’s Tea Cups','FA',0,2,5,'spin',['gentle'],'emt','tea cups',9],
+['pinocchio','Les Voyages de Pinocchio','FA',0,3,4,'dark',['gentle'],'kid scary','pinocchio',24],
+['snowwhite','Blanche-Neige et les Sept Nains','FA',0,5,4,'dark',['princess'],'scary','blanche neige',21],
+['casey','Casey Jr. – le Petit Train du Cirque','FA',0,4,4,'gentle',['gentle'],'kid','casey jr',15],
+['pays','Le Pays des Contes de Fées','FA',0,8,4,'gentle',['gentle','princess'],'kid hc','pays des contes',9],
+['carrousel','Le Carrousel de Lancelot','FA',0,3,3,'gentle',['gentle','princess'],'kid','carrousel',13],
+['alice','Alice’s Curious Labyrinth','FA',0,10,3,'walk',['gentle'],'kid','alice',5],
+['philhar','Mickey’s PhilharMagic','DI',0,12,5,'show',['shows','characters'],'hc','philharmagic',11],
+['nautilus','Les Mystères du Nautilus','DI',0,10,2,'walk',[],'','nautilus',5],
+['riverboat','Thunder Mesa Riverboat','FR',0,15,3,'gentle',['gentle'],'hc','riverboat',17],
+['cabane','La Cabane des Robinson','AD',0,15,3,'walk',['pirates'],'kid','cabane des robinson',5],
+['advisle','Adventure Isle','AD',0,20,3,'walk',['pirates'],'kid','adventure isle',3],
+['railroad','Disneyland Railroad (full loop)','MS',0,20,3,'gentle',['gentle'],'kid hc','railroad main street',31],
+['meetmickey','Meet Mickey Mouse','FA',0,5,5,'meet',['characters'],'','meet mickey',61],
+['princesses','Princess Pavilion','FA',0,4,4,'meet',['characters','princess'],'','princess pavilion',103]];
+const mkCat=(raw,curves)=>raw.map(a=>({id:a[0],name:a[1],area:a[2],h:a[3],dur:a[4],v:a[5],kind:a[6],tags:a[7],f:new Set(a[8].split(' ').filter(Boolean)),lk:a[9],avg:a[10]})).map(r=>(r.curve=curves[r.id]||SHAPE.map(s=>Math.round(r.avg*s)),r));
+let CAT=mkCat(RAW,CURVE);
+let byId=Object.fromEntries(CAT.map(r=>[r.id,r]));
+/* ================= Disney Adventure World (checked Dec 2026) =================
+   rides and official minimum heights: park listings 2026; average waits: queue-times.com 2026 averages (no hourly data yet, so the usual day shape is used);
+   Premier Access list: published 2026 list (Ratatouille, Cars ROAD TRIP, Tower of Terror, Spider-Man, Raiponce, Frozen Ever After, Flight Force) */
+const DAW_RAW=[
+['frozen','Frozen Ever After','WF',0,7,10,'dark',['princess'],'pa sr','frozen ever after',63],
+['ratatouille','Ratatouille: The Adventure','PX',0,5,9,'dark',['pixar'],'pa sr','ratatouille',51],
+['crush','Crush’s Coaster','PX',107,3,8,'big',['thrill','pixar'],'sr','crush',72],
+['spiderman','Spider-Man W.E.B. Adventure','AC',0,5,7,'dark',[],'pa sr','spider man',41],
+['tot','The Twilight Zone Tower of Terror','PC',102,4,7,'big',['thrill'],'pa','tower of terror',36],
+['flightforce','Avengers Assemble: Flight Force','AC',120,2,6,'big',['thrill'],'pa sr','flight force',22],
+['raiponce','Raiponce Tangled Spin','AW',0,2,6,'spin',['princess','gentle'],'pa kid','raiponce',10],
+['toysoldiers','Toy Soldiers Parachute Drop','PX',81,1,5,'thrill',['pixar'],'sr kid','toy soldiers',40],
+['rcracer','RC Racer','PX',120,1,4,'thrill',['thrill','pixar'],'sr','rc racer',38],
+['slinky','Slinky Dog Zigzag Spin','PX',0,2,4,'spin',['pixar','gentle'],'kid','slinky',13],
+['cars4','Cars Quatre Roues Rallye','PX',0,2,3,'spin',['pixar','gentle'],'kid','quatre roues',12],
+['carstrip','Cars ROAD TRIP','PX',0,12,3,'gentle',['pixar','gentle'],'pa kid hc','cars road trip',14],
+['tapis','Les Tapis Volants – Flying Carpets','TS',0,2,3,'spin',['gentle'],'kid','tapis volants',12]];
+const PARKS={
+ dlp:{api:API,area:AREA,walk:WALK,cat:CAT,ent:'MS',yr:'2025',baby:'The Baby Care Centre is on Main Street, between Discovery Arcade and Plaza Gardens.'},
+ daw:{api:'https://api.themeparks.wiki/v1/entity/ca888437-ebb4-4d50-aed2-d227f7096968',
+  area:{WP:'World Premiere Plaza',TS:'Toon Studio',PC:'Production Courtyard',PX:'Worlds of Pixar',AC:'Avengers Campus',AW:'Adventure Way',WF:'World of Frozen'},
+  walk:{WP:{WP:3,TS:4,PC:4,PX:8,AC:7,AW:6,WF:10},TS:{WP:4,TS:3,PC:6,PX:5,AC:9,AW:6,WF:10},PC:{WP:4,TS:6,PC:3,PX:9,AC:4,AW:6,WF:9},PX:{WP:8,TS:5,PC:9,PX:3,AC:10,AW:4,WF:7},AC:{WP:7,TS:9,PC:4,PX:10,AC:3,AW:6,WF:8},AW:{WP:6,TS:6,PC:6,PX:4,AC:6,AW:3,WF:4},WF:{WP:10,TS:10,PC:9,PX:7,AC:8,AW:4,WF:3}},
+  cat:mkCat(DAW_RAW,{}),ent:'WP',yr:'2026',baby:'Ask a Cast Member or check the park map in the app for the Baby Care Centre.'}};
+let PARKC='dlp',ENT='MS',QYR='2025';
+function usePark(p){p=PARKS[p]?p:'dlp';if(p===PARKC)return;const k=PARKS[p];PARKC=p;API=k.api;AREA=k.area;WALK=k.walk;CAT=k.cat;byId=Object.fromEntries(CAT.map(r=>[r.id,r]));ENT=k.ent;QYR=k.yr;
+ LIVE=ls.get(liveKey(),null);SCHED=ls.get(schedKey(),null)}
+const liveKey=()=>PARKC==='dlp'?'mdp2-live':'mdp2-live-'+PARKC,schedKey=()=>PARKC==='dlp'?'mdp2-sched':'mdp2-sched-'+PARKC;
+
+/* ================= live data ================= */
+let LIVE=ls.get('mdp2-live',null); /* {at, list} */
+let SCHED=ls.get('mdp2-sched',null); /* {at, list} */
+const liveFresh=()=>LIVE&&Date.now()-LIVE.at<20*60000&&LIVE.day===todayISO();
+function liveFor(r){if(!liveFresh())return null;const l=LIVE.list.find(e=>e.entityType==='ATTRACTION'&&!/single rider/i.test(e.name)&&norm(e.name).includes(r.lk));if(!l)return null;
+ const open=l.status==='OPERATING';const w=l.queue&&l.queue.STANDBY&&Number.isFinite(l.queue.STANDBY.waitTime)?l.queue.STANDBY.waitTime:null;
+ const s=l.queue&&l.queue.SINGLE_RIDER&&Number.isFinite(l.queue.SINGLE_RIDER.waitTime)?l.queue.SINGLE_RIDER.waitTime:null;return {open,w,s}}
+function showTimes(re){if(!liveFresh())return [];const out=[];LIVE.list.filter(e=>e.entityType==='SHOW'&&re.test(e.name||'')).forEach(e=>(e.showtimes||[]).forEach(s=>{if(s.startTime)out.push({name:e.name,t:parisMin(new Date(s.startTime))})}));return out.sort((a,b)=>a.t-b.t)}
+async function loadLive(){const pk=PARKC,api=API,key=liveKey();try{const r=await fetch(api+'/live',{cache:'no-store'});if(!r.ok)return false;const j=await r.json();const v={at:Date.now(),day:todayISO(),list:j.liveData||[]};ls.set(key,v);if(PARKC!==pk)return false;LIVE=v;return true}catch(e){return false}}
+async function loadSched(){if(SCHED&&Date.now()-SCHED.at<6*3600000)return false;const pk=PARKC,api=API,key=schedKey();try{const r=await fetch(api+'/schedule');if(!r.ok)return false;const j=await r.json();const v={at:Date.now(),list:(j.schedule||[]).map(s=>({date:s.date,type:s.type,o:s.openingTime,c:s.closingTime,d:s.description||''}))};ls.set(key,v);if(PARKC!==pk)return false;SCHED=v;return true}catch(e){return false}}
+function hoursFor(date){let o=null,c=null,emt=null,src='usual';
+ if(SCHED){SCHED.list.filter(s=>s.date===date).forEach(s=>{const a=parisMin(new Date(s.o)),b=parisMin(new Date(s.c));if(s.type==='OPERATING'){o=a;c=b<a?b+1440:b;src='official'}else if(s.type==='EXTRA_HOURS'&&b<=(o||600))emt=a})}
+ if(o==null){const md=date.slice(5);o=(md>='12-01'||md<='01-03')?540:570;const dw=new Date(date+'T12:00:00').getDay();c=(md>='01-04'&&md<='03-31'&&dw>=1&&dw<=4)?1260:1320}
+ return {o,c,emt:emt!=null?emt:o-60,src}}
+/* ================= the engine (shared with planner.html) ================= */
+const LB=[90,102,120,140];
+function fit(r,party){const kids=party.kids||[],babies=party.babies||0;if(!r.h)return {s:'all'};
+ const can=kids.filter(b=>LB[b]>=r.h).length;const out=kids.length-can+babies;
+ if(!out)return {s:'all'};if(can>0)return {s:'some'};return {s:'adults'}}
+function playbook(party){const kids=party.kids||[];if((party.babies||0)>0||kids.includes(0))return 'A';if(!kids.length||kids.every(b=>b>=2))return 'C';return 'B'}
+function valueOf(r,pr){const party=pr.party,likes=new Set(pr.likes||[]),pb=playbook(party);let v=r.v;const liked=r.tags.some(t=>likes.has(t));if(liked)v+=4;
+ const kidsY=(party.babies||0)>0||(party.kids||[]).some(b=>b<=1);
+ if(r.kind==='meet'&&!likes.has('characters')&&!(r.id==='princesses'&&likes.has('princess')))return 0;
+ if(pb==='A'){if(r.f.has('kid')||r.kind==='spin')v+=2;if(r.f.has('scary')&&!liked)v-=3}
+ if(pb==='C'){if(r.kind==='thrill'||r.kind==='big')v+=2;if(r.f.has('kid'))return 0}
+ if(!kidsY&&r.f.has('kid')&&pb!=='C')v-=2;
+ if(pr.pace==='relaxed'&&(r.kind==='big'||r.kind==='thrill')&&!likes.has('thrill')&&!liked)return 0;
+ if(likes.has('thrill')&&(r.kind==='big'||r.kind==='thrill'))v+=2;
+ const f=fit(r,party);if(f.s==='adults'){if(party.adults<2)return 0;if(!(likes.has('thrill')||pr.pace==='max'||pb==='C'))return 0;v-=1}
+ return v}
+function season(date){const md=date.slice(5);return (md>='11-07'||md<='01-06')?1.15:(md>='07-01'&&md<='08-31')?1.1:1}
+/* expected standby wait at minute m of the day */
+function expWait(r,m,ctx){if(r.kind==='walk')return 0;
+ if(m<ctx.o){return ctx.emt!=null&&m>=ctx.emt&&r.f.has('emt')?5:null}
+ const x=(m-540)/60,i=Math.max(0,Math.min(13,Math.floor(x))),j=Math.min(13,i+1),fr=Math.max(0,Math.min(1,x-i));
+ let w=r.curve[i]*(1-fr)+r.curve[j]*fr;
+ const since=m-ctx.o;if(since<60)w=Math.min(w,r.curve[0]*(0.3+0.7*Math.max(0,since)/60));
+ if(ctx.parade&&m>=ctx.parade-15&&m<=ctx.parade+30&&r.area!=='MS'&&r.area!=='DI'&&!ctx.watchParade)w*=0.75;
+ return Math.round(w*ctx.season)}
+function walkMin(a,b,ctx){if(!a||!b||!WALK[a]||WALK[a][b]==null)return 5;return Math.round(WALK[a][b]*(ctx.stroller?1.15:1))}
+function reasonFor(r,m,w,ctx,prev){const later=[];for(let t=m+90;t<=ctx.c-30;t+=60){const x=expWait(r,t,ctx);if(x!=null)later.push(x)}
+ const peak=later.length?Math.max(...later):w,minL=later.length?Math.min(...later):w;
+ if(m<ctx.o)return 'Extra Magic Time: the park is almost empty, so start with the rides that queue longest.';
+ if(m-ctx.o<75&&peak-w>=20)return 'Shortest queue of the day right now. By midday it is usually about '+peak+' minutes.';
+ if(m>=1110&&w<=12&&peak-w>=10)return 'Saved for the evening: this queue usually drops under '+Math.max(w,5)+' minutes after 19:00.';
+ if(ctx.parade&&m>=ctx.parade-15&&m<=ctx.parade+30&&!ctx.watchParade)return 'Ride during the parade: most people are watching, so queues dip.';
+ if(r.f.has('hc')&&m>=690&&m<=960)return 'Moves fast even at busy times: a good ride for the middle of the day.';
+ if(w<=10)return 'Short queue at this time of day.';
+ if(minL>=w-3&&r.v>=8)return 'One of the busiest rides all day, so it rarely gets shorter than this.';
+ if(prev&&prev===r.area)return 'Right next to your last stop, so almost no walking.';
+ return 'Fits well here: short walk and a fair queue for this time.'}
+function switchNote(r,party){const f=fit(r,party);if(f.s==='all')return '';if(party.adults>=2)return 'Rider Switch: one adult rides while the other waits with the '+((party.babies||0)>0?'little ones':'children')+', then you swap without queueing again. Ask the Cast Member at the entrance.';return 'Not everyone in your group can ride this one.'}
+const LOGO_SVG='<svg viewBox="0 0 120 120" role="img" aria-label="ParkDay Paris"><defs><clipPath id="pdclip"><rect width="120" height="120" rx="30"/></clipPath></defs><g clip-path="url(#pdclip)"><rect width="120" height="120" fill="#1D4E9E"/><g stroke="#F2C14E" stroke-width="5" stroke-linecap="round"><path d="M60 18v10M33 29l7 7M87 29l-7 7M22 56h10M88 56h10"/></g><circle cx="60" cy="58" r="20" fill="#F2C14E"/><path d="M0 78c22-12 44-14 64-6s38 6 56-4v52H0z" fill="#14283C"/><path d="M28 110c8-14 26-16 34-24s20-10 30-8" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="1 9" stroke-linecap="round"/><path d="M92 62c-7 0-12 5-12 11 0 8 12 19 12 19s12-11 12-19c0-6-5-11-12-11z" fill="#fff"/><circle cx="92" cy="73" r="4.5" fill="#1D4E9E"/></g></svg>';
+function noticeEl(){const n=el('p','notice',NOTICE);return n}
+function logoEl(size){const im=el('img','castle');im.src='./magic-v2-assets/castle.svg';im.alt='';im.style.width=im.style.height=size+'px';return im}
+const NOTICE='ParkDay Paris is an independent planner. It is not affiliated with or endorsed by Disneyland Paris or The Walt Disney Company.';
+function screen(dark){app.replaceChildren();document.body.classList.toggle('dark',!!dark);const s=el('div','scr'+(dark?' sky':''));app.append(s);window.scrollTo(0,0);return s}
+function head(s,n){const q=el('div','q');const top=el('div','top');const back=btn('back','‹',()=>{if(step===0&&valid(trip)){location.href='./dayplan.html';return}step--;render()});back.setAttribute('aria-label','Back');
+ const pr=el('div','prog');const i=el('i');i.style.width=((n+1)/NQ*100)+'%';pr.append(i);pr.setAttribute('role','progressbar');pr.setAttribute('aria-valuenow',String(n+1));pr.setAttribute('aria-valuemax',String(NQ));
+ const sk=btn('skip','Skip',()=>{step++;render()});top.append(back,pr,sk);q.append(top,el('div','step','QUESTION '+(n+1)+' OF '+NQ));s.append(q);return q}
+function foot(s,label,fn){const f=el('div','foot');const b=btn('btn',label,fn);f.append(b);s.append(f);return b}
+function dates(){const s=screen();const q=head(s,0);q.append(el('h1',null,'When are you going?'),el('p','sub','Pick your first day in the park.'));
+ const f=el('div','datef');const l=el('label',null,'First day');l.htmlFor='start';const inp=el('input');inp.type='date';inp.id='start';inp.value=A.start;inp.onchange=()=>{if(inp.value)A.start=inp.value};f.append(l,inp);q.append(f);
+ q.append(el('b',null,'How many days?'));const ch=el('div','chips');[1,2,3,4].forEach(n=>{const b=btn('chip',n+(n===1?' day':' days'),()=>{const cur=A.days.slice();while(cur.length<n)cur.push(cur.length%2?'daw':'dlp');A.days=cur.slice(0,n);draw()});b.dataset.n=n;ch.append(b)});q.append(ch);
+ function draw(){ch.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.n===A.days.length)))}draw();
+ foot(s,'Next',()=>{step++;render()})}
+function parks(){const s=screen();const q=head(s,1);q.append(el('h1',null,'Which park each day?'),el('p','sub','We suggest the classic order. Change it if you like.'));
+ A.days.forEach((p,i)=>{const c=el('div','card');c.append(el('b',null,'Day '+(i+1)+' · '+shortDay(addDays(A.start,i))));const ch=el('div','chips');
+  ['dlp','daw','rest'].forEach(k=>{const b=btn('chip',PARK[k],()=>{A.days[i]=k;ch.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});b.setAttribute('aria-pressed',String(p===k));ch.append(b)});c.append(ch);q.append(c)});
+ const n=el('div','note');n.append(el('b',null,'✦'),el('span',null,'First visit? Disneyland Park has the castle and most family rides, so it’s a great first day.'));q.append(n);
+ foot(s,'Next',()=>{step++;render()})}
+function who(){const s=screen();const q=head(s,2);q.style.gap='11px';q.append(el('h1',null,'Who’s coming?'));
+ const PP=A.party;
+ function counter(label,sub,get,set,min,max){const c=el('div','cnt');const t=el('div','t');t.append(el('b',null,label),el('small',null,sub));const st=el('div','st');
+  const minus=btn(null,'–');const val=el('i');const plus=btn(null,'+');minus.setAttribute('aria-label','Fewer '+label.toLowerCase());plus.setAttribute('aria-label','More '+label.toLowerCase());
+  const upd=()=>{val.textContent=get();minus.disabled=get()<=min;plus.disabled=get()>=max};minus.onclick=()=>{set(get()-1);draw()};plus.onclick=()=>{set(get()+1);draw()};upd();st.append(minus,val,plus);c.append(t,st);return c}
+ const box=el('div');box.style.display='contents';q.append(box);
+ function draw(){box.replaceChildren();
+  box.append(counter('Adults','13 and over',()=>PP.adults,v=>PP.adults=v,1,10));
+  box.append(counter('Children','3 to 12 · rides depend on height',()=>PP.kids.length,v=>{while(PP.kids.length<v)PP.kids.push(1);PP.kids.length=v},0,8));
+  PP.kids.forEach((h,i)=>{const k=el('div','kid');k.append(el('b',null,'Child '+(i+1)+' · height'));const hs=el('div','hs');
+   ['Under\n1.02 m','1.02–\n1.20 m','1.20–\n1.40 m','Over\n1.40 m'].forEach((t,j)=>{const b=btn(null,t,()=>{PP.kids[i]=j;draw()});b.setAttribute('aria-pressed',String(h===j));hs.append(b)});k.append(hs);box.append(k)});
+  box.append(counter('Babies','Under 3 · we’ll plan stroller and nap breaks',()=>PP.babies,v=>PP.babies=v,0,6));
+  const mx=Math.max(...PP.kids,-1),mn=Math.min(...PP.kids,9);
+  if(PP.kids.length>1&&mx!==mn){const n=el('div','note');n.append(el('b',null,'✦'),el('span',null,'Some children can ride more than others. We’ll suggest Rider Switch so no one waits twice.'));box.append(n)}
+  else if(PP.babies>0){const n=el('div','note');n.append(el('b',null,'✦'),el('span',null,'With a baby, we add a nap and feed break to your day.'));box.append(n)}}
+ draw();foot(s,'Next',()=>{step++;render()})}
+/* ================= shows (fixed-time anchors) ================= */
+const XMAS=d=>{const md=d.slice(5);return md>='11-07'||md<='01-06'};
+function showsFor(date){const H=hoursFor(date);const L=[];
+ if(PARKC==='daw')dawShows(L,H);else if(XMAS(date)){
+  L.push({id:'parade',name:'Mickey’s Dazzling Christmas Parade',times:[955,1065],dur:30,lead:25,area:'MS',where:'Main Street',re:/parade/i});
+  L.push({id:'claus',name:'Mrs Claus Christmas show',times:[640,680,840,885],dur:20,lead:10,area:'FA',where:'Castle Stage',re:/claus/i});
+  L.push({id:'sing',name:'Let’s Sing Christmas',times:[885,945,1100],dur:20,lead:10,area:'MS',where:'check the park app for the spot',re:/sing/i});
+  L.push({id:'tree',name:'Tree Lighting Ceremony',times:[1175],dur:15,lead:15,area:'MS',where:'Main Street',re:/tree/i});
+ }else L.push({id:'parade',name:'Disney Stars on Parade',times:[1050],dur:30,lead:25,area:'MS',where:'Main Street',re:/parade/i});
+ if(PARKC==='dlp')dlpMore(L,date);
+ if(PARKC==='dlp')L.push({id:'night',name:'Disney Tales of Magic',sub:'nighttime show',times:[H.c],dur:20,lead:30,area:'MS',where:'In front of the castle',re:/tales of magic|illuminations|nighttime/i});
+ const today=date===todayISO();L.forEach(s=>{s.src='usual';if(today){const t=[...new Set(showTimes(s.re).map(x=>x.t))];if(t.length){s.times=t;s.src='live'}}});
+ if(today&&liveFresh()){const known=L.map(s=>s.re);const seen={};LIVE.list.filter(e=>e.entityType==='SHOW'&&e.name&&!known.some(re=>re.test(e.name))).forEach(e=>{const ts=(e.showtimes||[]).map(x=>x.startTime&&parisMin(new Date(x.startTime))).filter(x=>x!=null);if(!ts.length)return;const id='l-'+norm(e.name).replace(/ /g,'-');if(seen[id])return;seen[id]=1;L.push({id,name:e.name,times:[...new Set(ts)].sort((a,b)=>a-b),dur:20,lead:10,area:null,where:'see the park app for the place',re:/$^/,src:'live',extra:true})})}
+ return L}
+/* Disneyland Park: more shows and character meets with set times (usual times: the park's published times for 10 Dec 2026) */
+function dlpMore(L,date){const X=XMAS(date);
+ L.push({id:'lionking',name:'The Lion King: Rhythms of the Pride Lands',times:[730,790,945,1005],dur:30,lead:15,area:'FR',where:'Frontierland Theater',re:/lion king/i});
+ if(X){L.push({id:'princesshol',name:'Disney Princess Holiday Season Celebration',times:[795],dur:10,lead:10,area:'FA',where:'check the park app for the place',re:/princess holiday/i});
+  L.push({id:'aurora',name:'Princess Aurora’s Magical Wishes',times:[865],dur:10,lead:10,area:'FA',where:'check the park app for the place',re:/aurora/i});
+  L.push({id:'gathering',name:'Holiday Gathering',times:[780],dur:10,lead:10,area:null,where:'check the park app for the place',re:/holiday gathering/i})}
+ const M=(id,name,times,area,re)=>L.push({id,name,times,dur:5,lead:10,area,where:'check the park app for the place',re,meet:true});
+ M('meet-aladdin','Meet a Character from Aladdin',[570,600,630,780,810,840,870,900],'AD',/aladdin/i);
+ M('meet-baloo','Meet Baloo',[570,600,630,660,780,810,840,870,900],'AD',/baloo/i);
+ M('meet-donald','Meet Donald Duck or his friends',[570,600,630,660,690,720,750,780,810,840],null,/donald/i);
+ M('meet-pooh','Meet Winnie the Pooh',[570,600,630,660,690,720,750,780,810,840],'FA',/winnie|pooh/i);
+ M('meet-mystery','Mysterious Meeting',[600,630,660,690,870,900],null,/mysterious meeting/i);
+ M('meet-goofy','Meet Goofy',[600,630,660,690,870,900],null,/meet goofy/i);
+ M('meet-stitch','Meet Stitch',[620,650,680,710,740,770,800,830,860,890,920,950],'DI',/meet stitch/i)}
+/* Adventure World shows: usual times are the park's published times for 10 Dec 2026; live times replace them on the day */
+function dawShows(L,H){
+ L.push({id:'magician',name:'Mickey and the Magician',times:[780,845,910,1045,1110],dur:30,lead:15,area:'TS',where:'Animagique Theater',re:/magician/i});
+ L.push({id:'together',name:'TOGETHER: a Pixar Musical Adventure',times:[675,745,815,940,1010],dur:30,lead:15,area:'PC',where:'Studio Theater',re:/together/i});
+ L.push({id:'cavalcade',name:'Disney Princess Cavalcade',times:[600,685,830,910],dur:28,lead:15,area:'AW',where:'check the park app for the route',re:/cavalcade/i});
+ L.push({id:'minnie',name:'Minnie’s Dream Factory',times:[720,780,840,980,1040],dur:25,lead:10,area:null,where:'check the park app for the place',re:/dream factory/i});
+ L.push({id:'elsa',name:'Ring in the Season with Elsa and Anna',times:[720,765,810,985,1030,1085],dur:10,lead:10,area:'WF',where:'World of Frozen',re:/elsa and anna|ring in the season/i});
+ L.push({id:'goofy',name:'Goofy’s Imaginary Orchestra',times:[580,645,865,945],dur:7,lead:5,area:null,where:'check the park app for the place',re:/goofy/i});
+ L.push({id:'academy',name:'Animation Academy',sub:'drawing class',times:[630,660,690,720,750,780,810,840,870,900,930,960,990,1020],dur:20,lead:5,area:'TS',where:'Toon Studio',re:/animation academy/i});
+ L.push({id:'stitchlive',name:'Stitch Live!',times:[630,650,670,690,710,730,750,770,790,810,830,850,870,890,910,930,950,970,990,1010,1030,1050,1070,1090],dur:15,lead:5,area:null,where:'check the park app for the place',re:/stitch live/i});
+ L.push({id:'carollers',name:'The Arendelle Carollers',times:[740,790,960,1005,1055],dur:10,lead:5,area:'WF',where:'World of Frozen',re:/carollers/i});
+ const M=(id,name,times,area,re)=>L.push({id,name,times,dur:5,lead:10,area,where:'check the park app for the place',re,meet:true});
+ M('meet-dmickey','Meet Mickey',[600,630,660,690,720,750,780,810,840,870,900,930],null,/meet mickey/i);
+ M('meet-toystory','Meet a Toy Story Character',[645,675,705,735,765,915,945],'PX',/toy story character/i);
+ M('meet-jessie','Meet Jessie',[630,660,690,720,750,900,930,960],'PX',/jessie/i);
+ M('meet-tigger','Meet Tigger',[600,630,660,690,720,870,900,930],null,/tigger/i);
+ L.push({id:'strange',name:'Doctor Strange: Mystery of the Mystics!',times:[1220,1265],dur:10,lead:10,area:'AC',where:'Avengers Campus',re:/doctor strange/i});
+ L.forEach(x=>{x.times=x.times.filter(t=>t+x.dur<=H.c)});
+ L.push({id:'night',name:'Disney Cascade of Lights',sub:'nighttime show',times:[H.c-10],dur:20,lead:30,area:'AW',where:'Adventure Bay',re:/cascade of lights/i})}
+const showById=(date,id)=>showsFor(date).find(s=>s.id===id);
+function nearestTime(times,t){return times.slice().sort((a,b)=>Math.abs(a-t)-Math.abs(b-t))[0]}
+
+/* ================= trip, per-day settings ================= */
+const KEY3='mdp3-trip';
+let trip=ls.get(KEY3,null);
+const valid=t=>t&&Array.isArray(t.days)&&t.days.length&&t.party&&t.def;
+const DEF={shows:{},must:[],arrive:'open',lunch:720,dinner:null,nap:false,leave:'auto',fill:true};
+const dayKey=n=>'mdp3-d'+n;
+function stateOf(n){if(trip&&trip.days&&trip.days[n-1])usePark(trip.days[n-1].park);const s=ls.get(dayKey(n),null)||{};s.done=s.done||{};s.removed=s.removed||{};s.pins=s.pins||{};s.extra=s.extra||[];
+ if(!s.cfg)s.cfg=JSON.parse(JSON.stringify(trip.def));
+ /* Adventure World day with no must-dos for this park yet: start from its headliners (the questionnaire picks Disneyland Park rides) */
+ if(PARKC==='daw'&&trip.def.must.length&&s.cfg.mode!=='manual'&&!s.cfg.must.some(id=>byId[id]))s.cfg.must=['frozen','ratatouille','crush','raiponce'].filter(id=>fit(byId[id],trip.party).s==='all');return s}
+const save=(n,s)=>ls.set(dayKey(n),s);
+
+/* ================= the engine: anchors first, rides around them ================= */
+function bestWindow(r){if(r.kind==='walk')return 'No queue: walk in any time';const c=r.curve,mx=Math.max(...c),ev=Math.min(...c.slice(10));
+ if(r.kind==='meet')return 'Best first thing: one of the longest queues';
+ if(r.avg>=30&&ev>=mx*0.55)return 'Best at opening: long the rest of the day';
+ if(r.avg<=14)return 'Short queue most of the day';
+ if(ev<=mx*0.4)return 'Best after 19:30: queue usually under '+Math.max(5,ev)+' min';
+ if(r.avg<=14)return 'Short queue most of the day';return 'Best early morning or evening'}
+let INQ=false;
+function partyOf(){return INQ?A.party:trip.party}
+function groupTag(r){const f=fit(r,partyOf());return f.s==='all'?'':f.s==='some'?'Rider Switch':'Adults only'}
+function dayEnd(cfg,ctx,date){const ns=cfg.shows.night!=null?showsFor(date).find(s=>s.id==='night'):null;const night=cfg.shows.night!=null?(ns?nearestTime(ns.times,cfg.shows.night):cfg.shows.night):null;
+ if(cfg.leave==='auto')return night!=null?night+20:ctx.c;if(cfg.leave==='close')return ctx.c;return Math.min(ctx.c,cfg.leave)}
+function build(n,opt){opt=opt||{};
+ /* two passes: must-dos first, so suggestions never take their time */
+ if(!opt.pass1&&stateOf(n).cfg.fill){const p1=build(n,Object.assign({},opt,{pass1:true}));const vp={};p1.items.forEach(i=>{if(i.kind==='ride'&&i.must&&!i.pinned)vp[i.id]=i});opt=Object.assign({},opt,{vpins:vp})}
+ const d=trip.days[n-1];const st=stateOf(n);const cfg=Object.assign({},st.cfg,opt.pass1?{fill:false}:{});const H=hoursFor(d.date);
+ const party=partyOf();const babies=(party.babies||0)>0;
+ const SH=showsFor(d.date);
+ const chosen=Object.entries(cfg.shows).map(([id,t])=>{const s=SH.find(x=>x.id===id);if(!s)return null;const tt=s.times.includes(t)?t:nearestTime(s.times,t);return {s,t:tt}}).filter(Boolean);
+ const pc=chosen.find(x=>x.s.id==='parade');
+ const ctx={date:d.date,o:H.o,c:H.c,src:H.src,emt:cfg.arrive==='emt'?H.emt:null,season:season(d.date),stroller:babies||(party.kids||[]).includes(0),parade:pc?pc.t:(SH.find(s=>s.id==='parade')||{times:[null]}).times[0],watchParade:!!pc};
+ const end=dayEnd(cfg,ctx,d.date);
+ const start=cfg.arrive==='emt'?ctx.emt:cfg.arrive==='open'?ctx.o:Math.max(ctx.o,+cfg.arrive);
+ /* fixed blocks */
+ const B=[];
+ chosen.forEach(({s,t})=>{if(t+s.dur>end+1&&s.id!=='night')return;B.push({id:'s-'+s.id,kind:'show',t:t-s.lead,d:s.lead+s.dur,name:s.name,area:s.area,show:t,showId:s.id,why:(s.lead>=20?'Get a spot '+s.lead+' minutes early':'Be there a few minutes early')+' · '+s.where+(s.src==='live'?'.':'. Usual time, confirmed in the app on the day.'),fixed:true})});
+ if(cfg.lunch!=null)B.push({id:'m-lunch',kind:'meal',t:cfg.lunch,d:45,name:'Lunch',area:null,why:cfg.lunch<=705?'Early lunch beats the rush.':cfg.lunch>=810?'Late lunch: you eat while queues peak.':'Lunch at peak time: book a table or eat at a counter-service spot.'});
+ if(cfg.dinner!=null)B.push({id:'m-dinner',kind:'meal',t:cfg.dinner,d:45,name:'Dinner',area:null,why:'Dinner before the evening rides.'});
+ if(cfg.nap){const t=(cfg.lunch!=null?cfg.lunch+50:780);B.push({id:'m-nap',kind:'break',t,d:babies?75:45,name:babies?'Nap and feed break':'Rest break',area:babies?ENT:null,why:babies?PARKS[PARKC].baby:'A sit-down break in the busiest hours.'})}
+ st.extra.forEach(x=>B.push({id:x.id,kind:'break',t:x.t,d:x.d,name:x.name,area:null,why:'Your own break.'}));
+ Object.entries(st.pins).forEach(([id,t])=>{const r=byId[id];if(!r||st.removed[id])return;const w=expWait(r,t,ctx);B.push({id,kind:'ride',t,d:(w||0)+r.dur+2+(groupTag(r)==='Rider Switch'&&party.adults>=2?r.dur+2:0),name:r.name,area:r.area,wait:w,pinned:true,must:cfg.must.includes(id),why:'Pinned by you at '+fmt(t)+'.',sw:switchNote(r,party)})});
+ Object.values(opt.vpins||{}).forEach(i=>B.push(Object.assign({},i,{fixed:false})));
+ /* non-show blocks step aside for shows */
+ B.sort((a,b)=>a.t-b.t);
+ for(let pass=0;pass<3;pass++)B.forEach(b=>{if(b.fixed||b.kind==='ride')return;const hit=B.find(o=>o!==b&&(o.fixed)&&b.t<o.t+o.d&&b.t+b.d>o.t);if(hit)b.t=hit.t+hit.d});
+ B.sort((a,b)=>a.t-b.t);
+ const items=[];
+ const doneIds=opt.from!=null?st.done:{};
+ if(opt.from==null)items.push({id:'a-arrive',kind:'you',t:start-30,d:30,name:cfg.arrive==='emt'?'Arrive for Extra Magic Time':cfg.arrive==='open'?'Be at the gates':'Arrive',area:ENT,why:cfg.arrive==='emt'?'Disney Hotel guests get in one hour early. Have your hotel card ready.':cfg.arrive==='open'?'30 minutes before opening, so you are at the front when the park opens.':'Arriving later: the big rides will already have queues.'});
+ /* ride pool */
+ const prBase={party,likes:[],pace:'balanced'};
+ const mustIds=cfg.must.filter(id=>byId[id]&&!st.pins[id]&&!st.removed[id]&&!doneIds[id]&&!(opt.vpins&&opt.vpins[id]));
+ const pool=mustIds.map((id,k)=>({r:byId[id],val:30-k,must:true}));
+ if(cfg.fill)CAT.forEach(r=>{if(cfg.must.includes(r.id)||(opt.vpins&&opt.vpins[r.id])||st.pins[r.id]||st.removed[r.id]||doneIds[r.id])return;const v=valueOf(r,prBase);if(v>1)pool.push({r,val:Math.min(v,9),must:false})});
+ const liveNow=opt.live?Object.fromEntries(pool.map(x=>[x.r.id,liveFor(x.r)])):{};
+ let t=opt.from!=null?opt.from:start,at=opt.at||ENT;const blocks=B.filter(b=>b.t+b.d>t&&!doneIds[b.id]);
+ const left=new Set(pool.map(x=>x.r.id));let guard=0;
+ while(t<end-8&&guard++<90){const nb=blocks.find(b=>b.t+b.d>t);
+  if(nb&&t>=nb.t-2){const ar=nb.area||at;items.push(Object.assign({},nb,{t:Math.max(t,nb.t),area:ar,walk:nb.area?walkMin(at,nb.area,ctx):0}));t=Math.max(t,nb.t)+nb.d;at=ar;blocks.splice(blocks.indexOf(nb),1);continue}
+  let best=null;
+  const early=t<ctx.o+80?pool.filter(x=>left.has(x.r.id)&&x.r.avg>=30&&(x.must||x.val>=8)):[];
+  const mustLeft=pool.filter(x=>x.must&&left.has(x.r.id));
+  const sets=[];if(early.length)sets.push(early);if(mustLeft.length)sets.push(mustLeft);sets.push(pool);
+  for(const set of sets){if(best)break;for(const x of set){if(!left.has(x.r.id))continue;const r=x.r;const wk=walkMin(at,r.area,ctx);const arr=t+wk;let w=expWait(r,arr,ctx);
+   const lv=liveNow[r.id];if(lv&&arr-t<=20){if(!lv.open)continue;if(lv.w!=null)w=lv.w}
+   if(w==null)continue;const sw=fit(r,party).s!=='all'&&party.adults>=2?r.dur+2:0;const fin=arr+w+r.dur+2+sw;
+   const lim=nb?nb.t-(nb.area?walkMin(r.area,nb.area,ctx):0):end;if(fin>lim+5||fin>end||arr>ctx.c-5)continue;
+   let minL=1e9;for(let k=arr+45;k<=end-20;k+=15){if(B.some(b=>k+(r.dur+20)>b.t&&k<b.t+b.d))continue;const z=expWait(r,k,ctx);if(z!=null&&z<minL)minL=z}if(minL===1e9)minL=w;
+   if(set===early&&w>minL-10)continue;
+   /* a must-do waits for its better window if that window is still ahead and free */
+   if(x.must&&w>minL+12)continue;
+   if(!x.must&&w>minL+15)continue;
+   let score=x.val*3+Math.min(40,minL-w)*0.7-(wk+w)*0.45;if(r.kind==='walk')score-=6;
+   if(set!==pool&&x.must){best={x,score,w,wk,fin,arr};break}/* must-dos: your order decides */
+   if(!best||score>best.score)best={x,score,w,wk,fin,arr}}}
+  if(!best){/* nothing worth doing right now: wait in place until the next anchor or for queues to drop */
+   const nxt=nb?nb.t-(nb.area?walkMin(at,nb.area,ctx):0):end;const gap=Math.min(30,nxt-t);if(gap>=10&&left.size){items.push({id:'f-'+t,kind:'free',t,d:gap,name:'Free time',area:at,why:'Nothing on your list has a good queue right now. Explore, snack or rest; the plan picks up after this.'});t+=gap;continue}
+   if(nb){t=nb.t;continue}break}
+  const r=best.x.r;left.delete(r.id);const lv=liveNow[r.id];
+  items.push({id:r.id,kind:'ride',t:best.arr,d:best.fin-best.arr,name:r.name,area:r.area,wait:best.w,walk:best.wk,must:best.x.must,sug:!best.x.must,why:reasonFor(r,best.arr,best.w,ctx,at),sw:switchNote(r,party),live:!!(lv&&lv.w!=null)});
+  at=r.area;t=best.fin}
+ blocks.forEach(nb=>items.push(Object.assign({},nb,{area:nb.area||at})));
+ /* show open gaps as free time, then merge */
+ items.sort((a,b)=>a.t-b.t);const gaps=[];for(let k=1;k<items.length;k++){const p=items[k-1],q=items[k];const ge=p.t+p.d;if(q.t-ge>=25)gaps.push({id:'f-'+ge,kind:'free',t:ge,d:q.t-ge,name:'Free time',area:q.area||p.area,why:'Open time. Rest, snack, shop, or add a ride here.'})}items.push(...gaps);
+ const out=[];items.sort((a,b)=>a.t-b.t).forEach(i=>{const p=out.at(-1);if(p&&p.kind==='free'&&i.kind==='free'&&p.t+p.d>=i.t-1){p.d=i.t+i.d-p.t}else out.push(i)});
+ const unplaced=mustIds.filter(id=>left.has(id)).concat(opt.unplaced1||[]);
+ const rides=out.filter(i=>i.kind==='ride');
+ return {ctx,items:out,end,start,unplaced,stats:{must:rides.filter(i=>i.must).length,sug:rides.filter(i=>i.sug).length,wait:rides.reduce((s,i)=>s+(i.wait||0),0)}}}
+window.MDP3={build,showsFor,CAT};
+
+/* ================= feedback (beta) ================= */
+const APP_VER='2026-12-11';
+/* Web3Forms access key: messages are also emailed to the owner. Empty = saved in the database only. */
+const W3F_KEY='';
+let FB_LAST=0;
+function feedbackSheet(){track('feedback_open');let kind='bug';sheet('Send feedback',(sh,close)=>{
+ sh.append(el('p','muted','ParkDay Paris is a free beta. Tell us what’s broken, what you’d like, or ask anything.'));
+ const ch=el('div','chips');[['bug','Something’s wrong'],['idea','Idea or request'],['question','Question']].forEach(([k,t])=>{const b=btn('chip',t,()=>{kind=k;ch.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});b.setAttribute('aria-pressed',String(k===kind));ch.append(b)});sh.append(ch);
+ const ta=el('textarea','fbt');ta.rows=5;ta.maxLength=4000;ta.placeholder='Write it in any language…';ta.setAttribute('aria-label','Your message');sh.append(ta);
+ const em=el('input','fbe');em.type='email';em.placeholder='Your email, if you’d like a reply (optional)';em.setAttribute('aria-label','Your email (optional)');em.value=USER&&USER.email||'';sh.append(em);
+ const msg=el('div','amsg');msg.setAttribute('role','status');msg.style.color='var(--hi)';sh.append(msg);
+ sh.append(el('p','muted','We also send which screen you were on, the park, the date and your phone type, so we can understand the problem. Nothing else.'));
+ const send=btn('btn','Send',async()=>{const text=ta.value.trim();if(!text){msg.textContent='Write a few words first.';ta.focus();return}
+  if(Date.now()-FB_LAST<20000){msg.textContent='Thanks! Please wait a few seconds before sending another one.';return}
+  const reply=em.value.trim();if(reply&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(reply)){msg.textContent='That email doesn’t look right. Fix it or leave it empty.';em.focus();return}
+  send.disabled=true;send.textContent='Sending…';msg.textContent='';
+  const ok=await sendFeedback(kind,text,reply||null);send.disabled=false;send.textContent='Send';
+  if(ok){track('feedback_sent',{kind});FB_LAST=Date.now();close();toast('Thanks! Your message was sent.')}else msg.textContent='Couldn’t send right now. Check your connection and try again. Your text is still here.'});
+ sh.append(send)})}
+function fbContext(){const d=valid(trip)?trip.days[DAY-1]:null;let mode=null;try{mode=d?(isManual(DAY)?'manual':'auto'):null}catch(e){}
+ return {screen:INQ?'questionnaire':VIEW,park:d?d.park:null,date:d?d.date:null,day:DAY,days:valid(trip)?trip.days.length:0,mode,entry:valid(trip)?trip.entry||'build':null,signedIn:!!USER,ver:APP_VER,width:window.innerWidth,ua:navigator.userAgent.slice(0,200),lang:navigator.language}}
+async function sendFeedback(kind,message,reply){const context=fbContext();let saved=false,mailed=false;
+ if(sb){try{const {error}=await sb.from('feedback').insert({kind,message,reply_email:reply,context});saved=!error}catch(e){}}
+ if(W3F_KEY){try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:W3F_KEY,subject:'ParkDay feedback: '+({bug:'Something’s wrong',idea:'Idea or request',question:'Question'})[kind],from_name:'ParkDay Paris',email:reply||undefined,message,type:kind,where:context.screen+' · '+(context.park||'')+' '+(context.date||'')+' · '+(context.mode||''),device:context.ua,version:context.ver})});const j=await r.json().catch(()=>({}));mailed=!!(r.ok&&j.success)}catch(e){}}
+ return saved||mailed}
+/* ================= entry: Quick Start, Build My Day, Manual Planner ================= */
+const ENTRY_IC={quick:'<path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/>',build:'<path d="M4 20L15 9"/><path d="M15 4v3M18.5 5.5l-2 2M20 9h-3M13 4.5l1 1"/>',manual:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>'};
+function welcome(){const s=screen(true);const c=el('div','wl');const im=logoEl(118);
+ const h=el('h1',null,'Your day. Your way.');c.append(im,el('div','step','PARKDAY PARIS'),h,el('p','sub','Choose how you’d like to experience the park.'));
+ const card=(k,title,tag,desc,pill,fn)=>{const b=btn('ec','');const ic=el('span','eic');ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ENTRY_IC[k]+'</svg>';
+  const tx=el('span','etx');tx.append(el('b',null,title),el('span','tl',tag),el('span','ds',desc),el('span','pl',pill));b.append(ic,tx,el('span','chv','›'));b.onclick=fn;c.append(b)};
+ card('quick','Quick Start','Jump straight into the magic.','Browse rides, check wait times and discover shows. Add activities as you go.','No questionnaire required',()=>{track('entry',{how:'quick'});quickPick('quick')});
+ card('build','Build My Day','Let us plan the perfect day for you.','Get a personalized itinerary based on your group, preferences, favourite rides and shows.','Personalized automatic planning',()=>{track('entry',{how:'build'});step=0;render()});
+ card('manual','Manual Planner','Your adventure, your rules.','Choose your favourite rides and shows, arrange your activities and create your own itinerary.','Full control over your schedule',()=>{track('entry',{how:'manual'});quickPick('manual')});
+ if(valid(trip))c.append(btn('alink','Back to my plan',()=>{location.href='./dayplan.html'}));
+ else if(sb&&!USER)c.append(btn('alink','Already have a plan? Sign in',()=>{location.href=location.pathname+'?signin=1'}));
+ c.append(noticeEl());s.append(c)}
+/* date and park only (Quick Start, Manual Planner, and "Dates and parks" from the trip menu) */
+function quickPick(mode){evScreen('pick-'+mode);const s=screen();const q=el('div','q');const top=el('div','top');const back=btn('back','‹',()=>{if(mode==='edit')location.href='./dayplan.html';else{step=-1;render()}});back.setAttribute('aria-label','Back');top.append(back);q.append(top);
+ q.append(el('div','step',mode==='quick'?'QUICK START':mode==='manual'?'MANUAL PLANNER':'YOUR TRIP'),el('h1',null,'Which park, which day?'),el('p','sub','That’s all we need. You can change it any time.'));
+ const f=el('div','datef');const l=el('label',null,'First day');l.htmlFor='start';const inp=el('input');inp.type='date';inp.id='start';inp.value=A.start;inp.onchange=()=>{if(inp.value){A.start=inp.value;draw()}};f.append(l,inp);q.append(f);
+ const box=el('div');box.style.display='contents';q.append(box);
+ function draw(){box.replaceChildren();A.days.forEach((p,i)=>{const c=el('div','card');c.append(el('b',null,'Day '+(i+1)+' · '+shortDay(addDays(A.start,i))));const ch=el('div','chips');
+  [['dlp','Disneyland Park'],['daw','Adventure World']].concat(A.days.length>1?[['rest','Rest day']]:[]).forEach(([k,t])=>{const b=btn('chip',t,()=>{A.days[i]=k;draw()});b.setAttribute('aria-pressed',String(p===k));ch.append(b)});c.append(ch);box.append(c)});
+  const r=el('div','addrow');if(A.days.length<4)r.append(btn('lnkb','+ Add another day',()=>{A.days.push(A.days.at(-1)==='dlp'?'daw':'dlp');draw()}));if(A.days.length>1)r.append(btn('lnkb','Remove last day',()=>{A.days.pop();draw()}));box.append(r)}
+ if(mode!=='edit'&&!valid(trip))A.days=A.days.slice(0,1);draw();s.append(q);
+ foot(s,mode==='quick'?'Show me the rides':mode==='manual'?'Start my plan':'Save',()=>quickGo(mode))}
+function quickGo(mode){const days=A.days.map((p,i)=>({date:addDays(A.start,i),park:p}));
+ if(mode==='edit'){trip.start=A.start;trip.days=days;ls.set(KEY3,trip);location.href='./dayplan.html';return}
+ const def=Object.assign(JSON.parse(JSON.stringify(DEF)),{must:[],shows:{},lunch:null,dinner:null,nap:false,mode:'manual'});
+ trip={v:3,start:A.start,days,party:A.party,def,entry:mode};ls.set(KEY3,trip);track('trip_created',{how:mode,days:days.length});
+ days.forEach((d,i)=>{const old=ls.get(dayKey(i+1),null);ls.set(dayKey(i+1),{cfg:Object.assign(JSON.parse(JSON.stringify(def)),{order:[]}),done:old&&old.done||{},removed:{},pins:{},extra:[],order:[]})});
+ history.replaceState(null,'','./dayplan.html');INQ=false;VIEW=mode==='quick'?'rides':'plan';openDay(pickDay())}
+/* has the person already got something in this day? */
+const hasPlan=s=>!!s&&((s.order&&s.order.length)||Object.keys(s.done||{}).length||Object.keys(s.pins||{}).length||(s.extra||[]).length||(s.cfg&&((s.cfg.must||[]).length||Object.keys(s.cfg.shows||{}).length)));
+/* Build My Day from an existing trip: start from what they already chose */
+function prefillFromTrip(){if(!valid(trip))return;const must=A.def.must.slice(),shows=Object.assign({},A.def.shows);
+ trip.days.forEach((d,i)=>{const s=ls.get(dayKey(i+1),null);if(!s||!s.cfg||d.park!=='dlp')return;(s.cfg.must||[]).forEach(id=>{if(!must.includes(id)&&!(s.removed||{})[id])must.push(id)});Object.assign(shows,s.cfg.shows||{})});
+ A.def.must=must;A.def.shows=shows;if(A.def.lunch==null&&trip.entry)A.def.lunch=720}
+/* the trip menu (gear) */
+function tripSheet(){const d=trip.days[DAY-1];const man=isManual(DAY);sheet('Your trip',(sh,close)=>{const box=el('div','opts');
+ const o=(t,s,fn)=>{const b=btn('optb','');b.append(el('b',null,t),el('span',null,s));b.onclick=()=>{close();fn()};box.append(b)};
+ o('Dates and parks',trip.days.map(x=>shortDay(x.date)+' · '+PARK[x.park]).join(', '),()=>{location.href='./dayplan.html?edit=dates'});
+ const P2=trip.party;o('Your group and preferences',P2.adults+' adult'+(P2.adults===1?'':'s')+((P2.kids||[]).length?', '+P2.kids.length+' child'+(P2.kids.length===1?'':'ren'):'')+((P2.babies||0)?', '+P2.babies+' bab'+(P2.babies===1?'y':'ies'):'')+' · rides, shows, times',()=>{location.href='./dayplan.html?edit=1'});
+ if(d.park!=='rest')o('How you plan this day',man?'Manual · switch to Automatic':'Automatic · switch to Manual',()=>{if(man)toAuto();else toManual()});
+ if(d.park!=='rest')o('Day settings','Arrival, leaving, breaks, suggestions',settingsSheet);
+ o('Send feedback','Something wrong, an idea, or a question',feedbackSheet);
+ sh.append(box,el('p','muted','Changing these never deletes your plan without asking first.'))})}
+/* preview a new automatic plan before it replaces what they have */
+function previewScreen(newCfgs,apply,keep,only){evScreen('preview');track('preview');const _a=apply,_k=keep;apply=()=>{track('preview_use');_a()};keep=()=>{track('preview_keep');_k()};const s=screen();const q=el('div','q');q.append(el('div','step','YOUR NEW PLAN'),el('h1',null,'Here’s your new day'),el('p','sub','Have a look before it replaces your current plan. Ticks, breaks and pinned times stay.'));
+ trip.days.forEach((d,i)=>{if(d.park==='rest'||(only&&i+1!==only))return;const n=i+1;const orig=ls.get(dayKey(n),null);const tmp=Object.assign({},orig||{},{cfg:newCfgs[i]});ls.set(dayKey(n),tmp);let pl=null;try{pl=build(n)}catch(e){}ls.set(dayKey(n),orig);if(!pl)return;
+  const c=el('div','card');c.append(el('b',null,'Day '+n+' · '+shortDay(d.date)+' · '+PARK[d.park]));const l=el('div','pvl');
+  pl.items.filter(i=>i.kind!=='free'&&i.kind!=='you').forEach(i=>{const r=el('div','pvr'+((orig&&orig.done||{})[i.id]?' done':''));r.append(el('span','tm',i.kind==='show'?fmt(i.show):fmtU(i.t)),el('span','n',i.name));l.append(r)});
+  if(pl.unplaced.length)l.append(el('div','sub2',pl.unplaced.length+' must-do'+(pl.unplaced.length===1?'':'s')+' did not fit; you can pin a time later.'));c.append(l);q.append(c)});
+ s.append(q);const f=el('div','foot');f.style.display='flex';f.style.flexDirection='column';f.style.gap='8px';f.append(btn('btn','Use this plan',apply),btn('closeb','Keep my current plan',keep));s.append(f)}
+
+/* ================= questionnaire ================= */
+const firstPark=()=>{const i=A.days.indexOf('dlp');return addDays(A.start,i<0?0:i)};
+const A=valid(trip)?{start:trip.start,days:trip.days.map(d=>d.park),party:JSON.parse(JSON.stringify(trip.party)),def:JSON.parse(JSON.stringify(trip.def))}:
+ {start:todayISO(),days:['dlp','daw'],party:{adults:2,kids:[],babies:0},def:JSON.parse(JSON.stringify(DEF))};
+const STEPS=['dates','parks','who','shows','rides','times'];const NQ=STEPS.length;
+let step=-1;
+function render(){INQ=true;usePark(A.days.includes('dlp')?'dlp':A.days[0]==='daw'?'daw':'dlp');evScreen(step<0?'welcome':step>=STEPS.length?'building':'q-'+STEPS[step]);if(step<0)return welcome();if(step>=STEPS.length)return building();({dates,parks,who,shows,rides,times})[STEPS[step]]()}
+function shows(){const s=screen();const q=head(s,3);const date=firstPark();const SH=showsFor(date);
+ q.append(el('h1',null,'Which shows do you want to see?'),el('p','sub','Shows have fixed times, so we build your day around them. Tap a time to choose it.'));
+ SH.filter(sh=>!sh.meet).forEach(sh=>{const c=el('div','card');const hd=el('div','shh');const tt=el('div');tt.append(el('b',null,sh.name),el('span','sub2',(sh.sub?sh.sub+' · ':'')+sh.where+' · about '+sh.dur+' min'));hd.append(tt);c.append(hd);
+  const ch=el('div','chips');sh.times.forEach(t=>{const b=btn('chip',fmt(t),()=>{if(A.def.shows[sh.id]===t)delete A.def.shows[sh.id];else A.def.shows[sh.id]=t;draw()});b.dataset.t=t;ch.append(b)});
+  const draw=()=>ch.querySelectorAll('.chip').forEach(b=>{const on=A.def.shows[sh.id]===+b.dataset.t;b.setAttribute('aria-pressed',String(on));b.textContent=(on?'✓ ':'')+fmt(+b.dataset.t)});draw();c.append(ch);q.append(c)});
+ const n=el('div','note');n.append(el('b',null,'✦'),el('span',null,'These are the usual times for '+shortDay(date)+'. On the day, the app updates them from the park’s live times.'));q.append(n);
+ foot(s,'Next',()=>{step++;render()})}
+function rides(){const s=screen();const q=head(s,4);
+ q.append(el('h1',null,'Your must-do rides'),el('p','sub','Tap them in order of importance. Your first picks get the best times.'));
+ const list=el('div','rl');q.append(list);
+ const order=CAT.filter(r=>r.kind!=='walk').slice().sort((a,b)=>b.avg-a.avg);
+ function draw(){list.replaceChildren();order.forEach(r=>{const k=A.def.must.indexOf(r.id);const b=el('button','ropt');b.type='button';b.setAttribute('aria-pressed',String(k>=0));
+  const num=el('span','rnum',k>=0?String(k+1):'');const tx=el('span','rtx');tx.append(el('b',null,r.name));const m=el('span','rmeta',AREA[r.area]+(r.h?' · from '+(r.h/100).toFixed(2)+' m':''));tx.append(m,el('span','rwin',bestWindow(r)));
+  const g=groupTag(r);b.append(num,tx);if(g)b.append(el('span','tag'+(g==='Adults only'?' warn':''),g));
+  b.onclick=()=>{if(k>=0)A.def.must.splice(k,1);else A.def.must.push(r.id);draw()};list.append(b)})}
+ draw();
+ foot(s,'Next',()=>{step++;render()})}
+function times(){const s=screen();const q=head(s,5);q.append(el('h1',null,'Your times'),el('p','sub','Change any of these later, for each day.'));
+ const D=A.def;if(A.party.babies>0&&D.nap===false&&!D._napSet)D.nap=true;
+ const row=(title,opts,get,set)=>{const c=el('div','card');c.append(el('b',null,title));const ch=el('div','chips');opts.forEach(([v,l])=>{const b=btn('chip',l,()=>{set(v);ch.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});b.setAttribute('aria-pressed',String(get()===v));ch.append(b)});c.append(ch);q.append(c)};
+ row('When do you arrive?',[['emt','Extra Magic Time (Disney Hotel)'],['open','At opening'],[600,'10:00'],[660,'11:00']],()=>D.arrive,v=>D.arrive=v);
+ row('Lunch',[[690,'11:30'],[720,'12:00'],[750,'12:30'],[780,'13:00'],[825,'13:45'],[null,'No lunch break']],()=>D.lunch,v=>D.lunch=v);
+ row('Dinner',[[null,'Not in the park'],[1080,'18:00'],[1110,'18:30'],[1140,'19:00'],[1170,'19:30']],()=>D.dinner,v=>D.dinner=v);
+ row('A rest or nap break after lunch?',[[true,'Yes'],[false,'No']],()=>D.nap,v=>{D.nap=v;D._napSet=true});
+ row('When do you leave?',[['auto',D.shows.night!=null?'After the nighttime show':'At closing'],[1080,'18:00'],[1140,'19:00'],[1200,'20:00'],[1260,'21:00']],()=>D.leave,v=>D.leave=v);
+ row('Fill free time with short rides nearby?',[[true,'Yes, suggest rides'],[false,'No, leave it free']],()=>D.fill,v=>D.fill=v);
+ foot(s,'Build my day',()=>{step++;render()})}
+function building(){const days=A.days.map((p,i)=>({date:addDays(A.start,i),park:p}));
+ const t={v:3,start:A.start,days,party:A.party,def:A.def};
+ const old=trip;
+ /* new settings for each day: your answers, Automatic; shows and rides chosen for other parks stay */
+ const dlpIds=new Set(PARKS.dlp.cat.map(r=>r.id)),dlpShow=new Set(['parade','claus','sing','tree','night']);
+ const cfgs=days.map((d,i)=>{const st=ls.get(dayKey(i+1),null);const c=JSON.parse(JSON.stringify(A.def));c.mode='auto';
+  if(st&&st.cfg){if(d.park!=='dlp'){c.must=(st.cfg.must||[]).filter(id=>!dlpIds.has(id));c.shows=Object.assign(Object.fromEntries(Object.entries(st.cfg.shows||{}).filter(([k])=>!dlpShow.has(k)||k==='night')),A.def.shows.night!=null?{night:A.def.shows.night}:{})}c.fill=A.def.fill}
+  return c});
+ const existing=old&&days.some((d,i)=>hasPlan(ls.get(dayKey(i+1),null)));
+ const applyAll=()=>{if(!old)track('trip_created',{how:'build',days:days.length});trip=t;ls.set(KEY3,t);days.forEach((d,i)=>{const st=ls.get(dayKey(i+1),null);if(st){st.cfg=cfgs[i];ls.set(dayKey(i+1),st)}});animate()};
+ if(existing){trip=Object.assign({},t,{entry:old.entry});ls.set(KEY3,trip);INQ=false;
+  previewScreen(cfgs,applyAll,()=>{/* keep the plan, keep the new group and preferences */history.replaceState(null,'','./dayplan.html');VIEW='plan';openDay(pickDay())});return}
+ applyAll()}
+function animate(){
+ const s=screen(true);const c=el('div','center');const im=logoEl(150);
+ const h=el('h1',null,'Building your day…');h.style.color='#fff';c.append(im,h);
+ const items=['Shows locked in at their times','Must-do rides in their best windows','Meals and breaks where you want them',A.def.fill?'Short rides filling the gaps':'Free time kept free'];
+ const ch=el('div','checks');items.forEach(x=>{const d=el('div');d.append(el('b',null,'✓'),document.createTextNode('  '+x));ch.append(d)});c.append(ch);s.append(c);
+ const live=el('p','sr');live.setAttribute('role','status');c.append(live);
+ let k=0;const tick=()=>{if(k<items.length){ch.children[k].classList.add('on');live.textContent=items[k];k++;setTimeout(tick,380)}else setTimeout(()=>{history.replaceState(null,'','./dayplan.html');VIEW='plan';openDay(pickDay())},250)};setTimeout(tick,200)}
+
+/* ================= the day app ================= */
+let DAY=1,VIEW='plan';
+/* ---------- ride guidance (our view, not an official park rating) ---------- */
+const SCARE={peter:['gentle',['Darkness']],btm:['intense',['Sudden drops','High speed']],hyper:['intense',['Darkness','High speed','Loud noises','Special effects']],indy:['intense',['High speed','Sudden drops']],
+ phantom:['scary',['Darkness','Scary characters','Special effects']],pirates:['scary',['Darkness','Sudden drops','Loud noises']],smallworld:['gentle',[]],buzz:['gentle',['Darkness']],startours:['intense',['Special effects','Loud noises']],
+ autopia:['gentle',[]],orbitron:['gentle',[]],dumbo:['gentle',[]],teacups:['gentle',[]],pinocchio:['scary',['Darkness','Scary characters']],snowwhite:['scary',['Darkness','Scary characters']],casey:['gentle',[]],pays:['gentle',[]],carrousel:['gentle',[]],
+ alice:['gentle',[]],philhar:['gentle',['Loud noises','Special effects']],nautilus:['scary',['Darkness','Special effects']],riverboat:['gentle',[]],cabane:['gentle',[]],advisle:['gentle',['Darkness']],railroad:['gentle',[]],meetmickey:['gentle',[]],princesses:['gentle',[]],
+ frozen:['gentle',['Darkness']],ratatouille:['gentle',['Darkness','Special effects']],crush:['intense',['High speed','Sudden drops','Darkness']],spiderman:['gentle',['Loud noises','Special effects']],tot:['intense',['Sudden drops','Darkness','Scary characters','Special effects']],flightforce:['intense',['High speed','Darkness','Loud noises']],raiponce:['gentle',[]],toysoldiers:['scary',['Sudden drops']],rcracer:['intense',['High speed','Sudden drops']],slinky:['gentle',[]],cars4:['gentle',[]],carstrip:['scary',['Special effects','Loud noises']],tapis:['gentle',[]]};
+const SCARE_L={gentle:'Gentle',scary:'May be scary',intense:'Intense'};
+const scareOf=r=>SCARE[r.id]||['gentle',[]];
+/* Premier Access (checked Dec 2026 against published 2026 lists; Orbitron: Premier Access One only) */
+const PA_ONE_ONLY=new Set(['orbitron']);const hasPA=r=>r.f.has('pa')||PA_ONE_ONLY.has(r.id);
+const youngOK=r=>!r.h&&scareOf(r)[0]==='gentle';
+/* ---------- plans: automatic (engine) or manual (your order) ---------- */
+function pickDay(){const t=todayISO();const i=trip.days.findIndex(d=>d.date===t);if(i>=0)return i+1;const f=trip.days.findIndex(d=>d.date>t);return f>=0?f+1:1}
+const isManual=n=>stateOf(n).cfg.mode==='manual';
+function autoPlanOf(n){const d=trip.days[n-1];const st=stateOf(n);const today=d.date===todayISO();
+ if(today&&st.replanAt!=null&&st.replanDay===d.date){const p=build(n,{from:st.replanAt,at:st.replanArea||ENT,live:true});
+  const done=Object.keys(st.done).filter(id=>!p.items.some(i=>i.id===id)&&(byId[id]||id.startsWith('s-')||id.startsWith('m-')||id.startsWith('x-'))).map(id=>{const r=byId[id];return {id,kind:r?'ride':'you',t:st.done[id]===true?st.replanAt-1:st.done[id],d:0,name:r?r.name:(id.startsWith('s-')?'Show':'Done'),area:r?r.area:null,why:''}});
+  p.items=done.concat(p.items).sort((a,b)=>a.t-b.t);return p}
+ return build(n)}
+function manualPlanOf(n){const st=stateOf(n);const auto=build(n);const pool=new Map();
+ auto.items.forEach(i=>{if(i.kind==='free'||i.kind==='you'||i.sug)return;pool.set(i.id,Object.assign({},i))});
+ (auto.unplaced||[]).forEach(id=>{const r=byId[id];if(r&&!pool.has(id))pool.set(id,{id,kind:'ride',name:r.name,area:r.area,must:true,d:r.dur+2,wait:null,why:bestWindow(r)+'.',sw:switchNote(r,partyOf())})});
+ st.cfg.must.forEach(id=>{const r=byId[id];if(r&&!pool.has(id)&&!st.removed[id])pool.set(id,{id,kind:'ride',name:r.name,area:r.area,must:true,d:r.dur+2,wait:null,why:bestWindow(r)+'.',sw:switchNote(r,partyOf())})});
+ Object.keys(st.done).forEach(id=>{const r=byId[id];if(r&&!pool.has(id)&&!st.removed[id])pool.set(id,{id,kind:'ride',name:r.name,area:r.area,must:true,d:r.dur+2,wait:null,why:''})});
+ let order=(st.order||[]).filter(id=>pool.has(id));
+ [...pool.keys()].filter(id=>!order.includes(id)).forEach(id=>{const it=pool.get(id);
+  if(it.kind!=='ride'){const k=order.findIndex(o=>{const x=pool.get(o);return x.kind!=='ride'&&x.t>it.t});if(k<0)order.push(id);else order.splice(k,0,id)}else order.push(id)});
+ const ctx=auto.ctx;let t=auto.start,at='MS',wait=0;const items=order.map(id=>pool.get(id));
+ items.forEach(it=>{it.late=false;
+  if(it.kind==='show'){it.late=!st.done[it.id]&&t>it.t+5;t=Math.max(t,it.t)+it.d;at=it.area||at;return}
+  if(it.kind==='meal'||it.kind==='break'){if(!st.done[it.id])t=Math.max(t,it.t);it.est=t;t+=it.d;return}
+  const r=byId[it.id];if(!r)return;const wk=walkMin(at,r.area,ctx);const w=expWait(r,t+wk,ctx);it.wait=w;it.t=t+wk;it.est=true;if(!st.done[it.id]){t=t+wk+(w||0)+r.dur+2;wait+=w||0}at=r.area});
+ const rides=items.filter(i=>i.kind==='ride');
+ return {ctx,items,start:auto.start,end:Math.max(auto.end,t),unplaced:[],manual:true,stats:{must:rides.length,sug:0,wait}}}
+const planOf=n=>isManual(n)?manualPlanOf(n):autoPlanOf(n);
+const activities=pl=>pl.items.filter(i=>i.kind!=='free'&&i.kind!=='you');
+function pillFor(w,label){if(w===0)return el('span','pill nt','no queue');return el('span','pill '+(w==null?'nt':w<=15?'lo':w<=35?'md':'hi'),w==null?'no queue':(label||'')+w+' min')}
+function openDay(n){INQ=false;DAY=n;if(P.get('view'))VIEW=P.get('view');drawApp();refreshData()}
+async function refreshData(){const a=await loadSched();const b=trip.days[DAY-1]&&trip.days[DAY-1].date===todayISO()?await loadLive():false;if(a||b)drawApp()}
+setInterval(()=>{if(!document.hidden&&valid(trip)&&trip.days[DAY-1]&&trip.days[DAY-1].date===todayISO())loadLive().then(ok=>{if(ok)redraw()})},5*60000);
+const LABEL={show:['Show','ls'],meal:['Your time','ly'],break:['Your time','ly'],you:['Your time','ly'],free:['Free','lf']};
+const KIND={ride:'Ride',show:'Show',meal:'Meal',break:'Break',you:'Your time',free:'Free time'};
+function drawApp(){if(!valid(trip))return;if(DRAG)return;const d=trip.days[DAY-1];usePark(d.park);INQ=false;evScreen(VIEW==='queues'?'rides':VIEW==='today'?'plan':VIEW);document.body.classList.remove('dark');const y=window.scrollY;app.replaceChildren();const a=el('div','app');app.append(a);
+ const hd=el('div','hd');const r=el('div','hdr');const tx=el('div');tx.append(el('div','kick',longDate(d.date).toUpperCase()),el('div','hello',PARK[d.park]));
+ const g=btn('gear','⚙',tripSheet);g.setAttribute('aria-label','Your trip: dates, group, preferences');r.append(tx,g);hd.append(r);
+ const db=el('div','dayb');trip.days.forEach((x,i)=>{const b=btn(null,'Day '+(i+1)+' · '+(x.park==='dlp'?'Park':x.park==='daw'?'Adv. World':'Rest'),()=>{DAY=i+1;drawApp();refreshData()});b.setAttribute('aria-current',String(i+1===DAY));db.append(b)});hd.append(db);
+ if(d.date===todayISO()&&d.park==='dlp'){const lv=el('div','live'+(liveFresh()?' on':''));lv.append(el('i'),el('span',null,liveFresh()?'Live queues and show times · updated '+fmt(parisMin(new Date(LIVE.at))):'Live data unavailable · using usual times'));hd.append(lv)}
+ a.append(hd);const w=el('div','wrap');a.append(w);reminderBanner(w);
+ if(d.park==='rest'){w.append(el('div','empty','Rest day. Nothing planned.'));return}
+ const pl=planOf(DAY);
+ if(VIEW!=='shows')dropBanner(w,pl);
+ const tabs=el('nav','tabs');const tw=el('div');tw.setAttribute('role','tablist');tabs.append(tw);const T=[['plan','My day','<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'],['rides','Rides','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],['shows','Shows','<path d="M4 20h16M6 20V9l6-5 6 5v11M10 20v-5h4v5"/>']];
+ if(VIEW==='queues')VIEW='rides';if(VIEW==='today')VIEW='plan';
+ T.forEach(([k,l,svg])=>{const b=btn(null,'',()=>{VIEW=k;drawApp();window.scrollTo(0,0)});b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+svg+'</svg>';b.append(el('span',null,l));b.setAttribute('aria-selected',String(VIEW===k));b.setAttribute('role','tab');tw.append(b)});a.append(tabs);
+ if(VIEW==='plan')planView(w,pl);else if(VIEW==='shows')showsView(w,pl);else if(VIEW==='rides')ridesView(w,pl);else todayView(w,pl);
+ if(drawApp.keep){window.scrollTo(0,y);drawApp.keep=false}}
+const redraw=()=>{drawApp.keep=true;drawApp()};
+function toast(msg,undo){const old=document.querySelector('.toast');if(old)old.remove();const t=el('div','toast');t.setAttribute('role','status');t.append(el('span',null,msg));if(undo)t.append(btn('lnkb','Undo',()=>{t.remove();undo()}));document.body.append(t);setTimeout(()=>t.remove(),undo?6000:3000)}
+/* ---------- progress ---------- */
+function progressEl(pl,st){const acts=activities(pl);const n=acts.filter(i=>st.done[i.id]).length;const pct=acts.length?Math.round(n/acts.length*100):0;
+ const p=el('div','prog2');const t=el('div','progt');t.append(el('b',null,n+' of '+acts.length+' activities completed'),el('span',null,pct+'%'));const bar=el('div','bar');bar.setAttribute('role','progressbar');bar.setAttribute('aria-valuemin','0');bar.setAttribute('aria-valuemax','100');bar.setAttribute('aria-valuenow',String(pct));bar.setAttribute('aria-label','Day progress');const f=el('i');f.style.width=pct+'%';bar.append(f);p.append(t,bar);return p}
+/* ---------- done marks ---------- */
+function setDone(id,v){track(v?'tick':'untick',{kind:String(id).startsWith('s-')?'show':'ride'});const st=stateOf(DAY);const was=!!st.done[id];if(v)st.done[id]=nowMin();else delete st.done[id];save(DAY,st);redraw();
+ if(v&&!was){const nm=(byId[id]&&byId[id].name)||(id.startsWith('s-')?'Show':'Activity');toast(nm+' done',()=>{const s=stateOf(DAY);delete s.done[id];save(DAY,s);redraw()})}}
+function checkBtn(i,st){const done=!!st.done[i.id];const word=i.kind==='show'?'watched':i.kind==='ride'&&byId[i.id]&&byId[i.id].kind==='meet'?'met':'done';
+ const b=btn('ck2'+(done?' on':''),'');b.setAttribute('role','checkbox');b.setAttribute('aria-checked',String(done));b.setAttribute('aria-label','Mark '+i.name+' as '+word);b.onclick=e=>{e.stopPropagation();setDone(i.id,!done)};return b}
+/* ---------- rows ---------- */
+function labelFor(i){if(i.kind==='ride')return i.pinned?['📌 Moved','lp']:i.must?['Must-do','lm']:['Suggested','lg'];return LABEL[i.kind]||['','lf']}
+function row(i,st,opt){opt=opt||{};const done=!!st.done[i.id];const r=el('div','it k-'+i.kind+(done?' done':'')+(i.late?' late':''));r.dataset.id=i.id;
+ if(opt.drag&&i.kind!=='free'&&i.kind!=='you'){r.classList.add('dr');const g=el('span','grip');g.setAttribute('aria-hidden','true');g.innerHTML='<svg viewBox="0 0 12 20" width="12" height="20"><g fill="currentColor"><circle cx="3" cy="4" r="1.6"/><circle cx="9" cy="4" r="1.6"/><circle cx="3" cy="10" r="1.6"/><circle cx="9" cy="10" r="1.6"/><circle cx="3" cy="16" r="1.6"/><circle cx="9" cy="16" r="1.6"/></g></svg>';r.append(g)}else if(opt.drag)r.append(el('span','gsp'))
+ const tm=i.kind==='show'?fmt(i.show):i.kind==='ride'&&(i.est||opt.approx)?'~'+fmtU(i.t):fmtU(i.t);r.append(el('span','tm',tm));if(opt.drag)r.append(el('span','tdot'));
+ const bd=btn('bd');const top=el('span','nmrow');top.append(el('span','nm',i.name));const L=labelFor(i);if(L[0])top.append(el('span','lb '+L[1],L[0]));bd.append(top);
+ const m=el('span','meta');if(i.area)m.append(el('span',null,AREA[i.area]));
+ if(i.kind==='ride'&&!done){m.append(pillFor(i.wait,'~'));if(i.sw)m.append(el('span','tag','Rider Switch'))}
+ if(i.kind==='show')m.append(el('span',null,'be there '+fmtD(i.t)));if(i.kind==='free')m.append(el('span',null,'until '+fmtU(i.t+i.d)));
+ bd.append(m);if(i.late)bd.append(el('span','warnline','⚠ You may miss this show: what comes before it runs past '+fmt(i.t)+'. Move it up or remove something.'));
+ else if(!done&&i.why&&i.kind!=='free'&&!opt.compact&&!opt.drag)bd.append(el('span','ws',i.why));
+ bd.setAttribute('aria-label',i.name+(done?', done':'')+'. Open details');bd.onclick=()=>sheetFor(i);r.append(bd);
+ if(i.kind!=='free'&&i.kind!=='you')r.append(checkBtn(i,st));return r}
+/* ---------- drag and drop (touch and mouse), with auto-scroll ---------- */
+let DRAG=null;
+function enableDrag(list,onDrop){
+ list.addEventListener('pointerdown',e=>{const g=e.target.closest('.grip');if(!g)return;const rowEl=g.closest('.it');if(!rowEl)return;e.preventDefault();
+  const rows=[...list.querySelectorAll('.it.dr')];const from=rows.indexOf(rowEl);const rects=rows.map(x=>{const b=x.getBoundingClientRect();return {top:b.top+window.scrollY,h:b.height}});
+  try{g.setPointerCapture(e.pointerId)}catch(_){}rowEl.classList.add('dragging');document.body.classList.add('noselect');if(navigator.vibrate)try{navigator.vibrate(8)}catch(_){}
+  DRAG={rowEl,rows,rects,from,to:from,y0:e.clientY,s0:window.scrollY,y:e.clientY,g,pid:e.pointerId,raf:0};
+  const tick=()=>{if(!DRAG)return;const y=DRAG.y,H=window.innerHeight;let v=0;if(y<110)v=-Math.ceil((110-y)/8);else if(y>H-130)v=Math.ceil((y-(H-130))/8);if(v)window.scrollBy(0,v);paint();DRAG.raf=requestAnimationFrame(tick)};DRAG.raf=requestAnimationFrame(tick)});
+ function paint(){const D=DRAG;const dy=(D.y-D.y0)+(window.scrollY-D.s0);D.rowEl.style.transform='translateY('+dy+'px)';const c=D.rects[D.from].top+dy+D.rects[D.from].h/2;
+  let to=D.from;for(let k=0;k<D.rects.length;k++){const mid=D.rects[k].top+D.rects[k].h/2;if(k<D.from&&c<mid){to=k;break}if(k>D.from&&c>mid)to=k}
+  D.to=to;const h=D.rects[D.from].h;D.rows.forEach((x,k)=>{if(k===D.from)return;let s=0;if(D.from<to&&k>D.from&&k<=to)s=-h;if(D.from>to&&k<D.from&&k>=to)s=h;x.style.transform=s?'translateY('+s+'px)':''})}
+ list.addEventListener('pointermove',e=>{if(!DRAG||e.pointerId!==DRAG.pid)return;e.preventDefault();DRAG.y=e.clientY},{passive:false});
+ const end=e=>{if(!DRAG||(e&&e.pointerId!==DRAG.pid))return;const D=DRAG;cancelAnimationFrame(D.raf);D.rows.forEach(x=>{x.style.transform=''});D.rowEl.classList.remove('dragging');document.body.classList.remove('noselect');DRAG=null;if(D.to!==D.from)onDrop(D.from,D.to,D.rows)};
+ list.addEventListener('pointerup',end);list.addEventListener('pointercancel',end)}
+function moveInOrder(pl,from,to){const ids=activities(pl).map(i=>i.id);const all=pl.items.filter(i=>i.kind!=='free'&&i.kind!=='you').map(i=>i.id);const a=all.slice();const [x]=a.splice(from,1);a.splice(to,0,x);return a}
+function applyOrder(newIds,pl){track('drag');const st=stateOf(DAY);const was=JSON.parse(JSON.stringify(st));
+ const doIt=()=>{const s=stateOf(DAY);pl.items.forEach(i=>{if(i.kind==='ride'&&i.sug&&!s.cfg.must.includes(i.id))s.cfg.must.push(i.id)});s.order=newIds;s.cfg.mode='manual';save(DAY,s);redraw();toast('Order saved',()=>{save(DAY,was);redraw()})};
+ if(!isManual(DAY)){sheet('Use your own order?',(sh,close)=>{sh.append(el('p',null,'Your day is planned automatically right now. Moving things switches it to Manual: it keeps your order and won’t rearrange anything without asking. You can switch back to Automatic at any time.'));
+  const ac=el('div','acts');ac.append(btn('pri','Keep my order',()=>{close();doIt()}),btn(null,'Cancel',()=>{close();redraw()}));sh.append(ac)});return}
+ doIt()}
+/* ---------- My day ---------- */
+function modeSwitch(){const man=isManual(DAY);const s=el('div','seg');s.setAttribute('role','radiogroup');s.setAttribute('aria-label','Planning mode');
+ const mk=(label,sub,v)=>{const b=btn(null,'');b.setAttribute('role','radio');b.setAttribute('aria-checked',String(man===v));b.append(el('b',null,label),el('span',null,sub));b.onclick=()=>{if(man===v)return;if(v)toManual();else toAuto()};return b};
+ s.append(mk('Automatic','by queues and shows',false),mk('Manual','your own order',true));return s}
+let SHOWDONE=false;
+function modeLine(){const man=isManual(DAY);const m=el('div','mline');const t=el('span');t.append(el('b',null,man?'Manual':'Automatic'),document.createTextNode(man?' · your own order':' · by queues and shows'));m.append(t,btn(null,'Change',changeSheet));return m}
+function changeSheet(){const man=isManual(DAY);sheet('How this day is planned',(sh,close)=>{const seg=modeSwitch();seg.querySelectorAll('button').forEach((b,k)=>{const f=b.onclick;b.onclick=()=>{if((k===1)===man)return;close();f()}});sh.append(seg);
+ const box=el('div','opts');const o=(t,x,fn)=>{const b=btn('optb','');b.append(el('b',null,t),el('span',null,x));b.onclick=()=>{close();fn()};box.append(b)};
+ if(!man)o('Order of my must-dos','Who gets the best time first',orderSheet);o('Day settings','Arrival, leaving, breaks, suggestions',settingsSheet);sh.append(box)})}
+function toManual(){track('mode',{to:'manual'});const pl=planOf(DAY);const s=stateOf(DAY);pl.items.forEach(i=>{if(i.kind==='ride'&&i.sug&&!s.cfg.must.includes(i.id))s.cfg.must.push(i.id)});s.order=pl.items.filter(i=>i.kind!=='free'&&i.kind!=='you').map(i=>i.id).concat(pl.unplaced||[]);s.cfg.mode='manual';save(DAY,s);redraw();toast('Manual: your day keeps this order')}
+function toAuto(){const st=stateOf(DAY);const pl=planOf(DAY);const acts=pl.items.filter(i=>i.kind!=='free'&&i.kind!=='you');const nd=acts.filter(i=>st.done[i.id]).length;
+ if(!acts.length){track('mode',{to:'auto',pick:'empty'});mutate(s=>{s.cfg.mode='auto';s.cfg.fill=true});toast('Automatic: we fill your day with rides');return}
+ let pick='keep';sheet('Plan my day automatically?',(sh,close)=>{sh.append(el('p',null,'You have '+acts.length+' activit'+(acts.length===1?'y':'ies')+(nd?' and '+nd+' ticked off':'')+'. How should we use them?'));
+  const box=el('div','opts');const opts=[['keep','Keep my activities, fill the gaps','Your rides and shows stay in. We add rides where queues are short.'],['replan','Re-plan my activities','We reorder them by queues and shows. Nothing is added or deleted.'],['fresh','Start a fresh plan','Replaces your current plan. You see it before anything changes. Ticks stay.']];
+  const draw=()=>box.querySelectorAll('.optc').forEach(b=>b.classList.toggle('on',b.dataset.k===pick));
+  opts.forEach(([k,t,d])=>{const b=btn('optc','');b.dataset.k=k;b.setAttribute('role','radio');b.append(el('span','rd'),(()=>{const x=el('span');x.append(el('b',null,t),el('span',null,d));return x})());b.onclick=()=>{pick=k;draw();box.querySelectorAll('.optc').forEach(z=>z.setAttribute('aria-checked',String(z.dataset.k===pick)))};box.append(b)});sh.append(box);draw();
+  const ac=el('div','acts');ac.append(btn(null,'Cancel',close),btn('pri','Plan my day',()=>{close();track('mode',{to:'auto',pick});
+   if(pick==='keep')mutate(s=>{s.cfg.mode='auto';s.cfg.fill=true});
+   else if(pick==='replan')mutate(s=>{s.cfg.mode='auto';s.cfg.fill=false});
+   else{const n=DAY;const c=Object.assign(JSON.parse(JSON.stringify(trip.def)),{mode:'auto',fill:true});const cfgs=trip.days.map((d,i)=>i+1===n?c:stateOf(i+1).cfg);usePark(trip.days[n-1].park);
+    previewScreen(cfgs,()=>{const s=ls.get(dayKey(n),null)||{};s.cfg=c;s.pins={};s.removed={};s.order=[];ls.set(dayKey(n),s);VIEW='plan';openDay(n)},()=>{VIEW='plan';openDay(n)},n)}
+   if(pick!=='fresh')toast('Automatic: your activities are kept')}));sh.append(ac)})}
+function planView(w,pl){const st=stateOf(DAY);const man=!!pl.manual;
+ const d=trip.days[DAY-1];const onDay=d.date===todayISO();w.append(modeLine());if(onDay)w.append(progressEl(pl,st));const now=nowMin();const cur=onDay&&pl.items.length?todayView(w,pl,true):null;
+ if(!onDay&&pl.items.length){const sm=el('div','dsum2');[[String(activities(pl).length),'activities'],[fmtD(pl.start),'start'],[fmtU(pl.end),'end'],['≈ '+(pl.stats.wait>=60?Math.floor(pl.stats.wait/60)+'h '+String(pl.stats.wait%60).padStart(2,'0'):pl.stats.wait+' min'),'in queues']].forEach(([a,b])=>{const c=el('div');c.append(el('b',null,a),el('span',null,b));sm.append(c)});w.append(sm)}
+ if(onDay||man)w.append(el('div','why',(man?'Your own order. Times for rides are estimates; shows and meals keep their times. ':'')+pl.stats.must+' ride'+(pl.stats.must===1?'':'s')+(pl.stats.sug?' and '+pl.stats.sug+' suggested':'')+' · about '+pl.stats.wait+' min of queueing · '+fmtD(pl.start)+'–'+fmtU(pl.end)));
+ if(pl.unplaced.length){const b=el('div','warnb');b.append(el('b',null,pl.unplaced.length===1?'1 must-do doesn’t fit':pl.unplaced.length+' must-dos don’t fit'));
+  pl.unplaced.forEach(id=>{const q=el('div','qrow');const n=el('span','n',byId[id].name);n.append(el('span','a',bestWindow(byId[id])));q.append(n,btn('lnkb','Pin a time',()=>pinSheet(byId[id])));b.append(q)});
+  b.append(el('div','ws','Your day is full around your shows and meals. Pin it to a time, leave later, or drop something.'));w.append(b)}
+ const late=pl.items.filter(i=>i.late);if(late.length){const b=el('div','warnb');b.append(el('b',null,'⚠ Show time clash'),el('div','ws',late.map(i=>i.name+' at '+fmt(i.show)).join(', ')+': the activities before it run late. Drag it higher or remove something.'));w.append(b)}
+ if(pl.items.length&&!ls.get('mdp3-tips',0)){const tp=el('div','tips');tp.append(el('b',null,'Three quick tips'));
+  [['⋮⋮','Drag the handle to change the order.'],['○','Tick the circle when you’ve done it.'],['ⓘ','Tap an activity for details, times and more.']].filter(x=>onDay||x[1][0]!=='T'||x[0]==='ⓘ').forEach(([k,t])=>{const r=el('div','tip');r.append(el('span','tk',k),el('span',null,t));tp.append(r)});
+  tp.append(btn('lnkb','Got it',()=>{ls.set('mdp3-tips',1);redraw()}));w.append(tp)}
+ if(onDay&&pl.items.length)w.append(el('div','secl','YOUR DAY'));
+ const shown=pl.items.filter(i=>i.kind!=='you');
+ if(!shown.length){const e=el('div','empt');e.append(el('b',null,'Your plan is empty'),el('span',null,man?'Add the rides, shows and breaks you want, in any order. Drag them into place later. Nothing moves unless you move it.':'Add rides and shows, or turn on suggestions in Day settings.'));
+  const g=el('div','addgrid');g.append(btn('pri','+ Add rides',()=>{VIEW='rides';drawApp();window.scrollTo(0,0)}),btn(null,'+ Add shows',()=>{VIEW='shows';drawApp();window.scrollTo(0,0)}),btn(null,'+ Add a meal',addMealSheet),btn(null,'+ Add a break',addBreakSheet));e.append(g);w.append(e);
+  if(man){const b=el('div','better');b.append(el('b',null,'Prefer a ready-made plan?'),el('span','why','Switch to Automatic any time. We keep everything you add.'));const rw=el('div','row');rw.append(btn(null,'Plan it for me',toAuto));b.append(rw);w.append(b)}}
+ const l=el('div','list tl'+(onDay?'':' pre'));
+ /* on the day, finished activities fold into one line (and the arrival once you're in) */
+ const fold=onDay?pl.items.filter(i=>st.done[i.id]||(i.kind==='you'&&now>=i.t+i.d)||(i.kind==='free'&&now>=i.t+i.d)):[];const nDone=fold.filter(i=>st.done[i.id]).length;
+ if(fold.length&&nDone){const sm=btn('dsum','');sm.append(document.createTextNode('✓ '+nDone+' done'+(fold.length?' · from '+fmtD(fold[0].t):'')),el('i',null,SHOWDONE?'Hide ‹':'Show ›'));sm.setAttribute('aria-expanded',String(SHOWDONE));sm.onclick=()=>{SHOWDONE=!SHOWDONE;redraw()};l.append(sm)}
+ const hide=new Set(nDone&&!SHOWDONE?fold.map(i=>i.id):[]);
+ const inNow=onDay&&now>=pl.start-60&&now<pl.end;let nowPut=!inNow;
+ pl.items.forEach(i=>{if(hide.has(i.id))return;if(!nowPut&&!st.done[i.id]&&(i.kind==='show'?i.show:i.t)>now){const nl=el('div','nowl');nl.append(el('span',null,'NOW '+fmt(now)));l.append(nl);nowPut=true}const r=row(i,st,{drag:true});if(cur&&i.id===cur.id)r.classList.add('cur');l.append(r)});if(shown.length)w.append(l);
+ enableDrag(l,(from,to,rows)=>{const all=activities(pl).map(i=>i.id);applyOrder(moveInOrder(pl,all.indexOf(rows[from].dataset.id),all.indexOf(rows[to].dataset.id)),pl)});
+ const add=el('div','addrow');add.append(btn('addb','+ Ride',()=>{VIEW='rides';drawApp();window.scrollTo(0,0)}),btn('addb','+ Show',()=>{VIEW='shows';drawApp();window.scrollTo(0,0)}),btn('addb','+ Break',addBreakSheet));w.append(add);
+ const sec=el('div','addrow');if(!man)sec.append(btn('lnkb','Order of my must-dos',orderSheet));sec.append(btn('lnkb','Day settings',settingsSheet));w.append(sec);
+ installCard(w);
+ if(USER){const acc=el('div','acct');acc.append(el('span',null,'Signed in as '+USER.email),btn('lnkb','Sign out',signOut));w.append(acc)}
+ else if(sb){const acc=el('div','acct');acc.append(el('span',null,'Saved on this phone only'),btn('lnkb','Sign in to save it',()=>{location.href=location.pathname+'?signin=1'}));w.append(acc)}
+ {const bt=el('div','beta');bt.append(el('span','bp','BETA'),el('span',null,'Free trial version. Tell us what you think.'),btn('lnkb','Send feedback',feedbackSheet));w.append(bt)}
+ w.append(el('div','foot2','Usual queue for each hour from '+QYR+' data; live queues and show times on the day. Park hours '+fmt(pl.ctx.o)+'–'+fmt(pl.ctx.c)+(pl.ctx.src==='official'?'':' (usual hours)')+'. '+NOTICE))}
+/* ---------- sheets ---------- */
+function sheet(title,build){const wr=el('div','shw');const sh=el('div','sh');sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');sh.setAttribute('aria-label',title);
+ const close=()=>{wr.remove();document.removeEventListener('keydown',esc)};const esc=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',esc);wr.onclick=e=>{if(e.target===wr)close()};
+ sh.append(el('div','grab'),el('h3',null,title));build(sh,close);const x=btn('closeb','Close',close);sh.append(x);wr.append(sh);document.body.append(wr);const f=sh.querySelector('button,input');if(f)f.focus();return close}
+function mutate(fn){const st=stateOf(DAY);fn(st);save(DAY,st);redraw()}
+function timeInput(v){const i=el('input','tin');i.type='time';i.step=300;i.value=fmt(v);return i}
+const parseT=v=>{const p=String(v).split(':');return (+p[0])*60+(+p[1]||0)};
+function moveOne(i,dir){const pl=planOf(DAY);const all=pl.items.filter(x=>x.kind!=='free'&&x.kind!=='you');const k=all.findIndex(x=>x.id===i.id);const to=k+dir;if(k<0||to<0||to>=all.length)return;applyOrder(moveInOrder(pl,k,to),pl)}
+function arrows(sh,i,close){const ac=el('div','acts');ac.append(btn(null,'↑ Move up',()=>{close();moveOne(i,-1)}),btn(null,'↓ Move down',()=>{close();moveOne(i,1)}));sh.append(ac)}
+function sheetFor(i){const st=stateOf(DAY);const done=!!st.done[i.id];const man=isManual(DAY);
+ if(i.kind==='ride'){const r=byId[i.rid||i.id];if(!r)return;sheet(r.name,(sh,close)=>{const m=el('div','meta');m.append(el('span',null,(i.est?'~':'')+fmtU(i.t)+' · '+AREA[r.area]),pillFor(i.wait,'~'));if(r.h)m.append(el('span','tag','Min height '+(r.h/100).toFixed(2)+' m'));if(hasPA(r))m.append(el('span','tag pa','Premier Access'));sh.append(m);
+  if(i.why)sh.append(el('p',null,i.why));if(i.sw)sh.append(el('p',null,i.sw));sh.append(el('p','muted',bestWindow(r)+'.'));
+  const ac=el('div','acts');ac.append(btn('pri',done?'Mark as not done':'✓ Done',()=>{close();setDone(i.id,!done)}));sh.append(ac);
+  if(trip.days[DAY-1].date===todayISO()&&!done){const box=el('div','opts');const o=(t,s2,fn)=>{const b=btn('optb','');b.append(el('b',null,t),el('span',null,s2));b.onclick=()=>{close();fn()};box.append(b)};
+   const nx=nextOther(i);o('⚡ Do next',nx?'Right after '+nx.name:'Make it your next stop',()=>doNext(i));
+   o('⏱ Later',man?'Move it one step later':'Move it about an hour later',()=>{if(man){undoable(()=>moveOne(i,1),'later')}else undoable(()=>mutate(s=>{s.pins[i.id]=Math.max(nowMin(),i.t)+60}),'later')});
+   if(!man)o('↕ Move to a time…','Pick when you want it',()=>timeSheet(i));sh.append(box)}
+  else arrows(sh,i,close);
+  if(!man&&!(trip.days[DAY-1].date===todayISO()&&!done)){const pin=el('div','pinrow');const ti=timeInput(i.t);pin.append(el('span',null,'Pin at'),ti,btn('lnkb','Save',()=>{close();mutate(s=>{s.pins[i.id]=parseT(ti.value)})}));sh.append(pin);
+  }
+  if(!man){if(i.pinned)sh.append(btn('lnkb','Unpin: let the app choose the time',()=>{close();mutate(s=>{delete s.pins[i.id]})}));
+   if(i.sug)sh.append(btn('lnkb','Make it a must-do',()=>{close();mutate(s=>{s.cfg.must.push(i.id)})}))}
+  sh.append(btn('rm',i.must?'Remove from my day':'Not interested',()=>{close();undoable(()=>mutate(s=>{s.cfg.must=s.cfg.must.filter(x=>x!==i.id);delete s.pins[i.id];s.removed[i.id]=true;if(s.order)s.order=s.order.filter(x=>x!==i.id)}),'remove',i.name+' removed')}))});return}
+function undoable(fn,how,msg){const was=JSON.parse(JSON.stringify(stateOf(DAY)));track('move',{how});fn();toast(msg||'Moved. Times updated.',()=>{save(DAY,was);redraw()})}
+function nextOther(i){const pl=planOf(DAY);const st=stateOf(DAY);const now=nowMin();return pl.items.find(x=>x.id!==i.id&&!st.done[x.id]&&x.kind!=='free'&&x.kind!=='you'&&x.t+x.d>now)||null}
+function doNext(i){const nx=nextOther(i);const pl=planOf(DAY);
+ if(isManual(DAY)){const ids=pl.items.filter(x=>x.kind!=='free'&&x.kind!=='you').map(x=>x.id).filter(x=>x!==i.id);ids.splice(nx?ids.indexOf(nx.id)+1:0,0,i.id);undoable(()=>mutate(s=>{s.order=ids}),'next')}
+ else undoable(()=>mutate(s=>{s.pins[i.id]=nx?Math.max(nowMin(),nx.t+nx.d):nowMin()}),'next')}
+function timeSheet(i){sheet('Move '+i.name,(sh,close)=>{sh.append(el('p','muted','Pick a time. The rest of your day moves around it.'));const pin=el('div','pinrow');const ti=timeInput(i.t);pin.append(el('span',null,'At'),ti,btn('lnkb','Save',()=>{close();const v=parseT(ti.value);undoable(()=>mutate(s=>{s.pins[i.id]=v}),'time')}));sh.append(pin)})}
+ if(i.kind==='show'){const sh0=showById(trip.days[DAY-1].date,i.showId);sheet(i.name,(sh,close)=>{sh.append(el('p',null,i.why));sh.append(el('b',null,'Show time'+(sh0&&sh0.src==='live'?' (today’s confirmed times)':' (usual times)')));const ch=el('div','chips');
+  (sh0?sh0.times:[i.show]).forEach(t=>{const b=btn('chip',fmt(t),()=>{close();mutate(s=>{s.cfg.shows[i.showId]=t})});b.setAttribute('aria-pressed',String(t===i.show));ch.append(b)});sh.append(ch);
+  remindRow(sh,i.showId);
+  const ac=el('div','acts');ac.append(btn('pri',done?'Mark as not watched':'✓ Watched',()=>{close();setDone(i.id,!done)}));sh.append(ac);arrows(sh,i,close);
+  sh.append(btn('rm','Remove this show',()=>{close();mutate(s=>{delete s.cfg.shows[i.showId]})}))});return}
+ if(i.kind==='meal'||i.kind==='break'){sheet(i.name,(sh,close)=>{sh.append(el('p',null,i.why));const pin=el('div','pinrow');const ti=timeInput(i.t);pin.append(el('span',null,'Time'),ti,btn('lnkb','Save',()=>{close();const v=parseT(ti.value);mutate(s=>{if(i.id==='m-lunch')s.cfg.lunch=v;else if(i.id==='m-dinner')s.cfg.dinner=v;else if(i.id==='m-nap'){s.cfg.lunch=s.cfg.lunch!=null?v-50:s.cfg.lunch}else{const x=s.extra.find(e=>e.id===i.id);if(x)x.t=v}})}));sh.append(pin);
+  const ac=el('div','acts');ac.append(btn('pri',done?'Mark as not done':'✓ Done',()=>{close();setDone(i.id,!done)}));sh.append(ac);arrows(sh,i,close);
+  sh.append(btn('rm','Remove',()=>{close();mutate(s=>{if(i.id==='m-lunch')s.cfg.lunch=null;else if(i.id==='m-dinner')s.cfg.dinner=null;else if(i.id==='m-nap')s.cfg.nap=false;else s.extra=s.extra.filter(e=>e.id!==i.id)})}))});return}
+ if(i.kind==='free'){sheet('Free time',(sh,close)=>{sh.append(el('p',null,i.why));sh.append(btn('lnkb','Add a ride',()=>{close();VIEW='rides';drawApp()}))});return}
+ sheet(i.name,(sh,close)=>{sh.append(el('p',null,i.why));sh.append(btn('lnkb','Change arrival time',()=>{close();settingsSheet()}))})}
+function pinSheet(r){sheet('Pin '+r.name,(sh,close)=>{sh.append(el('p','muted',bestWindow(r)+'.'));const pin=el('div','pinrow');const ti=timeInput(r.avg>=30?570:1170);pin.append(el('span',null,'At'),ti,btn('lnkb','Save',()=>{close();mutate(s=>{s.pins[r.id]=parseT(ti.value)})}));sh.append(pin)})}
+/* add a ride: next, end, a chosen spot, or the best time (Automatic) */
+function addRideTo(r,where,afterId){track('add_ride',{how:where,id:r.id});const pl=planOf(DAY);const man=isManual(DAY);const st=stateOf(DAY);const now=nowMin();const today=trip.days[DAY-1].date===todayISO();
+ const open=pl.items.filter(i=>!st.done[i.id]&&i.kind!=='free'&&i.kind!=='you');
+ mutate(s=>{delete s.removed[r.id];if(!s.cfg.must.includes(r.id))s.cfg.must.push(r.id);
+  if(man){const ids=pl.items.filter(i=>i.kind!=='free'&&i.kind!=='you').map(i=>i.id).filter(x=>x!==r.id);let k=ids.length;
+   if(where==='next'){const f=open[0];k=f?ids.indexOf(f.id):ids.length}else if(where==='after'){k=ids.indexOf(afterId)+1}ids.splice(k,0,r.id);s.order=ids}
+  else{if(where==='next'){const f=open[0];s.pins[r.id]=today?Math.max(now,f?Math.min(f.t,now+5):now):(f?f.t:pl.start)}else if(where==='end'){const last=open.at(-1);s.pins[r.id]=last?last.t+last.d:pl.end-30}else if(where==='after'){const x=pl.items.find(i=>i.id===afterId);s.pins[r.id]=x?x.t+x.d:pl.start}else delete s.pins[r.id]}});
+ toast(r.name+' added to my day')}
+function addRideSheet(r){const man=isManual(DAY);sheet('Add '+r.name,(sh,close)=>{sh.append(el('p','muted',bestWindow(r)+'.'));const box=el('div','opts');
+ const o=(t,s,fn)=>{const b=btn('optb','');b.append(el('b',null,t),el('span',null,s));b.onclick=()=>{close();fn()};box.append(b)};
+ if(!man)o('Best time (Automatic)','The app picks the time with the shortest queue',()=>addRideTo(r,'best'));
+ o('Next','Do it right after what you are doing now',()=>addRideTo(r,'next'));o('End of my day','Add it at the end',()=>addRideTo(r,'end'));
+ o('Choose a spot…','Put it after an activity you pick',()=>spotSheet(r));sh.append(box)})}
+function spotSheet(r){const pl=planOf(DAY);const st=stateOf(DAY);sheet('Add '+r.name+' after…',(sh,close)=>{const l=el('div','list');pl.items.filter(i=>i.kind!=='free'&&i.kind!=='you'&&!st.done[i.id]).forEach(i=>{const b=btn('qrow pick','');b.append(el('span','tm',i.kind==='show'?fmt(i.show):(i.est?'~':'')+fmtU(i.t)),el('span','n',i.name));b.onclick=()=>{close();addRideTo(r,'after',i.id)};l.append(b)});sh.append(l)})}
+function addMealSheet(){sheet('Add a meal',(sh,close)=>{let k='lunch';const ch=el('div','chips');[['lunch','Lunch'],['dinner','Dinner']].forEach(([v,t],j)=>{const b=btn('chip',t,()=>{k=v;ti.value=v==='lunch'?'12:30':'18:30';ch.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});b.setAttribute('aria-pressed',String(j===0));ch.append(b)});sh.append(ch);
+  const pin=el('div','pinrow');const ti=timeInput(750);pin.append(el('span',null,'At'),ti,btn('lnkb','Add',()=>{close();mutate(s=>{s.cfg[k]=parseT(ti.value)})}));sh.append(pin)})}
+function addBreakSheet(){sheet('Add a break',(sh,close)=>{let name='Snack break',dur=20;const ch=el('div','chips');[['Snack break',20],['Rest',45],['Shopping',30],['Photos at the castle',20]].forEach(([n,dd],k)=>{const b=btn('chip',n,()=>{name=n;dur=dd;ch.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});b.setAttribute('aria-pressed',String(k===0));ch.append(b)});sh.append(ch);
+  const pin=el('div','pinrow');const ti=timeInput(900);pin.append(el('span',null,'At'),ti,btn('lnkb','Add',()=>{close();mutate(s=>{s.extra.push({id:'x-'+Date.now(),name,t:parseT(ti.value),d:dur})})}));sh.append(pin)})}
+function orderSheet(){sheet('Order of my must-dos',(sh,close)=>{sh.append(el('p','muted','Higher on the list gets the better time when two rides want the same window.'));const l=el('div','list');sh.append(l);
+  const draw=()=>{const st=stateOf(DAY);l.replaceChildren();st.cfg.must.forEach((id,k)=>{if(!byId[id])return;const q=el('div','qrow');q.append(el('span','rnum on',String(k+1)));q.append(el('span','n',byId[id].name));
+   const up=btn('mv','↑',()=>{const s=stateOf(DAY);const a=s.cfg.must;if(k>0){[a[k-1],a[k]]=[a[k],a[k-1]];save(DAY,s);draw();redraw()}});up.setAttribute('aria-label','Move '+byId[id].name+' up');
+   const dn=btn('mv','↓',()=>{const s=stateOf(DAY);const a=s.cfg.must;if(k<a.length-1){[a[k+1],a[k]]=[a[k],a[k+1]];save(DAY,s);draw();redraw()}});dn.setAttribute('aria-label','Move '+byId[id].name+' down');q.append(up,dn);l.append(q)});
+   if(!st.cfg.must.length)l.append(el('div','empty','No must-dos yet. Add rides from the Rides tab.'))};draw()})}
+function settingsSheet(){const st=stateOf(DAY);const D=st.cfg;sheet('Day settings',(sh,close)=>{
+ const row=(title,opts,get,set)=>{sh.append(el('b',null,title));const ch=el('div','chips');opts.forEach(([v,l])=>{const b=btn('chip',l,()=>{mutate(s=>set(s.cfg,v));ch.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});b.setAttribute('aria-pressed',String(get()===v));ch.append(b)});sh.append(ch)};
+ row('Arrive',[['emt','Extra Magic Time'],['open','At opening'],[600,'10:00'],[660,'11:00']],()=>D.arrive,(c,v)=>c.arrive=v);
+ row('Leave',[['auto',D.shows.night!=null?'After the nighttime show':'At closing'],[1080,'18:00'],[1140,'19:00'],[1200,'20:00'],[1260,'21:00']],()=>D.leave,(c,v)=>c.leave=v);
+ row('Fill free time with suggested rides',[[true,'Yes'],[false,'No']],()=>D.fill,(c,v)=>c.fill=v);
+ row('Rest or nap break',[[true,'Yes'],[false,'No']],()=>D.nap,(c,v)=>c.nap=v);
+ sh.append(btn('lnkb','Change dates or days',()=>{location.href='./dayplan.html?edit=1'}));
+ sh.append(btn('lnkb','Reset this day to my answers',()=>{close();mutate(s=>{s.cfg=JSON.parse(JSON.stringify(trip.def));s.pins={};s.extra=[];s.removed={};s.order=null})}))})}
+/* ---------- today ---------- */
+function todayView(w,pl,merged){const d=trip.days[DAY-1];const st=stateOf(DAY);const today=d.date===todayISO();const now=nowMin();const inDay=today&&now>=pl.start-60&&now<pl.end;const man=!!pl.manual;
+ if(!merged)w.append(progressEl(pl,st));
+ const acts=pl.items.filter(i=>i.kind!=='free');
+ const open=acts.filter(i=>!st.done[i.id]&&!(inDay&&i.kind==='show'&&i.show+20<now)&&!(inDay&&!man&&i.t+i.d<now-10));
+ const missed=inDay&&!man?acts.filter(i=>!st.done[i.id]&&i.kind==='ride'&&i.t+i.d<now-10):[];
+ if(missed.length){const b=el('div','better');b.append(el('b',null,missed.length+(missed.length===1?' earlier ride':' earlier rides')+' not ticked off'),el('div','why','Tick them in My day if you did them, or re-plan so the rest fits from now.'));const rw=el('div','row');rw.append(btn(null,'Re-plan from now',replanNow));b.append(rw);w.append(b)}
+ const cur=inDay&&!man?(open.find(i=>i.kind!=='ride'&&i.kind!=='you'&&i.t<=now+10&&i.t+i.d>now)||open[0]):open[0];
+ if(!acts.length){if(merged)return null;const c=el('div','now');c.append(el('div','k2','NOTHING PLANNED YET'),el('div','nowT','Start with a ride'),el('div','why','See what’s on and add rides or shows as you go. They’ll show up here, next one first.'));const ac=el('div','acts big');ac.append(btn('pri','Browse rides',()=>{VIEW='rides';drawApp();window.scrollTo(0,0)}),btn(null,'Shows',()=>{VIEW='shows';drawApp();window.scrollTo(0,0)}));c.append(ac);w.append(c);return}
+ if(!cur){const c=el('div','now');c.append(el('div','k2','ALL DONE'),el('div','nowT','What a day!'),el('div','why','Everything in your day is ticked off.'));w.append(c);return}
+ const c=el('div','now');c.setAttribute('aria-live','polite');c.append(el('div','k2',(inDay?'NEXT UP':'FIRST UP')+' · '+(KIND[cur.kind]||'').toUpperCase()),el('div','nowT',cur.name));
+ const m=el('div','meta');if(cur.area)m.append(el('span',null,AREA[cur.area]));let lv=null;
+ if(cur.kind==='ride'){const r=byId[cur.id];lv=inDay&&r?liveFor(r):null;if(lv&&!lv.open)m.append(el('span','pill hi','Closed now'));else if(lv&&lv.w!=null){m.append(pillFor(lv.w,'Live '))}else m.append(pillFor(cur.wait,'Usual ~'))}
+ if(cur.kind==='show')m.append(el('span','tag','Starts '+fmt(cur.show)),el('span',null,'be there '+fmtD(cur.t)));
+ if(cur.kind==='meal'||cur.kind==='break')m.append(el('span','tag',fmtU(cur.t)));c.append(m);
+ if(cur.kind==='ride'&&byId[cur.id]&&!(lv&&!lv.open)){const q=lv&&lv.w!=null?lv.w:(cur.wait||0);const wk=cur.walk||0;const rd=byId[cur.id].dur||5;const bar=el('div','seg3');bar.setAttribute('aria-hidden','true');const lab=el('div','segl');
+  if(wk){const a=el('i','w');a.style.flex=wk;bar.append(a);lab.append(el('span',null,'🚶 '+wk+' min walk'))}const b2=el('i','q');b2.style.flex=Math.max(q,1);bar.append(b2);lab.append(el('span',null,'⏳ '+q+' min queue'));const c2=el('i','r');c2.style.flex=rd;bar.append(c2);lab.append(el('span',null,'🎢 '+rd+' min ride'));c.append(bar,lab)}
+ c.append(el('div','why',lv&&lv.w!=null&&cur.wait!=null&&Math.abs(lv.w-cur.wait)>=15?(lv.w<cur.wait?'Shorter than usual right now: go for it.':'Busier than usual right now. Tap Later to do it after your next stop.'):cur.why||''));if(cur.sw)c.append(el('div','why',cur.sw));
+ const ac=el('div','acts big');ac.append(btn('pri',cur.kind==='show'?'✓ Watched':'✓ Done',()=>setDone(cur.id,true)));
+ const later=laterFn(cur,pl,now,inDay);if(later)ac.append(btn(null,'Later',later));c.append(ac);w.append(c);
+ if(merged)return cur;
+ const nx=open.find(i=>i!==cur&&(i.kind==='show'||i.kind==='meal'));if(nx){const f=el('div','fix');f.append(el('span','tm',nx.show?fmt(nx.show):fmtU(nx.t)));const t=el('div','tx');t.append(el('b',null,nx.name));t.append(el('span',null,(AREA[nx.area]||'')+(inDay?' · leave by '+fmtD(nx.t-(nx.walk||8)):'')));f.append(t);w.append(f)}
+ const sh=el('div','sect');sh.append(el('b',null,'Up next'),btn('lnkb','My whole day ›',()=>{VIEW='plan';drawApp();window.scrollTo(0,0)}));w.append(sh);
+ const l=el('div','list');open.filter(i=>i!==cur&&i!==nx&&i.kind!=='you').slice(0,3).forEach(i=>l.append(row(i,st,{compact:true})));w.append(l);
+ if(inDay&&!man)w.append(btn('lnkb','↻ Re-plan the rest of my day from now',replanNow))}
+function laterFn(cur,pl,now,inDay){
+ if(cur.kind==='show'){const s=showById(trip.days[DAY-1].date,cur.showId);const nt=s&&s.times.find(t=>t>cur.show);return nt?()=>{mutate(x=>{x.cfg.shows[cur.showId]=nt});toast('Moved to the '+fmt(nt)+' show')}:null}
+ if(isManual(DAY))return ()=>{const all=pl.items.filter(i=>i.kind!=='free'&&i.kind!=='you');const k=all.findIndex(i=>i.id===cur.id);if(k<0||k>=all.length-1)return;const ids=all.map(i=>i.id);ids.splice(k,1);ids.splice(k+1,0,cur.id);mutate(s=>{s.order=ids});toast(cur.name+' moved one step later')};
+ if(cur.kind==='ride')return ()=>{mutate(s=>{s.pins[cur.id]=Math.max(inDay?now:cur.t,cur.t)+60});toast(cur.name+' moved about an hour later')};
+ if(cur.kind==='meal'||cur.kind==='break')return ()=>{mutate(s=>{if(cur.id==='m-lunch')s.cfg.lunch=(s.cfg.lunch||cur.t)+30;else if(cur.id==='m-dinner')s.cfg.dinner=(s.cfg.dinner||cur.t)+30;else{const x=s.extra.find(e=>e.id===cur.id);if(x)x.t+=30}});toast(cur.name+' moved 30 minutes later')};
+ return null}
+function replanNow(){const st=stateOf(DAY);const p=planOf(DAY);const last=p.items.filter(i=>st.done[i.id]&&i.area).at(-1);st.replanAt=nowMin();st.replanDay=trip.days[DAY-1].date;st.replanArea=last?last.area:ENT;save(DAY,st);redraw()}
+/* ---------- shows and character meets ---------- */
+function showsView(w,pl){const d=trip.days[DAY-1];const st=stateOf(DAY);const today=d.date===todayISO();const now=nowMin();const SH=showsFor(d.date);
+ const anyLive=SH.some(s=>s.src==='live');
+ w.append(el('div','why','Tap a time to put a show in your day. '+(anyLive?'Times marked “confirmed” come from the park today; the rest are usual times.':'These are usual times for '+shortDay(d.date)+'; on the day they’re replaced by the park’s confirmed times.')));
+ const card=sh=>{const c=el('div','card'+(st.done['s-'+sh.id]?' seen':''));const mine=st.cfg.shows[sh.id];const watched=!!st.done['s-'+sh.id];
+  const hd=el('div','nmrow');const tt=el('div');tt.append(el('b',null,sh.name),el('span','sub2',(sh.sub?sh.sub+' · ':'')+sh.where+' · about '+sh.dur+' min · '+(sh.src==='live'?'confirmed today':'usual times')));hd.append(tt);if(mine!=null)hd.append(el('span','lb ls','In my day'));c.append(hd);
+  const ch=el('div','chips');sh.times.forEach(t=>{const past=today&&t<now;const on=mine===t;const b=btn('chip'+(past?' past':''),(on?'✓ ':'')+fmt(t),()=>{track(on?'remove_show':'add_show',{id:sh.id});mutate(s=>{if(s.cfg.shows[sh.id]===t){delete s.cfg.shows[sh.id]}else{s.cfg.shows[sh.id]=t;if(!s.remind)s.remind={};if(s.remind[sh.id]===undefined)s.remind[sh.id]=20}})});b.setAttribute('aria-pressed',String(on));if(past)b.setAttribute('aria-label',fmt(t)+', already started');ch.append(b)});c.append(ch);
+  const foot=el('div','cardfoot');const wb=btn('seenb'+(watched?' on':''),watched?(sh.meet?'✓ Met':'✓ Watched'):(sh.meet?'Mark as met':'Mark as watched'),()=>setDone('s-'+sh.id,!watched));wb.setAttribute('aria-pressed',String(watched));foot.append(wb);c.append(foot);
+  w.append(c)};
+ const byT=(a,b)=>a.times[0]-b.times[0];SH.filter(x=>!x.meet&&x.times.length).sort(byT).forEach(card);
+ const meets=CAT.filter(r=>r.kind==='meet');const tm=SH.filter(x=>x.meet&&x.times.length).sort(byT);if(meets.length||tm.length){const h=el('div','sect');h.append(el('b',null,'Character meets'));w.append(h);}
+ tm.forEach(card);
+ meets.forEach(r=>{const c=el('div','card'+(st.done[r.id]?' seen':''));const met=!!st.done[r.id];const inDayIds=new Set(pl.items.map(i=>i.id));
+  const hd=el('div','nmrow');const tt=el('div');tt.append(el('b',null,r.name),el('span','sub2',AREA[r.area]+' · no set times: you queue · usually about '+r.avg+' min'));hd.append(tt);if(inDayIds.has(r.id))hd.append(el('span','lb lm','In my day'));c.append(hd);
+  const foot=el('div','cardfoot');const mb=btn('seenb'+(met?' on':''),met?'✓ Met':'Mark as met',()=>setDone(r.id,!met));mb.setAttribute('aria-pressed',String(met));foot.append(mb);if(!inDayIds.has(r.id))foot.append(btn('lnkb','+ Add to my day',()=>addRideSheet(r)));c.append(foot);w.append(c)});
+ w.append(el('div','foot2','Marking a show as watched covers all of its times. Tap a chosen time again to take it out of your day.'))}
+/* ---------- reminders before shows (in the app; no background push) ---------- */
+const REM=[10,15,20,30];
+function remindRow(box,id){const st=stateOf(DAY);const cur=(st.remind&&st.remind[id]!==undefined)?st.remind[id]:20;const r=el('div','remrow');r.append(el('span',null,'Remind me'));const ch=el('div','chips small');
+ REM.concat([null]).forEach(v=>{const b=btn('chip',v==null?'Off':v+' min before',()=>{mutate(s=>{if(!s.remind)s.remind={};s.remind[id]=v});if(v!=null)askNotify()});b.setAttribute('aria-pressed',String(cur===v));ch.append(b)});r.append(ch);
+ r.append(el('span','remnote','The reminder appears in ParkDay while it’s open on your phone. Background alerts when the app is closed aren’t supported yet.'));box.append(r)}
+function askNotify(){if(!('Notification' in window)||Notification.permission!=='default')return;try{Notification.requestPermission()}catch(e){}}
+let REM_SHOWN={};
+function dueReminders(){if(!valid(trip))return [];const d=trip.days[DAY-1];if(!d||d.date!==todayISO())return [];const st=stateOf(DAY);const now=nowMin();const out=[];
+ Object.entries(st.cfg.shows||{}).forEach(([id,t])=>{const s=showById(d.date,id);if(!s)return;const tt=s.times.includes(t)?t:nearestTime(s.times,t);const m=(st.remind&&st.remind[id]!==undefined)?st.remind[id]:20;if(m==null||st.done['s-'+id])return;if(now>=tt-m&&now<tt)out.push({id,name:s.name,t:tt,left:tt-now,where:s.where})});return out}
+/* a ride in your day is much shorter than usual right now: suggest going */
+let DROP_SHOWN={};
+function dropBanner(w,pl){const d=trip.days[DAY-1];if(d.date!==todayISO()||!liveFresh())return;const st=stateOf(DAY);const now=nowMin();if(now<pl.ctx.o||now>pl.ctx.c-20)return;st.qdis=st.qdis||{};
+ let best=null;pl.items.forEach(i=>{if(i.kind!=='ride'||st.done[i.id])return;const r=byId[i.id];if(!r||r.kind==='walk')return;const q=st.qdis[i.id];if(q!=null&&now-q<60)return;
+  const lv=liveFor(r);if(!lv||!lv.open||lv.w==null)return;const u=expWait(r,now,pl.ctx);if(u==null)return;const gain=u-lv.w;
+  if(gain>=15&&lv.w<=Math.max(10,u*0.5)){const sc=gain+(i.must?20:0);if(!best||sc>best.sc)best={i,r,lv,u,sc}}});
+ if(!best)return;const {r,lv,u}=best;const b=el('div','qdrop');b.setAttribute('role','status');
+ b.append(el('b',null,r.name+': '+lv.w+' min now'),el('span',null,'Usually about '+u+' min at this time. A good moment to go.'));
+ const rw=el('div','row');rw.append(btn(null,'Go now',()=>{track('qdrop_go',{id:r.id});addRideTo(r,'next')}),btn('lnkb','Not now',()=>{mutate(s=>{s.qdis=s.qdis||{};s.qdis[r.id]=nowMin()})}));b.append(rw);w.append(b);
+ const key=r.id+'@'+Math.floor(now/60);if(!DROP_SHOWN[key]){DROP_SHOWN[key]=1;if('Notification' in window&&Notification.permission==='granted'&&navigator.serviceWorker&&navigator.serviceWorker.controller){navigator.serviceWorker.ready.then(reg=>reg.showNotification('ParkDay Paris',{body:r.name+' is at '+lv.w+' min now (usually '+u+')',tag:'drop-'+r.id,icon:'./parkday/icon-192.png'})).catch(()=>{})}}}
+function reminderBanner(w){const due=dueReminders();const st=stateOf(DAY);due.forEach(x=>{const key=x.id+'@'+x.t;if(st.dismissed&&st.dismissed[key])return;const b=el('div','rem');b.setAttribute('role','alert');b.append(el('b',null,x.name+' starts at '+fmt(x.t)),el('span',null,'In '+x.left+' min · '+x.where));b.append(btn('lnkb','OK',()=>{mutate(s=>{s.dismissed=s.dismissed||{};s.dismissed[key]=1})}));w.append(b)})}
+setInterval(()=>{if(document.hidden||!valid(trip)||DRAG)return;const due=dueReminders();const fresh=due.filter(x=>!REM_SHOWN[x.id+'@'+x.t]);if(!fresh.length)return;fresh.forEach(x=>{REM_SHOWN[x.id+'@'+x.t]=1;
+ if('Notification' in window&&Notification.permission==='granted'&&navigator.serviceWorker&&navigator.serviceWorker.controller){navigator.serviceWorker.ready.then(reg=>reg.showNotification('ParkDay Paris',{body:x.name+' starts at '+fmt(x.t)+' · '+x.where,tag:'show-'+x.id,icon:'./parkday/icon-192.png'})).catch(()=>{})}});redraw()},30000);
+/* ---------- rides: add, filters, sort ---------- */
+const RF=(()=>{try{return JSON.parse(sessionStorage.getItem('mdp3-rf'))||{}}catch(e){return {}}})();
+const saveRF=()=>{try{sessionStorage.setItem('mdp3-rf',JSON.stringify(RF))}catch(e){}};
+function ridesView(w,pl){const d=trip.days[DAY-1];const st=stateOf(DAY);const today=d.date===todayISO();const H=hoursFor(d.date);const ctx={o:H.o,c:H.c,emt:null,season:season(d.date)};const now=today?Math.max(nowMin(),H.o):H.o+120;
+ const live=today&&liveFresh();const party=partyOf();
+ const status=(RF.status==='notdone'?'all':RF.status)||'all',suit=RF.suit||'any',pa=!!RF.pa,sort=RF.sort||'wait',quick=!!RF.quick;
+ const inDayIds=new Set(pl.items.filter(i=>i.kind==='ride').map(i=>i.id));
+ let all=CAT.filter(r=>r.kind!=='walk'&&r.kind!=='meet').map(r=>{const lv=today?liveFor(r):null;const u=expWait(r,now,ctx);const closed=!!(lv&&!lv.open);const w0=closed?null:(lv&&lv.w!=null?lv.w:u);return {r,lv,u,closed,w:w0,isLive:!!(lv&&lv.w!=null&&!closed)}});
+ const cnt={all:all.length,inplan:all.filter(x=>inDayIds.has(x.r.id)).length,done:all.filter(x=>st.done[x.r.id]).length};
+ if(trip.entry==='quick'&&!trip.hintOff&&!trip.def.must.length){const b=el('div','inst');b.append(el('b',null,'Want us to plan your day?'),el('span',null,'A few quick questions and we build it around your favourite rides and shows. Anything you add now is kept.'));const r=el('div','row');r.append(btn(null,'Build my day',()=>{location.href='./dayplan.html?edit=1'}),btn('lnkb','Not now',()=>{trip.hintOff=true;ls.set(KEY3,trip);redraw()}));b.append(r);w.append(b)}
+ const seg=el('div','rseg');seg.setAttribute('role','tablist');seg.setAttribute('aria-label','Show rides');
+ [['inplan','In my plan'],['all','All rides'],['done','Done']].forEach(([v,l])=>{const b=btn(status===v?'on':null,'',()=>{track('filter',{k:'tab',v});RF.status=v;saveRF();redraw()});b.append(document.createTextNode(l),el('em',null,String(cnt[v])));b.setAttribute('role','tab');b.setAttribute('aria-selected',String(status===v));seg.append(b)});w.append(seg);
+ const bar=el('div','rbar');const qc=el('div','chips rq');const q=(l,on,fn)=>{const b=btn('chip',l,()=>{track('filter',{k:l,on:!on});fn();saveRF();redraw()});b.setAttribute('aria-pressed',String(on));qc.append(b)};
+ q('Short queue',quick,()=>{RF.quick=!quick});q('Little ones',suit==='young',()=>{RF.suit=suit==='young'?'any':'young'});q('Premier Access',pa,()=>{RF.pa=!pa});
+ const nf=(suit!=='any'&&suit!=='young'?1:0)+(sort!=='wait'?1:0);const fb=btn('rfb','Filters',filterSheet);if(nf)fb.append(el('i',null,String(nf)));fb.setAttribute('aria-label','More filters and sort'+(nf?', '+nf+' set':''));bar.append(qc,fb);w.append(bar);
+ const SL={wait:'shortest first',waitdesc:'longest first',area:'by park area',az:'A to Z'};
+ w.append(el('div','rnote',(live?'Live queues now':'Usual queues at '+fmtD(now))+' · '+SL[sort]+(live?'':' · no live data for this day')));
+ let list=all.filter(({r,w:wt,closed})=>{const done=!!st.done[r.id];if(status==='notdone'&&done)return false;if(status==='done'&&!done)return false;if(status==='inplan'&&!inDayIds.has(r.id))return false;
+  if(quick&&(closed||wt==null||wt>15))return false;
+  const f=fit(r,party).s;if(suit==='everyone'&&f!=='all')return false;if(suit==='young'&&!youngOK(r))return false;if(suit==='height'&&!r.h)return false;if(suit==='older'&&!(r.h>=120||f==='adults'))return false;if(pa&&!hasPA(r))return false;return true});
+ const AO=['MS','FA','DI','FR','AD'];
+ list.sort((a,b)=>{if(sort==='az')return a.r.name.localeCompare(b.r.name);if(sort==='area')return AO.indexOf(a.r.area)-AO.indexOf(b.r.area)||a.r.name.localeCompare(b.r.name);
+  if(a.closed!==b.closed)return a.closed?1:-1;return sort==='waitdesc'?(b.w||0)-(a.w||0):(a.w||0)-(b.w||0)});
+ const l=el('div','list');if(!list.length)l.append(el('div','empty',status==='done'?'Nothing ticked off yet.':status==='inplan'?'No rides in your plan yet. Tap + to add one.':'No rides match. Try fewer quick picks.'));
+ list.forEach(x=>{const {r,lv,u,closed,isLive}=x;const done=!!st.done[r.id];const inDay=inDayIds.has(r.id);const row=el('div','rr'+(done?' done':''));
+  const cb=btn('rck'+(done?' on':''),'');cb.setAttribute('role','checkbox');cb.setAttribute('aria-checked',String(done));cb.setAttribute('aria-label','Mark '+r.name+' as done');cb.onclick=()=>setDone(r.id,!done);row.append(cb);
+  const sc=scareOf(r);const nm=btn('rn','');nm.append(el('b',null,r.name),el('span',null,[AREA[r.area],SCARE_L[sc[0]],r.h?'Min\u00a0'+(r.h/100).toFixed(2)+'\u00a0m':'',hasPA(r)?(PA_ONE_ONLY.has(r.id)?'Premier\u00a0Access\u00a0One':'Premier\u00a0Access'):''].filter(Boolean).join(' · ')));nm.setAttribute('aria-label',r.name+', details');nm.onclick=()=>rideInfo(r,x,inDay);row.append(nm);
+  row.append(closed?el('span','pill nt','Closed'):isLive?pillFor(lv.w,''):pillFor(u,'~'));
+  const ab=btn('rplus'+(inDay?' in':''),inDay?'✓':'+');ab.setAttribute('aria-label',inDay?r.name+' is in my day':'Add '+r.name+' to my day');ab.onclick=()=>{if(inDay){const it=planOf(DAY).items.find(i=>i.id===r.id);if(it)sheetFor(it)}else addRideSheet(r)};row.append(ab);l.append(row)});
+ w.append(l);w.append(el('div','foot2','“~” = usual queue ('+QYR+' average); no “~” = live now. Heights are the park’s official minimums. Gentle, May be scary and Intense are our guidance, not a park rating. Premier Access list checked December 2026.'))}
+function rideInfo(r,x,inDay){sheet(r.name,(sh,close)=>{const sc=scareOf(r);const tg=el('div','rtags');tg.append(el('span','tag sc-'+sc[0],SCARE_L[sc[0]]));if(r.h)tg.append(el('span','tag ht','Min height '+(r.h/100).toFixed(2)+' m'));if(hasPA(r))tg.append(el('span','tag pa',PA_ONE_ONLY.has(r.id)?'Premier Access One':'Premier Access'));const g=groupTag(r);if(g)tg.append(el('span','tag'+(g==='Adults only'?' warn':''),g));sh.append(tg);
+ sh.append(el('p',null,AREA[r.area]+(x.closed?' · closed now':x.isLive?' · live queue '+x.lv.w+' min, usually '+x.u:' · usually about '+x.u+' min at this time')));
+ if(sc[1].length)sh.append(el('p','muted','Our view: '+sc[1].join(', ').toLowerCase()+'. This is our guidance, not an official rating.'));sh.append(el('p','muted',bestWindow(r)+'.'));
+ const done=!!stateOf(DAY).done[r.id];const ac=el('div','acts');if(!inDay)ac.append(btn('pri','+ Add to my day',()=>{close();addRideSheet(r)}));ac.append(btn(null,done?'Mark as not done':'✓ Mark done',()=>{close();setDone(r.id,!done)}));sh.append(ac)})}
+function filterSheet(){sheet('Filters',(sh,close)=>{const grp=(t,key,opts,def)=>{sh.append(el('b',null,t));const c=el('div','chips');opts.forEach(([v,l])=>{const b=btn('chip',l,()=>{track('filter',{k:key,v});RF[key]=v;saveRF();c.querySelectorAll('.chip').forEach(z=>z.setAttribute('aria-pressed',String(z===b)));redraw()});b.setAttribute('aria-pressed',String((RF[key]||def)===v));c.append(b)});sh.append(c)};
+ grp('Suitable for','suit',[['any','Any'],['everyone','Everyone in my group'],['young','Young children'],['height','Height limit'],['older','Adults or older kids']],'any');
+ grp('Sort','sort',[['wait','Shortest wait'],['waitdesc','Longest wait'],['area','Park area'],['az','A to Z']],'wait');
+ sh.append(btn('lnkb','Clear all filters',()=>{['suit','pa','quick','sort'].forEach(k=>delete RF[k]);saveRF();close();redraw()}))})}
+function checkBtnRide(r,done){const b=btn('ck2 lbl'+(done?' on':''),done?'Done':'Mark done');b.setAttribute('role','checkbox');b.setAttribute('aria-checked',String(done));b.setAttribute('aria-label','Mark '+r.name+' as done');b.onclick=()=>setDone(r.id,!done);return b}
+/* ---------- install as an app ---------- */
+let INSTALL_EVT=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL_EVT=e});
+const standalone=()=>window.matchMedia&&matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function installCard(w){if(standalone())return;try{if(localStorage.getItem('mdp3-noinstall'))return}catch(e){}const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);const c=el('div','inst');
+ c.append(el('b',null,'Add ParkDay to your home screen'),el('span',null,ios?'In Safari, tap the Share button, then “Add to Home Screen”. It opens full screen like an app.':INSTALL_EVT?'Install it to open it full screen, like an app.':'In your browser menu, choose “Add to Home screen” or “Install app”.'));
+ const r=el('div','row');if(INSTALL_EVT&&!ios)r.append(btn(null,'Install',async()=>{try{INSTALL_EVT.prompt();await INSTALL_EVT.userChoice}catch(e){}INSTALL_EVT=null;redraw()}));r.append(btn('lnkb','Not now',()=>{try{localStorage.setItem('mdp3-noinstall','1')}catch(e){}redraw()}));c.append(r);w.append(c)}
+/* ================= accounts: email sign-in, plan saved per user ================= */
+/* ================= anonymous usage events (no name, email or IP; random ids kept on this phone) ================= */
+var EVQ=[],EVT=null,EVSESS=null,EVSCR=null,EVLAST=Date.now(),EVALIVE=null;
+function evDevice(){try{let id=localStorage.getItem('pd-vid');if(!id){id=crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));localStorage.setItem('pd-vid',id)}return id}catch(e){return null}}
+function track(name,props,screen){try{if(!EVSESS)EVSESS=crypto.randomUUID?crypto.randomUUID():evDevice()&&'20000000-1000-4000-8000-'+Date.now().toString(16).padStart(12,'0').slice(-12);
+ const dev=evDevice();if(!dev)return;let park=null;try{park=valid(trip)?trip.days[DAY-1].park:null}catch(e){}
+ EVQ.push({device_id:dev,session_id:EVSESS,name,screen:(screen||(INQ?EVSCR:VIEW)||'').slice(0,40)||null,park,props:props||{}});
+ if(EVQ.length>=12)evFlush();else{clearTimeout(EVT);EVT=setTimeout(evFlush,4000)}}catch(e){}}
+function evFlush(keep){if(!EVQ.length||typeof SB_URL==='undefined')return;const rows=EVQ.splice(0,EVQ.length);clearTimeout(EVT);
+ try{fetch(SB_URL+'/rest/v1/events',{method:'POST',keepalive:!!keep,headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(rows)}).catch(()=>{})}catch(e){}}
+function evScreen(s){if(s===EVSCR)return;EVSCR=s;track('screen',{},s)}
+['pointerdown','keydown','scroll'].forEach(t=>addEventListener(t,()=>{EVLAST=Date.now()},{passive:true}));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)evFlush(true)});addEventListener('pagehide',()=>evFlush(true));
+EVALIVE=setInterval(()=>{if(!document.hidden&&Date.now()-EVLAST<180000)track('alive')},60000);
+const SB_URL='https://kqncdtcvlbsnjpnookft.supabase.co',SB_KEY='sb_publishable_baM7kWrdXx7a5TeFqv-Yuw_WMl_P6qk';
+const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,detectSessionInUrl:true,flowType:'implicit'}}):null;
+let USER=null,pushT=null,pulling=false;
+const myKeys=()=>Object.keys(localStorage).filter(k=>k.startsWith('mdp3-')&&k!=='mdp3-guest');
+function snapshot(){const o={};myKeys().forEach(k=>{try{o[k]=JSON.parse(localStorage.getItem(k))}catch(e){}});return o}
+async function push(){if(!sb||!USER||pulling)return;try{await sb.from('user_plans').upsert({user_id:USER.id,data:snapshot(),updated_at:new Date().toISOString()})}catch(e){}}
+const _set=ls.set;ls.set=function(k,v){_set(k,v);if(USER&&String(k).startsWith('mdp3-')){clearTimeout(pushT);pushT=setTimeout(push,800)}};
+async function pull(){/* returns true when the page must reload with the saved plan */
+ const {data,error}=await sb.from('user_plans').select('data').eq('user_id',USER.id).maybeSingle();if(error)return false;
+ const remote=data&&data.data&&Object.keys(data.data).length?data.data:null;
+ if(!remote){await push();return false}
+ const canon=o=>JSON.stringify(Object.keys(o).sort().map(k=>[k,o[k]]));
+ if(canon(remote)===canon(snapshot()))return false;
+ if(sessionStorage.getItem('mdp3-pulled')===canon(remote))return false;try{sessionStorage.setItem('mdp3-pulled',canon(remote))}catch(e){}
+ pulling=true;myKeys().forEach(k=>localStorage.removeItem(k));Object.entries(remote).forEach(([k,v])=>localStorage.setItem(k,JSON.stringify(v)));pulling=false;return true}
+function signInScreen(){INQ=true;const s=screen(true);const c=el('div','center');const im=logoEl(150);c.append(im,el('div','step','PARKDAY PARIS'));c.querySelector('.step').style.color='#E7C873';
+ const h=el('h1',null,'Your park day, planned');h.style.color='#fff';const p=el('p','sub','Sign in with your email to save your plan and open it on any phone. No password: we email you a code.');p.style.color='#C9D3EA';c.append(h,p);
+ const box=el('div','auth');c.append(box);s.append(c,noticeEl());
+ const msg=el('div','amsg');msg.setAttribute('role','status');
+ function step1(pre){evScreen('signin');box.replaceChildren();const inp=el('input','ain');inp.type='email';inp.autocomplete='email';inp.placeholder='name@example.com';inp.setAttribute('aria-label','Email');inp.value=pre||'';
+  const go=btn('btn gold','Send me a code',async()=>{const em=inp.value.trim();track('signin_start');if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){msg.textContent='Enter a valid email address.';return}
+   go.disabled=true;go.textContent='Sending…';msg.textContent='';const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname}});go.disabled=false;go.textContent='Send me a code';
+   if(error){const rl=/rate|limit|security purposes/i.test(error.message);track('signin_failed',{reason:rl?'rate_limit':'send'});msg.textContent=rl?'Too many emails just now. Wait a minute and try again.':'Couldn’t send the email. Try again.';return}track('signin_email_sent');step2(em)});
+  inp.onkeydown=e=>{if(e.key==='Enter')go.click()};inp.oninput=()=>{msg.textContent=''};
+  const skip=btn('alink','Continue without an account (saved on this phone only)',()=>{track('guest');try{localStorage.setItem('mdp3-guest','1')}catch(e){}startApp()});box.append(inp,go,msg,skip);inp.focus()}
+ function step2(em){box.replaceChildren();const t=el('p','sub','We sent a code to '+em+'. Type it here. It may take a minute; check your spam folder too.');t.style.color='#E3E9F6';
+  const inp=el('input','ain');inp.inputMode='numeric';inp.autocomplete='one-time-code';inp.maxLength=8;inp.placeholder='Code';inp.setAttribute('aria-label','Code from the email');
+  const go=btn('btn gold','Sign in',async()=>{const code=inp.value.replace(/\D/g,'');if(code.length<6){msg.textContent='Enter the code from the email.';return}go.disabled=true;
+   const {error}=await sb.auth.verifyOtp({email:em,token:code,type:'email'});go.disabled=false;if(error){track('signin_failed',{reason:'code'});msg.textContent='That code didn’t work. Check it, or send a new one.';return}track('signin_done',{via:'code'});evFlush(true);location.replace(location.pathname)});
+  inp.onkeydown=e=>{if(e.key==='Enter')go.click()};inp.oninput=()=>{msg.textContent=''};
+  const again=btn('alink','Use another email or send again',()=>step1(em));box.append(t,inp,go,msg,again);inp.focus()}
+ function pasteStep(em){box.replaceChildren();const t=el('p','sub','Copy the full address from the top of that error page, then paste it here.');t.style.color='#E3E9F6';
+  const inp=el('input','ain');inp.placeholder='Paste the address';inp.setAttribute('aria-label','Address of the error page');inp.autocapitalize='off';inp.spellcheck=false;
+  const go=btn('btn gold','Sign in',async()=>{const v=inp.value.trim();const q=new URLSearchParams((v.split('#')[1]||v.split('?')[1]||'').replace(/^[?#]/,''));
+   const at=q.get('access_token'),rt=q.get('refresh_token');
+   if(!at||!rt){msg.textContent=q.get('error')||q.get('error_code')?'That link has expired. Send a new code and paste the new address.':'That doesn’t look like the right address. Copy it from the top of the error page.';return}
+   go.disabled=true;const {error}=await sb.auth.setSession({access_token:at,refresh_token:rt});go.disabled=false;if(error){msg.textContent='That didn’t work. Send a new code and try again.';return}location.replace(location.pathname)});
+  inp.oninput=()=>{msg.textContent=''};box.append(t,inp,go,msg,btn('alink','Back',()=>step2(em)));inp.focus()}
+ step1()}
+async function signOut(){if(!confirmOut())return;try{await sb.auth.signOut()}catch(e){}myKeys().forEach(k=>localStorage.removeItem(k));location.replace(location.pathname)}
+function confirmOut(){return window.confirm('Sign out on this phone? Your plan stays saved in your account.')}
+function startApp(){if(valid(trip)&&P.get('edit')==='dates'){INQ=true;quickPick('edit');return}
+ if(!valid(trip)||P.get('edit')){if(P.get('edit'))prefillFromTrip();step=P.get('edit')?0:-1;render()}
+ else openDay(P.get('day')?Math.max(1,Math.min(trip.days.length,parseInt(P.get('day'),10)||1)):pickDay())}
+/* anonymous visit counter: one row per phone per day, a random id kept on this phone (no name, email or IP) */
+function countVisit(signedIn){try{const day=todayISO();if(localStorage.getItem('pd-vday')===day)return;let id=localStorage.getItem('pd-vid');
+ if(!id){id=(crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)));localStorage.setItem('pd-vid',id)}
+ sb.from('visits').insert({visit_date:day,device_id:id,signed_in:!!signedIn}).then(r=>{if(!r.error||r.error.code==='23505')localStorage.setItem('pd-vday',day)},()=>{})}catch(e){}}
+(async function boot(){
+ if(!sb){startApp();return}/* sign-in service unreachable: work on this phone only */
+ let session=null;try{session=(await sb.auth.getSession()).data.session}catch(e){}
+ countVisit(!!session);track('open',{signedIn:!!session,link:location.hash.includes('access_token')});if(session&&location.hash.includes('access_token'))track('signin_done',{via:'link'});
+ if(!session){if(localStorage.getItem('mdp3-guest')==='1'&&!P.get('signin')){startApp();return}signInScreen();return}
+ USER=session.user;try{localStorage.removeItem('mdp3-guest')}catch(e){}if(location.hash.includes('access_token'))history.replaceState(null,'',location.pathname+location.search);
+ if(await pull()){location.reload();return}
+ startApp()})();
+window.MDP3.signOut=signOut;
+/* installable app: service worker scoped to this page only */
+if('serviceWorker' in navigator&&location.protocol==='https:'||location.hostname==='localhost'){if('serviceWorker' in navigator)navigator.serviceWorker.register('./parkday-sw.js',{scope:'./dayplan'}).then(reg=>{
+ reg.addEventListener('updatefound',()=>{const nw=reg.installing;if(!nw)return;nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller)nw.postMessage('skipWaiting')})})}).catch(()=>{})}
+})();
+</script>
+</body>
+</html>
