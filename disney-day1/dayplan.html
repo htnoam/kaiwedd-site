@@ -362,6 +362,13 @@ h1{font-size:24px}
 .tabs button[aria-selected="true"]{position:relative}
 .tabs button[aria-selected="true"]:before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--navy)}
 .insx{position:relative;padding-right:44px}.insx .qno{position:absolute;top:2px;right:2px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:1px}
+.bdg{display:inline-flex;align-items:center;gap:4px;height:22px;box-sizing:border-box;padding:0 8px;border-radius:11px;font-size:11.5px;font-weight:700;white-space:nowrap;line-height:1}
+.c-sug{background:transparent;border:1px solid #C9D0DE;color:#59627D}
+.c-must{background:#E8EFFB;border:1px solid #E8EFFB;color:var(--blue)}
+.c-mv{background:var(--navy);border:1px solid var(--navy);color:#fff}
+.c-show{background:var(--midb);border:1px solid #F2DDA6;color:var(--mid)}
+.tl .it .meta .pill{height:22px;box-sizing:border-box;display:inline-flex;align-items:center}
 </style>
 </head>
 <body>
@@ -890,11 +897,15 @@ function labelFor(i){if(i.kind==='ride')return i.pinned?['📌 Moved','lp']:i.mu
 function row(i,st,opt){opt=opt||{};const done=!!st.done[i.id];const r=el('div','it k-'+i.kind+(done?' done':'')+(i.late?' late':''));r.dataset.id=i.id;
  if(opt.drag&&i.kind!=='free'&&i.kind!=='you'){r.classList.add('dr');const g=el('span','grip');g.setAttribute('aria-hidden','true');g.innerHTML='<svg viewBox="0 0 12 20" width="12" height="20"><g fill="currentColor"><circle cx="3" cy="4" r="1.6"/><circle cx="9" cy="4" r="1.6"/><circle cx="3" cy="10" r="1.6"/><circle cx="9" cy="10" r="1.6"/><circle cx="3" cy="16" r="1.6"/><circle cx="9" cy="16" r="1.6"/></g></svg>';r.append(g)}else if(opt.drag)r.append(el('span','gsp'))
  const tm=i.kind==='show'?fmt(i.show):i.kind==='ride'&&(i.est||opt.approx)?'~'+fmtU(i.t):fmtU(i.t);r.append(el('span','tm',tm));if(opt.drag)r.append(el('span','tdot'));
- const bd=btn('bd');const top=el('span','nmrow');top.append(el('span','nm',i.name));const L=labelFor(i);if(L[0])top.append(el('span','lb '+L[1],L[0]));bd.append(top);
+ const bd=btn('bd');const top=el('span','nmrow');top.append(el('span','nm',i.name));bd.append(top);
  const m=el('span','meta');if(i.area)m.append(el('span',null,AREA[i.area]));
- if(i.kind==='ride'&&!done){m.append(pillFor(i.wait,'~'));if(i.sw)m.append(el('span','tag','Rider Switch'))}
+ if(i.kind==='ride'&&!done)m.append(pillFor(i.wait,'~'));
  if(i.kind==='show')m.append(el('span',null,'be there '+fmtD(i.t)));if(i.kind==='free')m.append(el('span',null,'until '+fmtU(i.t+i.d)));
- bd.append(m);if(i.late)bd.append(el('span','warnline','⚠ You may miss this show: what comes before it runs past '+fmt(i.t)+'. Move it up or remove something.'));
+ bd.append(m);{const tg=el('span','tags');if(i.kind==='ride'&&!done&&i.sw)tg.append(el('span','tag','Rider Switch'));
+  if(i.kind==='show')tg.append(el('span','bdg c-show','Show'));
+  else if(i.kind==='ride'){if(i.pinned){const mv=el('span','bdg c-mv');mv.innerHTML='<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.4-6-10.5a6 6 0 0 1 12 0C18 15.6 12 21 12 21z"/><circle cx="12" cy="10.5" r="2"/></svg>';mv.append(document.createTextNode('Moved'));tg.append(mv)}else tg.append(el('span','bdg '+(i.must?'c-must':'c-sug'),i.must?'Must-do':'Suggested'))}
+  if(tg.children.length)bd.append(tg)}
+ if(i.late)bd.append(el('span','warnline','⚠ You may miss this show: what comes before it runs past '+fmt(i.t)+'. Move it up or remove something.'));
  else if(!done&&i.why&&i.kind!=='free'&&!opt.compact&&!opt.drag)bd.append(el('span','ws',i.why));
  bd.setAttribute('aria-label',i.name+(done?', done':'')+'. Open details');bd.onclick=()=>sheetFor(i);r.append(bd);
  if(i.kind!=='free'&&i.kind!=='you')r.append(checkBtn(i,st));return r}
