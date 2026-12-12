@@ -1139,12 +1139,12 @@ function signInScreen(){INQ=true;const s=screen(true);const c=el('div','center')
    if(error){const rl=/rate|limit|security purposes/i.test(error.message);track('signin_failed',{reason:rl?'rate_limit':'send'});msg.textContent=rl?'Too many emails just now. Wait a minute and try again.':'Couldn’t send the email. Try again.';return}track('signin_email_sent');step2(em)});
   inp.onkeydown=e=>{if(e.key==='Enter')go.click()};inp.oninput=()=>{msg.textContent=''};
   const skip=btn('alink','Continue without an account (saved on this phone only)',()=>{track('guest');try{localStorage.setItem('mdp3-guest','1')}catch(e){}startApp()});box.append(inp,go,msg,skip);inp.focus()}
- function step2(em){box.replaceChildren();const t=el('p','sub','We sent an email to '+em+'. Tap the link in it, or type the code from it here.');t.style.color='#E3E9F6';
+ function step2(em){box.replaceChildren();const t=el('p','sub','We sent a code to '+em+'. Type it here. It may take a minute; check your spam folder too.');t.style.color='#E3E9F6';
   const inp=el('input','ain');inp.inputMode='numeric';inp.autocomplete='one-time-code';inp.maxLength=8;inp.placeholder='Code';inp.setAttribute('aria-label','Code from the email');
   const go=btn('btn gold','Sign in',async()=>{const code=inp.value.replace(/\D/g,'');if(code.length<6){msg.textContent='Enter the code from the email.';return}go.disabled=true;
    const {error}=await sb.auth.verifyOtp({email:em,token:code,type:'email'});go.disabled=false;if(error){track('signin_failed',{reason:'code'});msg.textContent='That code didn’t work. Check it, or send a new one.';return}track('signin_done',{via:'code'});evFlush(true);location.replace(location.pathname)});
   inp.onkeydown=e=>{if(e.key==='Enter')go.click()};inp.oninput=()=>{msg.textContent=''};
-  const again=btn('alink','Use another email or send again',()=>step1(em));const pl=btn('alink','Tapped the link and got an error page?',()=>pasteStep(em));box.append(t,inp,go,msg,again,pl);inp.focus()}
+  const again=btn('alink','Use another email or send again',()=>step1(em));box.append(t,inp,go,msg,again);inp.focus()}
  function pasteStep(em){box.replaceChildren();const t=el('p','sub','Copy the full address from the top of that error page, then paste it here.');t.style.color='#E3E9F6';
   const inp=el('input','ain');inp.placeholder='Paste the address';inp.setAttribute('aria-label','Address of the error page');inp.autocapitalize='off';inp.spellcheck=false;
   const go=btn('btn gold','Sign in',async()=>{const v=inp.value.trim();const q=new URLSearchParams((v.split('#')[1]||v.split('?')[1]||'').replace(/^[?#]/,''));
