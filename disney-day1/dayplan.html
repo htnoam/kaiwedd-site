@@ -1209,7 +1209,14 @@ function track(name,props,screen){try{if(!EVSESS)EVSESS=crypto.randomUUID?crypto
 function evFlush(keep){if(!EVQ.length||typeof SB_URL==='undefined')return;const rows=EVQ.splice(0,EVQ.length);clearTimeout(EVT);
  try{fetch(SB_URL+'/rest/v1/events',{method:'POST',keepalive:!!keep,headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(rows)}).catch(()=>{})}catch(e){}}
 function evScreen(s){if(s===EVSCR)return;EVSCR=s;track('screen',{},s)}
-['pointerdown','keydown','scroll'].forEach(t=>addEventListener(t,()=>{EVLAST=Date.now()},{passive:true}));
+['pointerdown','keydown','scroll'].forEach(t=>addEventListener(t,()=>{EVLAST=Date.now();if(!EVTOUCH){EVTOUCH=true;track('touch',{after:Math.round((Date.now()-EV0)/1000)})}},{passive:true}));
+/* measurement only: was the page really on screen, and which kind of app opened it (no personal details) */
+let EVTOUCH=false,EVSHOWN=false;const EV0=Date.now();
+function envInfo(){const u=navigator.userAgent||'';const app=/FBAN|FBAV|FB_IAB|FBIOS/.test(u)?'facebook':/Instagram/.test(u)?'instagram':/WhatsApp/i.test(u)?'whatsapp':/Messenger|MESSENGER/.test(u)?'messenger':/Line\//.test(u)?'line':/TikTok|musical_ly|Bytedance/i.test(u)?'tiktok':/GSA\//.test(u)?'google-app':/SamsungBrowser/.test(u)?'samsung':/CriOS|Chrome\//.test(u)?'chrome':/Safari\//.test(u)?'safari':'other';
+ const os=/iPhone|iPad|iPod/.test(u)?'ios':/Android/.test(u)?'android':'desktop';let st='';try{st=matchMedia('(display-mode: standalone)').matches||navigator.standalone?'app':''}catch(e){}
+ return {vis:document.visibilityState,pre:!!document.prerendering,app:st||app,os}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!EVSHOWN){EVSHOWN=true;track('shown',{after:Math.round((Date.now()-EV0)/1000)})}});
+try{if(document.prerendering)document.addEventListener('prerenderingchange',()=>track('shown',{after:Math.round((Date.now()-EV0)/1000),pre:true}),{once:true})}catch(e){}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)evFlush(true)});addEventListener('pagehide',()=>evFlush(true));
 EVALIVE=setInterval(()=>{if(!document.hidden&&Date.now()-EVLAST<180000)track('alive')},60000);
 const SB_URL='https://kqncdtcvlbsnjpnookft.supabase.co',SB_KEY='sb_publishable_baM7kWrdXx7a5TeFqv-Yuw_WMl_P6qk';
@@ -1273,7 +1280,7 @@ function countVisit(signedIn){try{const day=todayISO();if(localStorage.getItem('
 (async function boot(){
  if(!sb){startApp();return}/* sign-in service unreachable: work on this phone only */
  let session=null;try{session=(await sb.auth.getSession()).data.session}catch(e){}
- countVisit(!!session);track('open',{signedIn:!!session,link:location.hash.includes('access_token')});if(session&&location.hash.includes('access_token'))track('signin_done',{via:'link'});
+ countVisit(!!session);track('open',Object.assign({signedIn:!!session,link:location.hash.includes('access_token')},envInfo()));if(session&&location.hash.includes('access_token'))track('signin_done',{via:'link'});
  if(!session){if(!P.get('signin')){if(localStorage.getItem('mdp3-guest')!=='1'){try{localStorage.setItem('mdp3-guest','1')}catch(e){}track('guest',{auto:true})}startApp();return}signInScreen();return}
  const wasGuest=localStorage.getItem('mdp3-guest')==='1';USER=session.user;try{localStorage.removeItem('mdp3-guest')}catch(e){}if(location.hash.includes('access_token'))history.replaceState(null,'',location.pathname+location.search);
  const pr=await pull(wasGuest);if(pr&&pr.ask){twoPlansScreen(pr.ask);return}if(pr){location.reload();return}
