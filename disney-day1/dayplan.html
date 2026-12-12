@@ -370,6 +370,26 @@ h1{font-size:24px}
 .c-show{background:var(--midb);border:1px solid #F2DDA6;color:var(--mid)}
 .tl .it .meta .pill{height:22px;box-sizing:border-box;display:inline-flex;align-items:center}
 .center .opts .optb{text-align:left}.center .opts .optb b{color:var(--ink);font-size:15.5px}.center .opts .optb span{color:#59627D}
+.nw{gap:12px;align-items:stretch}
+.nw .brand{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:2px}
+.nw .brand .castle{width:52px!important;height:52px!important}
+.nw .brand span{font-size:12px;letter-spacing:.16em;font-weight:800;color:#E7C873}
+.nw h1{font-size:28px;line-height:1.15;margin:0}
+.nw .sub{margin:0 0 4px;font-size:15px}
+.wlv{background:#fff;border-radius:16px;padding:12px 14px 8px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.wlh{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.1em;color:#59627D;margin-bottom:4px}
+.wlh i{width:8px;height:8px;border-radius:4px;background:var(--gold);flex:none}
+.wlr{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.wlh+.wlr{border-top:0}
+.wlr b{flex:1;font-size:15px;color:var(--ink);line-height:1.25}.war{font-size:12px;color:#7A839C;font-weight:600}
+.wtm{font-weight:800;font-size:13.5px;color:var(--ink);width:42px;flex:none}
+.wk{flex:none;width:10px;height:10px;border-radius:5px;border:2.5px solid var(--navy);box-sizing:border-box}.wk.s{border-color:var(--gold)}
+.wft{font-size:12px;color:#7A839C;padding-top:6px;border-top:1px solid var(--line)}
+.cta{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:0;border-radius:14px;padding:14px 16px;min-height:56px;background:#E7C873;color:#13234A;font:inherit;text-align:left;box-shadow:0 6px 18px rgba(231,200,115,.25);cursor:pointer}
+.cta b{font-size:17px}.cta span{font-size:13px;opacity:.85}
+.cta2{display:flex;align-items:center;gap:12px;border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:13px 16px;min-height:52px;background:rgba(255,255,255,.06);color:#fff;font:inherit;text-align:left;cursor:pointer}
+.cta2 b{font-size:15.5px;display:block}.cta2 span span{font-size:12.5px;color:#C9D3EA}.cta2 .chv{margin-left:auto;font-size:22px;color:#C9D3EA}
+@media (max-height:720px){.nw .wopt{display:none}.nw{gap:9px}.nw .brand .castle{width:40px!important;height:40px!important}.nw h1{font-size:25px}.wlr{padding:7px 0}}
+.nw .links{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}.nw .links .alink{margin:0}
 </style>
 </head>
 <body>
@@ -720,16 +740,22 @@ async function sendFeedback(kind,message,reply){const context=fbContext();let sa
  return saved||mailed}
 /* ================= entry: Quick Start, Build My Day, Manual Planner ================= */
 const ENTRY_IC={quick:'<path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/>',build:'<path d="M4 20L15 9"/><path d="M15 4v3M18.5 5.5l-2 2M20 9h-3M13 4.5l1 1"/>',manual:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>'};
-function welcome(){const s=screen(true);const c=el('div','wl');const im=logoEl(118);
- const h=el('h1',null,'Your day. Your way.');c.append(im,el('div','step','PARKDAY PARIS'),h,el('p','sub','Choose how you’d like to experience the park.'));
- const card=(k,title,tag,desc,pill,fn)=>{const b=btn('ec','');const ic=el('span','eic');ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ENTRY_IC[k]+'</svg>';
-  const tx=el('span','etx');tx.append(el('b',null,title),el('span','tl',tag),el('span','ds',desc),el('span','pl',pill));b.append(ic,tx,el('span','chv','›'));b.onclick=fn;c.append(b)};
- card('quick','Quick Start','Jump straight into the magic.','Browse rides, check wait times and discover shows. Add activities as you go.','No questionnaire required',()=>{track('entry',{how:'quick'});quickPick('quick')});
- card('build','Build My Day','Let us plan the perfect day for you.','Get a personalized itinerary based on your group, preferences, favourite rides and shows.','Personalized automatic planning',()=>{track('entry',{how:'build'});step=0;render()});
- card('manual','Manual Planner','Your adventure, your rules.','Choose your favourite rides and shows, arrange your activities and create your own itinerary.','Full control over your schedule',()=>{track('entry',{how:'manual'});quickPick('manual')});
- if(valid(trip))c.append(btn('alink','Back to my plan',()=>{location.href='./dayplan.html'}));
- else if(sb&&!USER)c.append(btn('alink','Already have an account? Sign in',()=>{location.href=location.pathname+'?signin=1'}));
- c.append(noticeEl());s.append(c)}
+function welcome(){evScreen('welcome');const s=screen(true);const c=el('div','wl nw');
+ const br=el('div','brand');br.append(logoEl(52),el('span',null,'PARKDAY PARIS'));c.append(br);
+ const h=el('h1');h.append('Your Disneyland day,',el('br'),'planned in 2 minutes.');c.append(h,el('p','sub','Tell us who’s coming. We build the day around the queues.'));
+ /* a static example, so people see what they will get before choosing anything */
+ const ex=el('div','wlv');ex.setAttribute('aria-label','Example of a planned day');const eh=el('div','wlh');eh.append(el('i'),document.createTextNode('EXAMPLE DAY · FAMILY WITH A 5-YEAR-OLD'));ex.append(eh);
+ [['09:30','Peter Pan’s Flight','Fantasyland','~10 min','lo',''],['10:10','Big Thunder Mountain','Frontierland','~15 min','lo',''],['12:30','Lunch','Your time','','','s'],['17:30','Disney Stars on Parade','Main Street, be there 17:10','','','s']].forEach(([t,n,a2,w,pc,k])=>{const r=el('div','wlr'+(n==='Lunch'?' wopt':''));const b=el('b',null,n);b.append(el('br'),el('span','war',a2));r.append(el('span','wtm',t),el('span','wk '+k),b);if(w)r.append(el('span','pill '+pc,w));ex.append(r)});
+ ex.append(el('div','wft','Shortest queues first, shows and breaks fitted in.'));c.append(ex);
+ const cta=btn('cta','');cta.append(el('b',null,'Plan my day'),el('span',null,'A few quick questions, then your plan'));cta.onclick=()=>{track('entry',{how:'build'});step=0;render()};c.append(cta);
+ const c2=btn('cta2','');const t2=el('span');t2.append(el('b',null,'Just look around'),el('span',null,'Rides and wait times, no questions'));c2.append(t2,el('span','chv','›'));c2.onclick=()=>{track('entry',{how:'quick'});lookAround()};c.append(c2);
+ const lk=el('div','links');lk.append(btn('alink','Make my own plan',()=>{track('entry',{how:'manual'});quickPick('manual')}));
+ if(valid(trip))lk.append(btn('alink','Back to my plan',()=>{location.href='./dayplan.html'}));
+ else if(sb&&!USER)lk.append(btn('alink','Sign in',()=>{location.href=location.pathname+'?signin=1'}));
+ c.append(lk,noticeEl());s.append(c)}
+/* Quick Start: straight to the rides, no questions. Today at Disneyland Park; the day and park can be changed later from ⚙. Never replaces an existing trip. */
+function lookAround(){if(valid(trip)){history.replaceState(null,'','./dayplan.html');INQ=false;VIEW='rides';openDay(pickDay());return}
+ A.start=todayISO();A.days=['dlp'];quickGo('quick');toast('Showing Disneyland Park today. Change the day or park from ⚙ any time.')}
 /* date and park only (Quick Start, Manual Planner, and "Dates and parks" from the trip menu) */
 function quickPick(mode){evScreen('pick-'+mode);const s=screen();const q=el('div','q');const top=el('div','top');const back=btn('back','‹',()=>{if(mode==='edit')location.href='./dayplan.html';else{step=-1;render()}});back.setAttribute('aria-label','Back');top.append(back);q.append(top);
  q.append(el('div','step',mode==='quick'?'QUICK START':mode==='manual'?'MANUAL PLANNER':'YOUR TRIP'),el('h1',null,'Which park, which day?'),el('p','sub','That’s all we need. You can change it any time.'));
