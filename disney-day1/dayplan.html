@@ -649,7 +649,7 @@ const APP_VER='2026-12-11';
 /* Web3Forms access key: messages are also emailed to the owner. Empty = saved in the database only. */
 const W3F_KEY='';
 let FB_LAST=0;
-function feedbackSheet(){let kind='bug';sheet('Send feedback',(sh,close)=>{
+function feedbackSheet(){track('feedback_open');let kind='bug';sheet('Send feedback',(sh,close)=>{
  sh.append(el('p','muted','ParkDay Paris is a free beta. Tell us what’s broken, what you’d like, or ask anything.'));
  const ch=el('div','chips');[['bug','Something’s wrong'],['idea','Idea or request'],['question','Question']].forEach(([k,t])=>{const b=btn('chip',t,()=>{kind=k;ch.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});b.setAttribute('aria-pressed',String(k===kind));ch.append(b)});sh.append(ch);
  const ta=el('textarea','fbt');ta.rows=5;ta.maxLength=4000;ta.placeholder='Write it in any language…';ta.setAttribute('aria-label','Your message');sh.append(ta);
@@ -661,7 +661,7 @@ function feedbackSheet(){let kind='bug';sheet('Send feedback',(sh,close)=>{
   const reply=em.value.trim();if(reply&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(reply)){msg.textContent='That email doesn’t look right. Fix it or leave it empty.';em.focus();return}
   send.disabled=true;send.textContent='Sending…';msg.textContent='';
   const ok=await sendFeedback(kind,text,reply||null);send.disabled=false;send.textContent='Send';
-  if(ok){FB_LAST=Date.now();close();toast('Thanks! Your message was sent.')}else msg.textContent='Couldn’t send right now. Check your connection and try again. Your text is still here.'});
+  if(ok){track('feedback_sent',{kind});FB_LAST=Date.now();close();toast('Thanks! Your message was sent.')}else msg.textContent='Couldn’t send right now. Check your connection and try again. Your text is still here.'});
  sh.append(send)})}
 function fbContext(){const d=valid(trip)?trip.days[DAY-1]:null;let mode=null;try{mode=d?(isManual(DAY)?'manual':'auto'):null}catch(e){}
  return {screen:INQ?'questionnaire':VIEW,park:d?d.park:null,date:d?d.date:null,day:DAY,days:valid(trip)?trip.days.length:0,mode,entry:valid(trip)?trip.entry||'build':null,signedIn:!!USER,ver:APP_VER,width:window.innerWidth,ua:navigator.userAgent.slice(0,200),lang:navigator.language}}
@@ -675,14 +675,14 @@ function welcome(){const s=screen(true);const c=el('div','wl');const im=logoEl(1
  const h=el('h1',null,'Your day. Your way.');c.append(im,el('div','step','PARKDAY PARIS'),h,el('p','sub','Choose how you’d like to experience the park.'));
  const card=(k,title,tag,desc,pill,fn)=>{const b=btn('ec','');const ic=el('span','eic');ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ENTRY_IC[k]+'</svg>';
   const tx=el('span','etx');tx.append(el('b',null,title),el('span','tl',tag),el('span','ds',desc),el('span','pl',pill));b.append(ic,tx,el('span','chv','›'));b.onclick=fn;c.append(b)};
- card('quick','Quick Start','Jump straight into the magic.','Browse rides, check wait times and discover shows. Add activities as you go.','No questionnaire required',()=>quickPick('quick'));
- card('build','Build My Day','Let us plan the perfect day for you.','Get a personalized itinerary based on your group, preferences, favourite rides and shows.','Personalized automatic planning',()=>{step=0;render()});
- card('manual','Manual Planner','Your adventure, your rules.','Choose your favourite rides and shows, arrange your activities and create your own itinerary.','Full control over your schedule',()=>quickPick('manual'));
+ card('quick','Quick Start','Jump straight into the magic.','Browse rides, check wait times and discover shows. Add activities as you go.','No questionnaire required',()=>{track('entry',{how:'quick'});quickPick('quick')});
+ card('build','Build My Day','Let us plan the perfect day for you.','Get a personalized itinerary based on your group, preferences, favourite rides and shows.','Personalized automatic planning',()=>{track('entry',{how:'build'});step=0;render()});
+ card('manual','Manual Planner','Your adventure, your rules.','Choose your favourite rides and shows, arrange your activities and create your own itinerary.','Full control over your schedule',()=>{track('entry',{how:'manual'});quickPick('manual')});
  if(valid(trip))c.append(btn('alink','Back to my plan',()=>{location.href='./dayplan.html'}));
  else if(sb&&!USER)c.append(btn('alink','Already have a plan? Sign in',()=>{location.href=location.pathname+'?signin=1'}));
  c.append(noticeEl());s.append(c)}
 /* date and park only (Quick Start, Manual Planner, and "Dates and parks" from the trip menu) */
-function quickPick(mode){const s=screen();const q=el('div','q');const top=el('div','top');const back=btn('back','‹',()=>{if(mode==='edit')location.href='./dayplan.html';else{step=-1;render()}});back.setAttribute('aria-label','Back');top.append(back);q.append(top);
+function quickPick(mode){evScreen('pick-'+mode);const s=screen();const q=el('div','q');const top=el('div','top');const back=btn('back','‹',()=>{if(mode==='edit')location.href='./dayplan.html';else{step=-1;render()}});back.setAttribute('aria-label','Back');top.append(back);q.append(top);
  q.append(el('div','step',mode==='quick'?'QUICK START':mode==='manual'?'MANUAL PLANNER':'YOUR TRIP'),el('h1',null,'Which park, which day?'),el('p','sub','That’s all we need. You can change it any time.'));
  const f=el('div','datef');const l=el('label',null,'First day');l.htmlFor='start';const inp=el('input');inp.type='date';inp.id='start';inp.value=A.start;inp.onchange=()=>{if(inp.value){A.start=inp.value;draw()}};f.append(l,inp);q.append(f);
  const box=el('div');box.style.display='contents';q.append(box);
@@ -694,7 +694,7 @@ function quickPick(mode){const s=screen();const q=el('div','q');const top=el('di
 function quickGo(mode){const days=A.days.map((p,i)=>({date:addDays(A.start,i),park:p}));
  if(mode==='edit'){trip.start=A.start;trip.days=days;ls.set(KEY3,trip);location.href='./dayplan.html';return}
  const def=Object.assign(JSON.parse(JSON.stringify(DEF)),{must:[],shows:{},lunch:null,dinner:null,nap:false,mode:'manual'});
- trip={v:3,start:A.start,days,party:A.party,def,entry:mode};ls.set(KEY3,trip);
+ trip={v:3,start:A.start,days,party:A.party,def,entry:mode};ls.set(KEY3,trip);track('trip_created',{how:mode,days:days.length});
  days.forEach((d,i)=>{const old=ls.get(dayKey(i+1),null);ls.set(dayKey(i+1),{cfg:Object.assign(JSON.parse(JSON.stringify(def)),{order:[]}),done:old&&old.done||{},removed:{},pins:{},extra:[],order:[]})});
  history.replaceState(null,'','./dayplan.html');INQ=false;VIEW=mode==='quick'?'rides':'plan';openDay(pickDay())}
 /* has the person already got something in this day? */
@@ -713,7 +713,7 @@ function tripSheet(){const d=trip.days[DAY-1];const man=isManual(DAY);sheet('You
  o('Send feedback','Something wrong, an idea, or a question',feedbackSheet);
  sh.append(box,el('p','muted','Changing these never deletes your plan without asking first.'))})}
 /* preview a new automatic plan before it replaces what they have */
-function previewScreen(newCfgs,apply,keep,only){const s=screen();const q=el('div','q');q.append(el('div','step','YOUR NEW PLAN'),el('h1',null,'Here’s your new day'),el('p','sub','Have a look before it replaces your current plan. Ticks, breaks and pinned times stay.'));
+function previewScreen(newCfgs,apply,keep,only){evScreen('preview');track('preview');const _a=apply,_k=keep;apply=()=>{track('preview_use');_a()};keep=()=>{track('preview_keep');_k()};const s=screen();const q=el('div','q');q.append(el('div','step','YOUR NEW PLAN'),el('h1',null,'Here’s your new day'),el('p','sub','Have a look before it replaces your current plan. Ticks, breaks and pinned times stay.'));
  trip.days.forEach((d,i)=>{if(d.park==='rest'||(only&&i+1!==only))return;const n=i+1;const orig=ls.get(dayKey(n),null);const tmp=Object.assign({},orig||{},{cfg:newCfgs[i]});ls.set(dayKey(n),tmp);let pl=null;try{pl=build(n)}catch(e){}ls.set(dayKey(n),orig);if(!pl)return;
   const c=el('div','card');c.append(el('b',null,'Day '+n+' · '+shortDay(d.date)+' · '+PARK[d.park]));const l=el('div','pvl');
   pl.items.filter(i=>i.kind!=='free'&&i.kind!=='you').forEach(i=>{const r=el('div','pvr'+((orig&&orig.done||{})[i.id]?' done':''));r.append(el('span','tm',i.kind==='show'?fmt(i.show):fmtU(i.t)),el('span','n',i.name));l.append(r)});
@@ -726,7 +726,7 @@ const A=valid(trip)?{start:trip.start,days:trip.days.map(d=>d.park),party:JSON.p
  {start:todayISO(),days:['dlp','daw'],party:{adults:2,kids:[],babies:0},def:JSON.parse(JSON.stringify(DEF))};
 const STEPS=['dates','parks','who','shows','rides','times'];const NQ=STEPS.length;
 let step=-1;
-function render(){INQ=true;usePark(A.days.includes('dlp')?'dlp':A.days[0]==='daw'?'daw':'dlp');if(step<0)return welcome();if(step>=STEPS.length)return building();({dates,parks,who,shows,rides,times})[STEPS[step]]()}
+function render(){INQ=true;usePark(A.days.includes('dlp')?'dlp':A.days[0]==='daw'?'daw':'dlp');evScreen(step<0?'welcome':step>=STEPS.length?'building':'q-'+STEPS[step]);if(step<0)return welcome();if(step>=STEPS.length)return building();({dates,parks,who,shows,rides,times})[STEPS[step]]()}
 function shows(){const s=screen();const q=head(s,3);const date=firstPark();const SH=showsFor(date);
  q.append(el('h1',null,'Which shows do you want to see?'),el('p','sub','Shows have fixed times, so we build your day around them. Tap a time to choose it.'));
  SH.filter(sh=>!sh.meet).forEach(sh=>{const c=el('div','card');const hd=el('div','shh');const tt=el('div');tt.append(el('b',null,sh.name),el('span','sub2',(sh.sub?sh.sub+' · ':'')+sh.where+' · about '+sh.dur+' min'));hd.append(tt);c.append(hd);
@@ -763,7 +763,7 @@ function building(){const days=A.days.map((p,i)=>({date:addDays(A.start,i),park:
   if(st&&st.cfg){if(d.park!=='dlp'){c.must=(st.cfg.must||[]).filter(id=>!dlpIds.has(id));c.shows=Object.assign(Object.fromEntries(Object.entries(st.cfg.shows||{}).filter(([k])=>!dlpShow.has(k)||k==='night')),A.def.shows.night!=null?{night:A.def.shows.night}:{})}c.fill=A.def.fill}
   return c});
  const existing=old&&days.some((d,i)=>hasPlan(ls.get(dayKey(i+1),null)));
- const applyAll=()=>{trip=t;ls.set(KEY3,t);days.forEach((d,i)=>{const st=ls.get(dayKey(i+1),null);if(st){st.cfg=cfgs[i];ls.set(dayKey(i+1),st)}});animate()};
+ const applyAll=()=>{if(!old)track('trip_created',{how:'build',days:days.length});trip=t;ls.set(KEY3,t);days.forEach((d,i)=>{const st=ls.get(dayKey(i+1),null);if(st){st.cfg=cfgs[i];ls.set(dayKey(i+1),st)}});animate()};
  if(existing){trip=Object.assign({},t,{entry:old.entry});ls.set(KEY3,trip);INQ=false;
   previewScreen(cfgs,applyAll,()=>{/* keep the plan, keep the new group and preferences */history.replaceState(null,'','./dayplan.html');VIEW='plan';openDay(pickDay())});return}
  applyAll()}
@@ -819,7 +819,7 @@ async function refreshData(){const a=await loadSched();const b=trip.days[DAY-1]&
 setInterval(()=>{if(!document.hidden&&valid(trip)&&trip.days[DAY-1]&&trip.days[DAY-1].date===todayISO())loadLive().then(ok=>{if(ok)redraw()})},5*60000);
 const LABEL={show:['Show','ls'],meal:['Your time','ly'],break:['Your time','ly'],you:['Your time','ly'],free:['Free','lf']};
 const KIND={ride:'Ride',show:'Show',meal:'Meal',break:'Break',you:'Your time',free:'Free time'};
-function drawApp(){if(!valid(trip))return;if(DRAG)return;const d=trip.days[DAY-1];usePark(d.park);document.body.classList.remove('dark');const y=window.scrollY;app.replaceChildren();const a=el('div','app');app.append(a);
+function drawApp(){if(!valid(trip))return;if(DRAG)return;const d=trip.days[DAY-1];usePark(d.park);INQ=false;evScreen(VIEW==='queues'?'rides':VIEW==='today'?'plan':VIEW);document.body.classList.remove('dark');const y=window.scrollY;app.replaceChildren();const a=el('div','app');app.append(a);
  const hd=el('div','hd');const r=el('div','hdr');const tx=el('div');tx.append(el('div','kick',longDate(d.date).toUpperCase()),el('div','hello',PARK[d.park]));
  const g=btn('gear','⚙',tripSheet);g.setAttribute('aria-label','Your trip: dates, group, preferences');r.append(tx,g);hd.append(r);
  const db=el('div','dayb');trip.days.forEach((x,i)=>{const b=btn(null,'Day '+(i+1)+' · '+(x.park==='dlp'?'Park':x.park==='daw'?'Adv. World':'Rest'),()=>{DAY=i+1;drawApp();refreshData()});b.setAttribute('aria-current',String(i+1===DAY));db.append(b)});hd.append(db);
@@ -839,7 +839,7 @@ function toast(msg,undo){const old=document.querySelector('.toast');if(old)old.r
 function progressEl(pl,st){const acts=activities(pl);const n=acts.filter(i=>st.done[i.id]).length;const pct=acts.length?Math.round(n/acts.length*100):0;
  const p=el('div','prog2');const t=el('div','progt');t.append(el('b',null,n+' of '+acts.length+' activities completed'),el('span',null,pct+'%'));const bar=el('div','bar');bar.setAttribute('role','progressbar');bar.setAttribute('aria-valuemin','0');bar.setAttribute('aria-valuemax','100');bar.setAttribute('aria-valuenow',String(pct));bar.setAttribute('aria-label','Day progress');const f=el('i');f.style.width=pct+'%';bar.append(f);p.append(t,bar);return p}
 /* ---------- done marks ---------- */
-function setDone(id,v){const st=stateOf(DAY);const was=!!st.done[id];if(v)st.done[id]=nowMin();else delete st.done[id];save(DAY,st);redraw();
+function setDone(id,v){track(v?'tick':'untick',{kind:String(id).startsWith('s-')?'show':'ride'});const st=stateOf(DAY);const was=!!st.done[id];if(v)st.done[id]=nowMin();else delete st.done[id];save(DAY,st);redraw();
  if(v&&!was){const nm=(byId[id]&&byId[id].name)||(id.startsWith('s-')?'Show':'Activity');toast(nm+' done',()=>{const s=stateOf(DAY);delete s.done[id];save(DAY,s);redraw()})}}
 function checkBtn(i,st){const done=!!st.done[i.id];const word=i.kind==='show'?'watched':i.kind==='ride'&&byId[i.id]&&byId[i.id].kind==='meet'?'met':'done';
  const b=btn('ck2'+(done?' on':''),'');b.setAttribute('role','checkbox');b.setAttribute('aria-checked',String(done));b.setAttribute('aria-label','Mark '+i.name+' as '+word);b.onclick=e=>{e.stopPropagation();setDone(i.id,!done)};return b}
@@ -871,7 +871,7 @@ function enableDrag(list,onDrop){
  const end=e=>{if(!DRAG||(e&&e.pointerId!==DRAG.pid))return;const D=DRAG;cancelAnimationFrame(D.raf);D.rows.forEach(x=>{x.style.transform=''});D.rowEl.classList.remove('dragging');document.body.classList.remove('noselect');DRAG=null;if(D.to!==D.from)onDrop(D.from,D.to,D.rows)};
  list.addEventListener('pointerup',end);list.addEventListener('pointercancel',end)}
 function moveInOrder(pl,from,to){const ids=activities(pl).map(i=>i.id);const all=pl.items.filter(i=>i.kind!=='free'&&i.kind!=='you').map(i=>i.id);const a=all.slice();const [x]=a.splice(from,1);a.splice(to,0,x);return a}
-function applyOrder(newIds,pl){const st=stateOf(DAY);const was=JSON.parse(JSON.stringify(st));
+function applyOrder(newIds,pl){track('drag');const st=stateOf(DAY);const was=JSON.parse(JSON.stringify(st));
  const doIt=()=>{const s=stateOf(DAY);pl.items.forEach(i=>{if(i.kind==='ride'&&i.sug&&!s.cfg.must.includes(i.id))s.cfg.must.push(i.id)});s.order=newIds;s.cfg.mode='manual';save(DAY,s);redraw();toast('Order saved',()=>{save(DAY,was);redraw()})};
  if(!isManual(DAY)){sheet('Use your own order?',(sh,close)=>{sh.append(el('p',null,'Your day is planned automatically right now. Moving things switches it to Manual: it keeps your order and won’t rearrange anything without asking. You can switch back to Automatic at any time.'));
   const ac=el('div','acts');ac.append(btn('pri','Keep my order',()=>{close();doIt()}),btn(null,'Cancel',()=>{close();redraw()}));sh.append(ac)});return}
@@ -885,14 +885,14 @@ function modeLine(){const man=isManual(DAY);const m=el('div','mline');const t=el
 function changeSheet(){const man=isManual(DAY);sheet('How this day is planned',(sh,close)=>{const seg=modeSwitch();seg.querySelectorAll('button').forEach((b,k)=>{const f=b.onclick;b.onclick=()=>{if((k===1)===man)return;close();f()}});sh.append(seg);
  const box=el('div','opts');const o=(t,x,fn)=>{const b=btn('optb','');b.append(el('b',null,t),el('span',null,x));b.onclick=()=>{close();fn()};box.append(b)};
  if(!man)o('Order of my must-dos','Who gets the best time first',orderSheet);o('Day settings','Arrival, leaving, breaks, suggestions',settingsSheet);sh.append(box)})}
-function toManual(){const pl=planOf(DAY);const s=stateOf(DAY);pl.items.forEach(i=>{if(i.kind==='ride'&&i.sug&&!s.cfg.must.includes(i.id))s.cfg.must.push(i.id)});s.order=pl.items.filter(i=>i.kind!=='free'&&i.kind!=='you').map(i=>i.id).concat(pl.unplaced||[]);s.cfg.mode='manual';save(DAY,s);redraw();toast('Manual: your day keeps this order')}
+function toManual(){track('mode',{to:'manual'});const pl=planOf(DAY);const s=stateOf(DAY);pl.items.forEach(i=>{if(i.kind==='ride'&&i.sug&&!s.cfg.must.includes(i.id))s.cfg.must.push(i.id)});s.order=pl.items.filter(i=>i.kind!=='free'&&i.kind!=='you').map(i=>i.id).concat(pl.unplaced||[]);s.cfg.mode='manual';save(DAY,s);redraw();toast('Manual: your day keeps this order')}
 function toAuto(){const st=stateOf(DAY);const pl=planOf(DAY);const acts=pl.items.filter(i=>i.kind!=='free'&&i.kind!=='you');const nd=acts.filter(i=>st.done[i.id]).length;
- if(!acts.length){mutate(s=>{s.cfg.mode='auto';s.cfg.fill=true});toast('Automatic: we fill your day with rides');return}
+ if(!acts.length){track('mode',{to:'auto',pick:'empty'});mutate(s=>{s.cfg.mode='auto';s.cfg.fill=true});toast('Automatic: we fill your day with rides');return}
  let pick='keep';sheet('Plan my day automatically?',(sh,close)=>{sh.append(el('p',null,'You have '+acts.length+' activit'+(acts.length===1?'y':'ies')+(nd?' and '+nd+' ticked off':'')+'. How should we use them?'));
   const box=el('div','opts');const opts=[['keep','Keep my activities, fill the gaps','Your rides and shows stay in. We add rides where queues are short.'],['replan','Re-plan my activities','We reorder them by queues and shows. Nothing is added or deleted.'],['fresh','Start a fresh plan','Replaces your current plan. You see it before anything changes. Ticks stay.']];
   const draw=()=>box.querySelectorAll('.optc').forEach(b=>b.classList.toggle('on',b.dataset.k===pick));
   opts.forEach(([k,t,d])=>{const b=btn('optc','');b.dataset.k=k;b.setAttribute('role','radio');b.append(el('span','rd'),(()=>{const x=el('span');x.append(el('b',null,t),el('span',null,d));return x})());b.onclick=()=>{pick=k;draw();box.querySelectorAll('.optc').forEach(z=>z.setAttribute('aria-checked',String(z.dataset.k===pick)))};box.append(b)});sh.append(box);draw();
-  const ac=el('div','acts');ac.append(btn(null,'Cancel',close),btn('pri','Plan my day',()=>{close();
+  const ac=el('div','acts');ac.append(btn(null,'Cancel',close),btn('pri','Plan my day',()=>{close();track('mode',{to:'auto',pick});
    if(pick==='keep')mutate(s=>{s.cfg.mode='auto';s.cfg.fill=true});
    else if(pick==='replan')mutate(s=>{s.cfg.mode='auto';s.cfg.fill=false});
    else{const n=DAY;const c=Object.assign(JSON.parse(JSON.stringify(trip.def)),{mode:'auto',fill:true});const cfgs=trip.days.map((d,i)=>i+1===n?c:stateOf(i+1).cfg);usePark(trip.days[n-1].park);
@@ -957,7 +957,7 @@ function sheetFor(i){const st=stateOf(DAY);const done=!!st.done[i.id];const man=
  sheet(i.name,(sh,close)=>{sh.append(el('p',null,i.why));sh.append(btn('lnkb','Change arrival time',()=>{close();settingsSheet()}))})}
 function pinSheet(r){sheet('Pin '+r.name,(sh,close)=>{sh.append(el('p','muted',bestWindow(r)+'.'));const pin=el('div','pinrow');const ti=timeInput(r.avg>=30?570:1170);pin.append(el('span',null,'At'),ti,btn('lnkb','Save',()=>{close();mutate(s=>{s.pins[r.id]=parseT(ti.value)})}));sh.append(pin)})}
 /* add a ride: next, end, a chosen spot, or the best time (Automatic) */
-function addRideTo(r,where,afterId){const pl=planOf(DAY);const man=isManual(DAY);const st=stateOf(DAY);const now=nowMin();const today=trip.days[DAY-1].date===todayISO();
+function addRideTo(r,where,afterId){track('add_ride',{how:where,id:r.id});const pl=planOf(DAY);const man=isManual(DAY);const st=stateOf(DAY);const now=nowMin();const today=trip.days[DAY-1].date===todayISO();
  const open=pl.items.filter(i=>!st.done[i.id]&&i.kind!=='free'&&i.kind!=='you');
  mutate(s=>{delete s.removed[r.id];if(!s.cfg.must.includes(r.id))s.cfg.must.push(r.id);
   if(man){const ids=pl.items.filter(i=>i.kind!=='free'&&i.kind!=='you').map(i=>i.id).filter(x=>x!==r.id);let k=ids.length;
@@ -1023,7 +1023,7 @@ function showsView(w,pl){const d=trip.days[DAY-1];const st=stateOf(DAY);const to
  w.append(el('div','why','Tap a time to put a show in your day. '+(anyLive?'Times marked “confirmed” come from the park today; the rest are usual times.':'These are usual times for '+shortDay(d.date)+'; on the day they’re replaced by the park’s confirmed times.')));
  const card=sh=>{const c=el('div','card'+(st.done['s-'+sh.id]?' seen':''));const mine=st.cfg.shows[sh.id];const watched=!!st.done['s-'+sh.id];
   const hd=el('div','nmrow');const tt=el('div');tt.append(el('b',null,sh.name),el('span','sub2',(sh.sub?sh.sub+' · ':'')+sh.where+' · about '+sh.dur+' min · '+(sh.src==='live'?'confirmed today':'usual times')));hd.append(tt);if(mine!=null)hd.append(el('span','lb ls','In my day'));c.append(hd);
-  const ch=el('div','chips');sh.times.forEach(t=>{const past=today&&t<now;const on=mine===t;const b=btn('chip'+(past?' past':''),(on?'✓ ':'')+fmt(t),()=>{mutate(s=>{if(s.cfg.shows[sh.id]===t){delete s.cfg.shows[sh.id]}else{s.cfg.shows[sh.id]=t;if(!s.remind)s.remind={};if(s.remind[sh.id]===undefined)s.remind[sh.id]=20}})});b.setAttribute('aria-pressed',String(on));if(past)b.setAttribute('aria-label',fmt(t)+', already started');ch.append(b)});c.append(ch);
+  const ch=el('div','chips');sh.times.forEach(t=>{const past=today&&t<now;const on=mine===t;const b=btn('chip'+(past?' past':''),(on?'✓ ':'')+fmt(t),()=>{track(on?'remove_show':'add_show',{id:sh.id});mutate(s=>{if(s.cfg.shows[sh.id]===t){delete s.cfg.shows[sh.id]}else{s.cfg.shows[sh.id]=t;if(!s.remind)s.remind={};if(s.remind[sh.id]===undefined)s.remind[sh.id]=20}})});b.setAttribute('aria-pressed',String(on));if(past)b.setAttribute('aria-label',fmt(t)+', already started');ch.append(b)});c.append(ch);
   const foot=el('div','cardfoot');const wb=btn('seenb'+(watched?' on':''),watched?(sh.meet?'✓ Met':'✓ Watched'):(sh.meet?'Mark as met':'Mark as watched'),()=>setDone('s-'+sh.id,!watched));wb.setAttribute('aria-pressed',String(watched));foot.append(wb);c.append(foot);
   w.append(c)};
  const byT=(a,b)=>a.times[0]-b.times[0];SH.filter(x=>!x.meet&&x.times.length).sort(byT).forEach(card);
@@ -1050,7 +1050,7 @@ function dropBanner(w,pl){const d=trip.days[DAY-1];if(d.date!==todayISO()||!live
   if(gain>=15&&lv.w<=Math.max(10,u*0.5)){const sc=gain+(i.must?20:0);if(!best||sc>best.sc)best={i,r,lv,u,sc}}});
  if(!best)return;const {r,lv,u}=best;const b=el('div','qdrop');b.setAttribute('role','status');
  b.append(el('b',null,r.name+': '+lv.w+' min now'),el('span',null,'Usually about '+u+' min at this time. A good moment to go.'));
- const rw=el('div','row');rw.append(btn(null,'Go now',()=>{addRideTo(r,'next')}),btn('lnkb','Not now',()=>{mutate(s=>{s.qdis=s.qdis||{};s.qdis[r.id]=nowMin()})}));b.append(rw);w.append(b);
+ const rw=el('div','row');rw.append(btn(null,'Go now',()=>{track('qdrop_go',{id:r.id});addRideTo(r,'next')}),btn('lnkb','Not now',()=>{mutate(s=>{s.qdis=s.qdis||{};s.qdis[r.id]=nowMin()})}));b.append(rw);w.append(b);
  const key=r.id+'@'+Math.floor(now/60);if(!DROP_SHOWN[key]){DROP_SHOWN[key]=1;if('Notification' in window&&Notification.permission==='granted'&&navigator.serviceWorker&&navigator.serviceWorker.controller){navigator.serviceWorker.ready.then(reg=>reg.showNotification('ParkDay Paris',{body:r.name+' is at '+lv.w+' min now (usually '+u+')',tag:'drop-'+r.id,icon:'./parkday/icon-192.png'})).catch(()=>{})}}}
 function reminderBanner(w){const due=dueReminders();const st=stateOf(DAY);due.forEach(x=>{const key=x.id+'@'+x.t;if(st.dismissed&&st.dismissed[key])return;const b=el('div','rem');b.setAttribute('role','alert');b.append(el('b',null,x.name+' starts at '+fmt(x.t)),el('span',null,'In '+x.left+' min · '+x.where));b.append(btn('lnkb','OK',()=>{mutate(s=>{s.dismissed=s.dismissed||{};s.dismissed[key]=1})}));w.append(b)})}
 setInterval(()=>{if(document.hidden||!valid(trip)||DRAG)return;const due=dueReminders();const fresh=due.filter(x=>!REM_SHOWN[x.id+'@'+x.t]);if(!fresh.length)return;fresh.forEach(x=>{REM_SHOWN[x.id+'@'+x.t]=1;
@@ -1066,8 +1066,8 @@ function ridesView(w,pl){const d=trip.days[DAY-1];const st=stateOf(DAY);const to
  const cnt={all:all.length,inplan:all.filter(x=>inDayIds.has(x.r.id)).length,done:all.filter(x=>st.done[x.r.id]).length};
  if(trip.entry==='quick'&&!trip.hintOff&&!trip.def.must.length){const b=el('div','inst');b.append(el('b',null,'Want us to plan your day?'),el('span',null,'A few quick questions and we build it around your favourite rides and shows. Anything you add now is kept.'));const r=el('div','row');r.append(btn(null,'Build my day',()=>{location.href='./dayplan.html?edit=1'}),btn('lnkb','Not now',()=>{trip.hintOff=true;ls.set(KEY3,trip);redraw()}));b.append(r);w.append(b)}
  const seg=el('div','rseg');seg.setAttribute('role','tablist');seg.setAttribute('aria-label','Show rides');
- [['inplan','In my plan'],['all','All rides'],['done','Done']].forEach(([v,l])=>{const b=btn(status===v?'on':null,'',()=>{RF.status=v;saveRF();redraw()});b.append(document.createTextNode(l),el('em',null,String(cnt[v])));b.setAttribute('role','tab');b.setAttribute('aria-selected',String(status===v));seg.append(b)});w.append(seg);
- const bar=el('div','rbar');const qc=el('div','chips rq');const q=(l,on,fn)=>{const b=btn('chip',l,()=>{fn();saveRF();redraw()});b.setAttribute('aria-pressed',String(on));qc.append(b)};
+ [['inplan','In my plan'],['all','All rides'],['done','Done']].forEach(([v,l])=>{const b=btn(status===v?'on':null,'',()=>{track('filter',{k:'tab',v});RF.status=v;saveRF();redraw()});b.append(document.createTextNode(l),el('em',null,String(cnt[v])));b.setAttribute('role','tab');b.setAttribute('aria-selected',String(status===v));seg.append(b)});w.append(seg);
+ const bar=el('div','rbar');const qc=el('div','chips rq');const q=(l,on,fn)=>{const b=btn('chip',l,()=>{track('filter',{k:l,on:!on});fn();saveRF();redraw()});b.setAttribute('aria-pressed',String(on));qc.append(b)};
  q('Short queue',quick,()=>{RF.quick=!quick});q('Little ones',suit==='young',()=>{RF.suit=suit==='young'?'any':'young'});q('Premier Access',pa,()=>{RF.pa=!pa});
  const nf=(suit!=='any'&&suit!=='young'?1:0)+(sort!=='wait'?1:0);const fb=btn('rfb','Filters',filterSheet);if(nf)fb.append(el('i',null,String(nf)));fb.setAttribute('aria-label','More filters and sort'+(nf?', '+nf+' set':''));bar.append(qc,fb);w.append(bar);
  const SL={wait:'shortest first',waitdesc:'longest first',area:'by park area',az:'A to Z'};
@@ -1089,7 +1089,7 @@ function rideInfo(r,x,inDay){sheet(r.name,(sh,close)=>{const sc=scareOf(r);const
  sh.append(el('p',null,AREA[r.area]+(x.closed?' · closed now':x.isLive?' · live queue '+x.lv.w+' min, usually '+x.u:' · usually about '+x.u+' min at this time')));
  if(sc[1].length)sh.append(el('p','muted','Our view: '+sc[1].join(', ').toLowerCase()+'. This is our guidance, not an official rating.'));sh.append(el('p','muted',bestWindow(r)+'.'));
  const done=!!stateOf(DAY).done[r.id];const ac=el('div','acts');if(!inDay)ac.append(btn('pri','+ Add to my day',()=>{close();addRideSheet(r)}));ac.append(btn(null,done?'Mark as not done':'✓ Mark done',()=>{close();setDone(r.id,!done)}));sh.append(ac)})}
-function filterSheet(){sheet('Filters',(sh,close)=>{const grp=(t,key,opts,def)=>{sh.append(el('b',null,t));const c=el('div','chips');opts.forEach(([v,l])=>{const b=btn('chip',l,()=>{RF[key]=v;saveRF();c.querySelectorAll('.chip').forEach(z=>z.setAttribute('aria-pressed',String(z===b)));redraw()});b.setAttribute('aria-pressed',String((RF[key]||def)===v));c.append(b)});sh.append(c)};
+function filterSheet(){sheet('Filters',(sh,close)=>{const grp=(t,key,opts,def)=>{sh.append(el('b',null,t));const c=el('div','chips');opts.forEach(([v,l])=>{const b=btn('chip',l,()=>{track('filter',{k:key,v});RF[key]=v;saveRF();c.querySelectorAll('.chip').forEach(z=>z.setAttribute('aria-pressed',String(z===b)));redraw()});b.setAttribute('aria-pressed',String((RF[key]||def)===v));c.append(b)});sh.append(c)};
  grp('Suitable for','suit',[['any','Any'],['everyone','Everyone in my group'],['young','Young children'],['height','Height limit'],['older','Adults or older kids']],'any');
  grp('Sort','sort',[['wait','Shortest wait'],['waitdesc','Longest wait'],['area','Park area'],['az','A to Z']],'wait');
  sh.append(btn('lnkb','Clear all filters',()=>{['suit','pa','quick','sort'].forEach(k=>delete RF[k]);saveRF();close();redraw()}))})}
@@ -1101,6 +1101,19 @@ function installCard(w){if(standalone())return;try{if(localStorage.getItem('mdp3
  c.append(el('b',null,'Add ParkDay to your home screen'),el('span',null,ios?'In Safari, tap the Share button, then “Add to Home Screen”. It opens full screen like an app.':INSTALL_EVT?'Install it to open it full screen, like an app.':'In your browser menu, choose “Add to Home screen” or “Install app”.'));
  const r=el('div','row');if(INSTALL_EVT&&!ios)r.append(btn(null,'Install',async()=>{try{INSTALL_EVT.prompt();await INSTALL_EVT.userChoice}catch(e){}INSTALL_EVT=null;redraw()}));r.append(btn('lnkb','Not now',()=>{try{localStorage.setItem('mdp3-noinstall','1')}catch(e){}redraw()}));c.append(r);w.append(c)}
 /* ================= accounts: email sign-in, plan saved per user ================= */
+/* ================= anonymous usage events (no name, email or IP; random ids kept on this phone) ================= */
+var EVQ=[],EVT=null,EVSESS=null,EVSCR=null,EVLAST=Date.now(),EVALIVE=null;
+function evDevice(){try{let id=localStorage.getItem('pd-vid');if(!id){id=crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));localStorage.setItem('pd-vid',id)}return id}catch(e){return null}}
+function track(name,props,screen){try{if(!EVSESS)EVSESS=crypto.randomUUID?crypto.randomUUID():evDevice()&&'20000000-1000-4000-8000-'+Date.now().toString(16).padStart(12,'0').slice(-12);
+ const dev=evDevice();if(!dev)return;let park=null;try{park=valid(trip)?trip.days[DAY-1].park:null}catch(e){}
+ EVQ.push({device_id:dev,session_id:EVSESS,name,screen:(screen||(INQ?EVSCR:VIEW)||'').slice(0,40)||null,park,props:props||{}});
+ if(EVQ.length>=12)evFlush();else{clearTimeout(EVT);EVT=setTimeout(evFlush,4000)}}catch(e){}}
+function evFlush(keep){if(!EVQ.length||typeof SB_URL==='undefined')return;const rows=EVQ.splice(0,EVQ.length);clearTimeout(EVT);
+ try{fetch(SB_URL+'/rest/v1/events',{method:'POST',keepalive:!!keep,headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(rows)}).catch(()=>{})}catch(e){}}
+function evScreen(s){if(s===EVSCR)return;EVSCR=s;track('screen',{},s)}
+['pointerdown','keydown','scroll'].forEach(t=>addEventListener(t,()=>{EVLAST=Date.now()},{passive:true}));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)evFlush(true)});addEventListener('pagehide',()=>evFlush(true));
+EVALIVE=setInterval(()=>{if(!document.hidden&&Date.now()-EVLAST<180000)track('alive')},60000);
 const SB_URL='https://kqncdtcvlbsnjpnookft.supabase.co',SB_KEY='sb_publishable_baM7kWrdXx7a5TeFqv-Yuw_WMl_P6qk';
 const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,detectSessionInUrl:true,flowType:'implicit'}}):null;
 let USER=null,pushT=null,pulling=false;
@@ -1120,16 +1133,16 @@ function signInScreen(){INQ=true;const s=screen(true);const c=el('div','center')
  const h=el('h1',null,'Your park day, planned');h.style.color='#fff';const p=el('p','sub','Sign in with your email to save your plan and open it on any phone. No password: we email you a code.');p.style.color='#C9D3EA';c.append(h,p);
  const box=el('div','auth');c.append(box);s.append(c,noticeEl());
  const msg=el('div','amsg');msg.setAttribute('role','status');
- function step1(pre){box.replaceChildren();const inp=el('input','ain');inp.type='email';inp.autocomplete='email';inp.placeholder='name@example.com';inp.setAttribute('aria-label','Email');inp.value=pre||'';
-  const go=btn('btn gold','Send me a code',async()=>{const em=inp.value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){msg.textContent='Enter a valid email address.';return}
+ function step1(pre){evScreen('signin');box.replaceChildren();const inp=el('input','ain');inp.type='email';inp.autocomplete='email';inp.placeholder='name@example.com';inp.setAttribute('aria-label','Email');inp.value=pre||'';
+  const go=btn('btn gold','Send me a code',async()=>{const em=inp.value.trim();track('signin_start');if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){msg.textContent='Enter a valid email address.';return}
    go.disabled=true;go.textContent='Sending…';msg.textContent='';const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname}});go.disabled=false;go.textContent='Send me a code';
-   if(error){msg.textContent=/rate|limit|security purposes/i.test(error.message)?'Too many emails just now. Wait a minute and try again.':'Couldn’t send the email. Try again.';return}step2(em)});
+   if(error){const rl=/rate|limit|security purposes/i.test(error.message);track('signin_failed',{reason:rl?'rate_limit':'send'});msg.textContent=rl?'Too many emails just now. Wait a minute and try again.':'Couldn’t send the email. Try again.';return}track('signin_email_sent');step2(em)});
   inp.onkeydown=e=>{if(e.key==='Enter')go.click()};inp.oninput=()=>{msg.textContent=''};
-  const skip=btn('alink','Continue without an account (saved on this phone only)',()=>{try{localStorage.setItem('mdp3-guest','1')}catch(e){}startApp()});box.append(inp,go,msg,skip);inp.focus()}
+  const skip=btn('alink','Continue without an account (saved on this phone only)',()=>{track('guest');try{localStorage.setItem('mdp3-guest','1')}catch(e){}startApp()});box.append(inp,go,msg,skip);inp.focus()}
  function step2(em){box.replaceChildren();const t=el('p','sub','We sent an email to '+em+'. Tap the link in it, or type the code from it here.');t.style.color='#E3E9F6';
   const inp=el('input','ain');inp.inputMode='numeric';inp.autocomplete='one-time-code';inp.maxLength=8;inp.placeholder='Code';inp.setAttribute('aria-label','Code from the email');
   const go=btn('btn gold','Sign in',async()=>{const code=inp.value.replace(/\D/g,'');if(code.length<6){msg.textContent='Enter the code from the email.';return}go.disabled=true;
-   const {error}=await sb.auth.verifyOtp({email:em,token:code,type:'email'});go.disabled=false;if(error){msg.textContent='That code didn’t work. Check it, or send a new one.';return}location.replace(location.pathname)});
+   const {error}=await sb.auth.verifyOtp({email:em,token:code,type:'email'});go.disabled=false;if(error){track('signin_failed',{reason:'code'});msg.textContent='That code didn’t work. Check it, or send a new one.';return}track('signin_done',{via:'code'});evFlush(true);location.replace(location.pathname)});
   inp.onkeydown=e=>{if(e.key==='Enter')go.click()};inp.oninput=()=>{msg.textContent=''};
   const again=btn('alink','Use another email or send again',()=>step1(em));const pl=btn('alink','Tapped the link and got an error page?',()=>pasteStep(em));box.append(t,inp,go,msg,again,pl);inp.focus()}
  function pasteStep(em){box.replaceChildren();const t=el('p','sub','Copy the full address from the top of that error page, then paste it here.');t.style.color='#E3E9F6';
@@ -1152,7 +1165,7 @@ function countVisit(signedIn){try{const day=todayISO();if(localStorage.getItem('
 (async function boot(){
  if(!sb){startApp();return}/* sign-in service unreachable: work on this phone only */
  let session=null;try{session=(await sb.auth.getSession()).data.session}catch(e){}
- countVisit(!!session);
+ countVisit(!!session);track('open',{signedIn:!!session,link:location.hash.includes('access_token')});if(session&&location.hash.includes('access_token'))track('signin_done',{via:'link'});
  if(!session){if(localStorage.getItem('mdp3-guest')==='1'&&!P.get('signin')){startApp();return}signInScreen();return}
  USER=session.user;try{localStorage.removeItem('mdp3-guest')}catch(e){}if(location.hash.includes('access_token'))history.replaceState(null,'',location.pathname+location.search);
  if(await pull()){location.reload();return}
