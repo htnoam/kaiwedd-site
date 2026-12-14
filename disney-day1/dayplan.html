@@ -1221,9 +1221,14 @@ function evScreen(s){if(s===EVSCR)return;EVSCR=s;track('screen',{},s)}
 ['pointerdown','keydown','scroll'].forEach(t=>addEventListener(t,()=>{EVLAST=Date.now();if(!EVTOUCH){EVTOUCH=true;track('touch',{after:Math.round((Date.now()-EV0)/1000)})}},{passive:true}));
 /* measurement only: was the page really on screen, and which kind of app opened it (no personal details) */
 let EVTOUCH=false,EVSHOWN=false;const EV0=Date.now();
+/* where the visitor came from: a ?src= tag on the link (first one is remembered), the referring site, and whether Facebook added its click id. No personal details. */
+const SRCINFO=(()=>{let src='',first='',ref='';try{src=(new URLSearchParams(location.search).get('src')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,30)}catch(e){}
+ try{first=localStorage.getItem('pd-src')||'';if(src&&!first){localStorage.setItem('pd-src',src);first=src}}catch(e){}
+ try{const h=document.referrer?new URL(document.referrer).hostname:'';ref=!h||h===location.hostname?'':/facebook|fb\.com|fb\.me/.test(h)?'facebook':/instagram/.test(h)?'instagram':/(^|\.)google\./.test(h)?'google':/whatsapp/.test(h)?'whatsapp':'other'}catch(e){}
+ return {src,first,ref,fb:/[?&]fbclid=/.test(location.search)}})();
 function envInfo(){const u=navigator.userAgent||'';const app=/FBAN|FBAV|FB_IAB|FBIOS/.test(u)?'facebook':/Instagram/.test(u)?'instagram':/WhatsApp/i.test(u)?'whatsapp':/Messenger|MESSENGER/.test(u)?'messenger':/Line\//.test(u)?'line':/TikTok|musical_ly|Bytedance/i.test(u)?'tiktok':/GSA\//.test(u)?'google-app':/SamsungBrowser/.test(u)?'samsung':/CriOS|Chrome\//.test(u)?'chrome':/Safari\//.test(u)?'safari':'other';
  const os=/iPhone|iPad|iPod/.test(u)?'ios':/Android/.test(u)?'android':'desktop';let st='';try{st=matchMedia('(display-mode: standalone)').matches||navigator.standalone?'app':''}catch(e){}
- return {vis:document.visibilityState,pre:!!document.prerendering,app:st||app,os}}
+ const r={vis:document.visibilityState,pre:!!document.prerendering,app:st||app,os};if(SRCINFO.src)r.src=SRCINFO.src;if(SRCINFO.first)r.src1=SRCINFO.first;if(SRCINFO.ref)r.ref=SRCINFO.ref;if(SRCINFO.fb)r.fbclid=true;return r}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!EVSHOWN){EVSHOWN=true;track('shown',{after:Math.round((Date.now()-EV0)/1000)})}});
 try{if(document.prerendering)document.addEventListener('prerenderingchange',()=>track('shown',{after:Math.round((Date.now()-EV0)/1000),pre:true}),{once:true})}catch(e){}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)evFlush(true)});addEventListener('pagehide',()=>evFlush(true));
