@@ -718,10 +718,19 @@ const APP_VER='2026-12-11';
 /* Web3Forms access key: messages are also emailed to the owner. Empty = saved in the database only. */
 const W3F_KEY='';
 let FB_LAST=0;
-function feedbackSheet(){track('feedback_open');let kind='bug';sheet('Send feedback',(sh,close)=>{
- sh.append(el('p','muted','ParkDay Paris is a free beta. Tell us what’s broken, what you’d like, or ask anything.'));
+/* after a park day: ask once how it went, for anyone who ticked something that day (from 18:00 Paris time that day, or any later open) */
+function dayAskDate(){if(!valid(trip))return null;const t=todayISO(),late=nowMin()>=18*60;let found=null;
+ trip.days.forEach((x,i)=>{if(found||!x.date||x.date>t||(x.date===t&&!late))return;let st=null;try{st=JSON.parse(localStorage.getItem('mdp3-d'+(i+1)))}catch(e){}if(st&&st.done&&Object.keys(st.done).length)found=x.date});return found}
+function dayAskCard(w){const dt=dayAskDate();if(!dt)return;const key='pd-dayask-'+trip.start;let seen={};try{seen=JSON.parse(localStorage.getItem(key))||{}}catch(e){}
+ if(seen.done||(seen.n||0)>=3)return;if(!seen.last||seen.last!==String(EV0)){seen.n=(seen.n||0)+1;seen.last=String(EV0);try{localStorage.setItem(key,JSON.stringify(seen))}catch(e){}}
+ const fin=()=>{seen.done=1;try{localStorage.setItem(key,JSON.stringify(seen))}catch(e){}};
+ const c=el('div','inst insx dayask');const xb=btn('qno','',()=>{fin();redraw()});xb.innerHTML=ICO.x;xb.setAttribute('aria-label','Hide');
+ c.append(xb,el('b',null,'How was your day at the park?'),el('span',null,'Tell us in a minute what worked and what didn’t. It really helps us make ParkDay better.'));
+ const r=el('div','row');r.append(btn(null,'Tell us',()=>{fin();redraw();feedbackSheet({from:'dayask',kind:'idea',title:'How was your day?',intro:'What helped you in the park, what got in the way, and what was missing? Any language is fine.',ph:'For example: the queue times were right, but I couldn’t find…'})}));c.append(r);w.append(c)}
+function feedbackSheet(o){o=o||{};track('feedback_open',o.from?{from:o.from}:{});let kind=o.kind||'bug';sheet(o.title||'Send feedback',(sh,close)=>{
+ sh.append(el('p','muted',o.intro||'ParkDay Paris is a free beta. Tell us what’s broken, what you’d like, or ask anything.'));
  const ch=el('div','chips');[['bug','Something’s wrong'],['idea','Idea or request'],['question','Question']].forEach(([k,t])=>{const b=btn('chip',t,()=>{kind=k;ch.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});b.setAttribute('aria-pressed',String(k===kind));ch.append(b)});sh.append(ch);
- const ta=el('textarea','fbt');ta.rows=5;ta.maxLength=4000;ta.placeholder='Write it in any language…';ta.setAttribute('aria-label','Your message');sh.append(ta);
+ const ta=el('textarea','fbt');ta.rows=5;ta.maxLength=4000;ta.placeholder=o.ph||'Write it in any language…';ta.setAttribute('aria-label','Your message');sh.append(ta);
  const em=el('input','fbe');em.type='email';em.placeholder='Your email, if you’d like a reply (optional)';em.setAttribute('aria-label','Your email (optional)');em.value=USER&&USER.email||'';sh.append(em);
  const msg=el('div','amsg');msg.setAttribute('role','status');msg.style.color='var(--hi)';sh.append(msg);
  sh.append(el('p','muted','We also send which screen you were on, the park, the date and your phone type, so we can understand the problem. Nothing else.'));
@@ -980,7 +989,7 @@ function toAuto(){const st=stateOf(DAY);const pl=planOf(DAY);const acts=pl.items
     previewScreen(cfgs,()=>{const s=ls.get(dayKey(n),null)||{};s.cfg=c;s.pins={};s.removed={};s.order=[];ls.set(dayKey(n),s);VIEW='plan';openDay(n)},()=>{VIEW='plan';openDay(n)},n)}
    if(pick!=='fresh')toast('Automatic: your activities are kept')}));sh.append(ac)})}
 function planView(w,pl){const st=stateOf(DAY);const man=!!pl.manual;
- const d=trip.days[DAY-1];const onDay=d.date===todayISO();if(onDay){const mc=el('div','mpx');const pe=progressEl(pl,st);const pb=pe.querySelector('.progt b');pb.textContent=pb.textContent.replace(' activities completed',' done');mc.append(modeLine(),pe);w.append(mc)}else w.append(modeLine());const now=nowMin();const cur=onDay&&pl.items.length?todayView(w,pl,true):null;
+ const d=trip.days[DAY-1];const onDay=d.date===todayISO();dayAskCard(w);if(onDay){const mc=el('div','mpx');const pe=progressEl(pl,st);const pb=pe.querySelector('.progt b');pb.textContent=pb.textContent.replace(' activities completed',' done');mc.append(modeLine(),pe);w.append(mc)}else w.append(modeLine());const now=nowMin();const cur=onDay&&pl.items.length?todayView(w,pl,true):null;
  if(!onDay&&pl.items.length){const sm=el('div','dsum2');[[String(activities(pl).length),'activities'],[fmtD(pl.start),'start'],[fmtU(pl.end),'end'],['≈ '+(pl.stats.wait>=60?Math.floor(pl.stats.wait/60)+'h '+String(pl.stats.wait%60).padStart(2,'0'):pl.stats.wait+' min'),'in queues']].forEach(([a,b])=>{const c=el('div');c.append(el('b',null,a),el('span',null,b));sm.append(c)});w.append(sm)}
  if(!onDay&&man)w.append(el('div','why',(man?'Your own order. Times for rides are estimates; shows and meals keep their times. ':'')+pl.stats.must+' ride'+(pl.stats.must===1?'':'s')+(pl.stats.sug?' and '+pl.stats.sug+' suggested':'')+' · about '+pl.stats.wait+' min of queueing · '+fmtD(pl.start)+'–'+fmtU(pl.end)));
  if(pl.unplaced.length){const b=el('div','warnb');b.append(el('b',null,pl.unplaced.length===1?'1 must-do doesn’t fit':pl.unplaced.length+' must-dos don’t fit'));
