@@ -109,12 +109,12 @@ function dashboard(){if(!DB){main.append(el('div','card','The numbers couldn’t
  const best=days.length>1&&T.plans>0&&T.plans>=Math.max(...days.slice(0,-1).map(x=>x.plans||0));
  const sum=el('div','sum');const b1=el('b',null,T.plans+(T.plans===1?' person built a plan':' people built a plan'));
  sum.append('Today ',b1,best?', the best day so far':'',T.saved?', and ':'.');if(T.saved){sum.append(el('b',null,T.saved+' saved it'),' to an account.')}
- if(park.length)sum.append(' '+(park.length===1?'One family is':park.length+' families are')+' using the app in the park.');main.append(sum);
+ if(park.length)sum.append(' '+(park.length===1?'One family is':park.length+' families are')+' probably using the app in the park.');main.append(sum);
  /* four numbers */
  const kp=el('div','kp');[['visitors','Visitors today'],['plans','Built a plan'],['saved','Saved to an account'],['returned','Came back']].forEach(([k,l])=>{const c=el('div','k'+(k==='plans'?' main':''));const n=T[k]||0,dv=n-(Y[k]||0);
   c.append(el('span','n',String(n)),el('span','l',l),el('span','t '+(dv>0?'up':dv<0?'dn':'eq'),dv>0?'▲ '+dv+' vs yesterday':dv<0?'▼ '+(-dv)+' vs yesterday':'Same as yesterday'));kp.append(c)});main.append(kp);
  /* families in the park */
- park.slice(0,3).forEach(f=>{const c=el('div','park');const t=el('div');t.append(el('b',null,'A family in the park today'),el('span',null,({dlp:'Disneyland Park',daw:'Adventure World'}[f.park]||'In the park')+' · last opened '+parisT(f.last)+' Paris time · '+f.ticks+' ticked off'));c.append(el('span','dot'),t);main.append(c)});
+ park.slice(0,3).forEach(f=>{const c=el('div','park');const t=el('div');t.append(el('b',null,'Probably in the park today'),el('span',null,({dlp:'Disneyland Park',daw:'Adventure World'}[f.park]||'In the park')+' · last active '+parisT(f.last)+' Paris time · '+f.ticks+' ticked off · '+(f.why==='paris'?'phone on Paris time':'ticks across the day')));c.append(el('span','dot'),t);main.append(c)});
  /* plans, day by day */
  const ch=el('div','card');ch.append(el('p','h2','Plans built, day by day'));let last=days.slice(-7);while(last.length>1&&!last[0].newp&&!last[0].plans)last=last.slice(1);/* skip days before counting started */const mx=Math.max(1,...last.map(x=>x.plans||0));const bars=el('div','bars');
  last.forEach(x=>{const bb=el('div','bar'+(x.plans?'':' dim'));const i=el('i');i.style.height=Math.max(4,Math.round(100*(x.plans||0)/mx))+'%';bb.append(el('b',null,String(x.plans||0)),i,el('span',null,DOW(x.d)));bars.append(bb)});ch.append(bars);main.append(ch);

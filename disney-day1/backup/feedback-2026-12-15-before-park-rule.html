@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14283C">
+<meta name="robots" content="noindex,nofollow">
+<title>ParkDay Paris · feedback</title>
+<link rel="icon" type="image/png" sizes="192x192" href="./parkday/icon-192.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<style>
+:root{--ink:#13234A;--muted:#6B7491;--line:#E4E8F1;--navy:#14283C;--blue:#1D4E9E;--gold:#E5A92B;--bg:#F4F6FB;--ok:#1F7A4D;--okb:#E5F4EC;--mid:#8A5A00;--midb:#FFF3D6;--hi:#A3322B;--hib:#FBE7E5}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Heebo,Arial,sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;cursor:pointer;color:inherit}
+.app{max-width:720px;margin:0 auto;min-height:100vh;padding-bottom:30px}
+.hd{background:linear-gradient(160deg,#1B2E5C,#0E1B3A);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 14px) 18px 16px;border-radius:0 0 18px 18px}
+.kick{font-size:10px;letter-spacing:.12em;font-weight:700;color:#E7C873}
+.hello{font-size:20px;font-weight:750;margin-top:1px}
+.hsub{font-size:12px;color:#C9D3EA;margin-top:4px}
+.wrap{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 13px;display:flex;flex-direction:column;gap:8px}
+.card.new{border-left:4px solid var(--gold)}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;height:21px;padding:0 8px;border-radius:11px;font-size:11.5px;font-weight:700}
+.bug{background:var(--hib);color:var(--hi)}.idea{background:#E3ECFB;color:var(--blue)}.question{background:var(--midb);color:var(--mid)}
+.when{font-size:12px;color:var(--muted);margin-left:auto}
+.msg{font-size:15px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.ctx{font-size:12px;color:var(--muted);line-height:1.45}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{height:32px;padding:0 12px;border-radius:16px;border:1px solid var(--line);background:#fff;font-size:13px}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:650}
+.st{height:28px;padding:0 10px;border-radius:14px;border:1px solid var(--line);background:#fff;font-size:12px}
+.st[aria-pressed="true"]{background:var(--okb);border-color:#BFE3CF;color:var(--ok);font-weight:700}
+a{color:var(--blue);font-weight:650}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.box input{height:46px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;font-size:16px;background:#F7F9FD;color:var(--ink)}
+.btn{height:48px;border-radius:14px;border:0;background:var(--navy);color:#fff;font-weight:700;font-size:15px}
+.lnk{border:0;background:none;color:var(--blue);font-weight:700;padding:6px 0;font-size:14px}
+.note{font-size:13px;color:var(--muted);line-height:1.5}
+.err{font-size:13px;color:var(--hi);min-height:18px}
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.sbox{background:#F7F9FD;border-radius:12px;padding:8px 6px;text-align:center;display:flex;flex-direction:column}.sn{font-size:22px;font-weight:800}.sk{font-size:11px;color:var(--muted)}
+.bars{display:flex;align-items:flex-end;gap:4px;height:84px;padding-top:4px}.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px}.bar i{display:block;width:100%;max-width:18px;background:var(--blue);border-radius:4px 4px 0 0}.bv{font-size:10px;color:var(--muted)}.bd{font-size:10px;color:var(--muted)}
+.funnel{display:flex;flex-direction:column;gap:5px;margin-top:4px}.funnel b{font-size:13px}.frow{display:grid;grid-template-columns:150px 1fr 34px;gap:8px;align-items:center;font-size:12.5px}.fb{background:#EEF2F8;border-radius:6px;height:12px;overflow:hidden}.fb i{display:block;height:100%;background:var(--gold)}.fn{text-align:right;font-weight:700}
+.empty{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--muted);font-size:14px}
+.sum{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;font-size:16px;line-height:1.45}.sum b{color:var(--ok)}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.k{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 13px;display:flex;flex-direction:column;gap:2px}
+.k .n{font-size:30px;font-weight:800;line-height:1.05}.k .l{font-size:13px;color:var(--muted);font-weight:600}
+.k .t{font-size:12.5px;font-weight:700}.k .up{color:var(--ok)}.k .dn{color:var(--hi)}.k .eq{color:var(--muted)}
+.k.main{border-color:#BFE3CF;background:#F3FBF6}
+.h2{font-size:15px;font-weight:800;margin:0}
+.bars{display:flex;align-items:flex-end;gap:8px;height:120px;padding-top:16px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%;min-width:0}
+.bar i{display:block;width:100%;max-width:44px;background:var(--ok);border-radius:6px 6px 2px 2px}
+.bar.dim i{background:#C9D3E6}.bar span{font-size:11px;color:var(--muted);font-weight:600;white-space:nowrap}.bar b{font-size:13px}
+.fql{display:flex;flex-direction:column;gap:9px}
+.fq{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;font-size:14px}
+.fq .tr{grid-column:1/3;height:10px;border-radius:5px;background:#EEF1F6;overflow:hidden}.fq .tr i{display:block;height:100%;background:var(--gold);border-radius:5px}
+.fq .v{font-weight:800}.fq .v small{color:var(--muted);font-weight:600;margin-left:4px}
+.note{font-size:13px;color:var(--muted);line-height:1.4}
+.park{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--ok);border-radius:14px;padding:12px 13px}
+.dot{width:10px;height:10px;border-radius:5px;background:var(--ok);box-shadow:0 0 0 4px #D8F1E3;flex:none}
+.park b{display:block;font-size:15px}.park span{font-size:13px;color:var(--muted)}
+.trips{display:flex;flex-wrap:wrap;gap:6px}.trip{background:#F4F6FB;border:1px solid var(--line);border-radius:10px;padding:6px 9px;font-size:13px;font-weight:700}.trip.now{background:var(--okb);border-color:#BFE3CF;color:var(--ok)}
+.morebtn{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:none;padding:2px 0;font-weight:700;font-size:15px;color:var(--blue);text-align:left;min-height:32px}
+</style>
+</head>
+<body>
+<div class="app"><div class="hd"><div class="kick">PARKDAY PARIS · OWNER</div><div class="hello">How it’s going</div><div class="hsub" id="who"></div></div><main class="wrap" id="main"></main></div>
+<script>
+(function(){
+const OWNER='htnoam@gmail.com';
+const sb=window.supabase?window.supabase.createClient('https://kqncdtcvlbsnjpnookft.supabase.co','sb_publishable_baM7kWrdXx7a5TeFqv-Yuw_WMl_P6qk',{auth:{persistSession:true,detectSessionInUrl:true,flowType:'implicit'}}):null;
+const main=document.getElementById('main'),who=document.getElementById('who');
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const btn=(c,x,fn)=>{const b=el('button',c,x);b.type='button';if(fn)b.onclick=fn;return b};
+const KIND={bug:'Something’s wrong',idea:'Idea or request',question:'Question'};
+const when=iso=>new Date(iso).toLocaleString('en-GB',{timeZone:'Asia/Jerusalem',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+let FILTER='new',ROWS=[],VIS=[],EV=[],OWN=new Set(),TRIPS=[],DB=null,MORE=false;const SWITCH=Date.parse('2026-12-12T10:57:00Z');/* welcome-first went live */
+const myDev=()=>{try{return localStorage.getItem('pd-vid')}catch(e){return null}};
+function signIn(){main.replaceChildren();who.textContent='Sign in with the owner email to read feedback.';
+ const b=el('div','box');const em=el('input');em.type='email';em.value=OWNER;em.setAttribute('aria-label','Email');const msg=el('div','err');
+ const code=el('input');code.inputMode='numeric';code.placeholder='Code from the email';code.setAttribute('aria-label','Code from the email');code.style.display='none';
+ const go=btn('btn','Send me a code',async()=>{msg.textContent='';if(code.style.display==='none'){go.disabled=true;const {error}=await sb.auth.signInWithOtp({email:em.value.trim(),options:{emailRedirectTo:location.origin+location.pathname}});go.disabled=false;if(error){msg.textContent=error.message;return}code.style.display='';go.textContent='Sign in';b.insertBefore(el('div','note','Check your email and type the code here.'),code)}
+  else{go.disabled=true;const {error}=await sb.auth.verifyOtp({email:em.value.trim(),token:code.value.trim(),type:'email'});go.disabled=false;if(error){msg.textContent='That code didn’t work. Ask for a new one.';return}start()}});
+ b.append(em,code,msg,go);main.append(b)}
+async function load(){try{const o=await sb.from('owner_devices').select('device_id');OWN=new Set(!o.error&&Array.isArray(o.data)?o.data.map(x=>x.device_id):[])}catch(e){OWN=new Set()}
+ try{const t=await sb.rpc('owner_upcoming_trips');TRIPS=!t.error&&Array.isArray(t.data)?t.data:[]}catch(e){TRIPS=[]}
+ try{const r=await sb.rpc('owner_dashboard');DB=!r.error&&r.data&&r.data.days?r.data:null}catch(e){DB=null}
+ try{if(DB){const g=await sb.rpc('owner_geo');if(!g.error&&g.data){DB.tz=g.data.tz||[];DB.lang=g.data.lang||[]}}}catch(e){}
+ const {data,error}=await sb.from('feedback').select('id,created_at,kind,message,reply_email,context,status').order('created_at',{ascending:false}).limit(300);if(error)throw error;ROWS=data||[]}
+function mineCard(){const c=el('div','card');const id=myDev();
+ const head=el('div','row');head.append(el('b',null,'Your own phones'));c.append(head);
+ c.append(el('div','ctx',OWN.size?OWN.size+(OWN.size===1?' phone is':' phones are')+' left out of all the numbers on this page.':'Your own visits are counted like everyone else’s.'));
+ if(!id){c.append(el('div','ctx','Open the app once on this phone, then come back here to leave it out.'));main.append(c);return}
+ const r=el('div','row');if(OWN.has(id))r.append(el('span','ctx','This phone is not counted.'),btn('lnk','Count it again',async()=>{await sb.from('owner_devices').delete().eq('device_id',id);await load();draw()}));
+ else r.append(btn('st','This is my phone: don’t count it',async()=>{await sb.from('owner_devices').insert({device_id:id,label:/iPhone|iPad/.test(navigator.userAgent)?'iPhone/iPad':/Android/.test(navigator.userAgent)?'Android':'Computer'});await load();draw()}));
+ c.append(r);main.append(c)}
+function tripsCard(){const today=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Paris'});const up=TRIPS.filter(t=>String(t.first_day)>=today);const c=el('div','card');c.append(el('p','h2','Trips coming up'));
+ const fmtD=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
+ if(!up.length)c.append(el('div','note','No upcoming trips saved in accounts yet.'));else{const w=el('div','trips');up.forEach(t=>{const d=String(t.first_day);w.append(el('span','trip'+(d===today?' now':''),(d===today?'Today · ':'')+fmtD(d)+(t.days>1?' · '+t.days+' days':'')))});c.append(w)}
+ c.append(el('div','note','Only from people who saved their plan to an account.'));main.append(c)}
+const DOW=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',timeZone:'UTC'});
+const parisT=iso=>new Date(iso).toLocaleTimeString('en-GB',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit'});
+function dashboard(){if(!DB){main.append(el('div','card','The numbers couldn’t load. Tap Refresh to try again.'));return}
+ const days=DB.days||[],T=days[days.length-1]||{},Y=days[days.length-2]||{};const park=DB.park||[];
+ /* one sentence */
+ const best=days.length>1&&T.plans>0&&T.plans>=Math.max(...days.slice(0,-1).map(x=>x.plans||0));
+ const sum=el('div','sum');const b1=el('b',null,T.plans+(T.plans===1?' person built a plan':' people built a plan'));
+ sum.append('Today ',b1,best?', the best day so far':'',T.saved?', and ':'.');if(T.saved){sum.append(el('b',null,T.saved+' saved it'),' to an account.')}
+ if(park.length)sum.append(' '+(park.length===1?'One family is':park.length+' families are')+' using the app in the park.');main.append(sum);
+ /* four numbers */
+ const kp=el('div','kp');[['visitors','Visitors today'],['plans','Built a plan'],['saved','Saved to an account'],['returned','Came back']].forEach(([k,l])=>{const c=el('div','k'+(k==='plans'?' main':''));const n=T[k]||0,dv=n-(Y[k]||0);
+  c.append(el('span','n',String(n)),el('span','l',l),el('span','t '+(dv>0?'up':dv<0?'dn':'eq'),dv>0?'▲ '+dv+' vs yesterday':dv<0?'▼ '+(-dv)+' vs yesterday':'Same as yesterday'));kp.append(c)});main.append(kp);
+ /* families in the park */
+ park.slice(0,3).forEach(f=>{const c=el('div','park');const t=el('div');t.append(el('b',null,'A family in the park today'),el('span',null,({dlp:'Disneyland Park',daw:'Adventure World'}[f.park]||'In the park')+' · last opened '+parisT(f.last)+' Paris time · '+f.ticks+' ticked off'));c.append(el('span','dot'),t);main.append(c)});
+ /* plans, day by day */
+ const ch=el('div','card');ch.append(el('p','h2','Plans built, day by day'));let last=days.slice(-7);while(last.length>1&&!last[0].newp&&!last[0].plans)last=last.slice(1);/* skip days before counting started */const mx=Math.max(1,...last.map(x=>x.plans||0));const bars=el('div','bars');
+ last.forEach(x=>{const bb=el('div','bar'+(x.plans?'':' dim'));const i=el('i');i.style.height=Math.max(4,Math.round(100*(x.plans||0)/mx))+'%';bb.append(el('b',null,String(x.plans||0)),i,el('span',null,DOW(x.d)));bars.append(bb)});ch.append(bars);main.append(ch);
+ /* new visitors today */
+ const F=DB.funnel||{};const fc=el('div','card');fc.append(el('p','h2','New visitors today, step by step'));const fl=el('div','fql');
+ [['Opened the app',F.opened],['Tapped a button',F.tapped],['Built a plan',F.plans],['Saved to an account',F.saved]].forEach(([k,n],i)=>{n=n||0;const r=el('div','fq');const v=el('span','v',String(n));if(i&&F.opened)v.append(el('small',null,Math.round(100*n/F.opened)+'%'));const tr=el('div','tr');const bi=el('i');bi.style.width=(F.opened?Math.round(100*n/F.opened):0)+'%';tr.append(bi);r.append(el('span',null,k),v,tr);fl.append(r)});fc.append(fl);
+ if(F.opened)fc.append(el('div','note',F.untouched+' of '+F.opened+' left without touching the screen at all.'));main.append(fc)}
+function moreCard(){const c=el('div','card');const h=btn('morebtn','');h.append(el('span',null,'More details'),el('span',null,MORE?'⌃':'›'));h.onclick=()=>{MORE=!MORE;draw()};c.append(h);
+ if(!MORE||!DB){main.append(c);return}
+ const N={welcome:'Opening screen',signin:'Sign-in screen','q-dates':'Questions: dates','q-parks':'Questions: parks','q-who':'Questions: group','q-shows':'Questions: shows','q-rides':'Questions: rides','q-times':'Questions: times','pick-quick':'Choose park','pick-manual':'Choose park (own plan)',plan:'My day',rides:'Rides',shows:'Shows'};
+ const A=DB.acts||{},g=k=>(A[k]&&A[k].n)||0;
+ c.append(el('div','ctx','Where new visitors came from (7 days): '+(DB.apps||[]).map(x=>({facebook:'Facebook',chrome:'Chrome',safari:'Safari',instagram:'Instagram',whatsapp:'WhatsApp',app:'Installed app',other:'Other'}[x.app]||x.app)+' '+x.n).join(' · ')));
+ const TZC={'Asia/Jerusalem':'Israel','Asia/Tel_Aviv':'Israel','Europe/London':'UK','Europe/Dublin':'Ireland','Europe/Paris':'France','Europe/Brussels':'Belgium','Europe/Amsterdam':'Netherlands','Europe/Luxembourg':'Luxembourg','Europe/Berlin':'Germany','Europe/Vienna':'Austria','Europe/Zurich':'Switzerland','Europe/Madrid':'Spain','Europe/Lisbon':'Portugal','Europe/Rome':'Italy','Europe/Athens':'Greece','Asia/Nicosia':'Cyprus','Europe/Nicosia':'Cyprus','Asia/Famagusta':'Cyprus','Europe/Warsaw':'Poland','Europe/Prague':'Czechia','Europe/Budapest':'Hungary','Europe/Bucharest':'Romania','Europe/Stockholm':'Sweden','Europe/Copenhagen':'Denmark','Europe/Oslo':'Norway','Europe/Helsinki':'Finland','Europe/Istanbul':'Turkey','Asia/Dubai':'UAE','Europe/Kiev':'Ukraine','Europe/Kyiv':'Ukraine','Europe/Moscow':'Russia'};
+ const ctry=tz=>TZC[tz]||(/^America\//.test(tz)?'Americas':/^Australia\//.test(tz)?'Australia':/^Asia\//.test(tz)?'Asia (other)':/^Europe\//.test(tz)?'Europe (other)':/^Africa\//.test(tz)?'Africa':'Unknown');
+ if((DB.tz||[]).length){const agg={};let tot=0;DB.tz.forEach(x=>{const k=ctry(x.tz);agg[k]=(agg[k]||0)+x.n;tot+=x.n});c.append(el('div','ctx','Where new visitors are (7 days, by phone time zone): '+Object.entries(agg).sort((a,b)=>b[1]-a[1]).map(([k,n])=>k+' '+Math.round(100*n/tot)+'%').join(' · ')))}
+ if((DB.lang||[]).length){const L={he:'Hebrew',en:'English',fr:'French',de:'German',es:'Spanish',it:'Italian',nl:'Dutch',ru:'Russian',ar:'Arabic',pt:'Portuguese',pl:'Polish'};const agg={};let tot=0;DB.lang.forEach(x=>{const k=L[(x.lang||'').slice(0,2).toLowerCase()]||'Other';agg[k]=(agg[k]||0)+x.n;tot+=x.n});c.append(el('div','ctx','Phone language: '+Object.entries(agg).sort((a,b)=>b[1]-a[1]).map(([k,n])=>k+' '+Math.round(100*n/tot)+'%').join(' · ')))}
+ if((DB.sources||[]).length)c.append(el('div','ctx','Where new visitors came from (7 days, by link): '+DB.sources.map(x=>({facebook:'Facebook (untagged)',instagram:'Instagram',google:'Google',whatsapp:'WhatsApp',other:'Other sites',unknown:'Unknown'}[x.src]||x.src)+' '+x.n+(x.plans?' · '+x.plans+(x.plans===1?' plan':' plans'):'')).join('  |  ')));
+ c.append(el('div','ctx','What people did (7 days): '+[['rides added',g('add_ride')],['shows added',g('add_show')],['ticked off',g('tick')],['reordered',g('drag')],['moved (Do next, Later)',g('move')],['filters used',g('filter')],['“go now” taps',g('qdrop_go')],['feedback sent',g('feedback_sent')]].map(([k,n])=>n+' '+k).join(' · ')));
+ c.append(el('div','ctx','Saving (7 days): '+g('signin_start')+' started signing in, '+g('signin_done')+' finished · '+g('save_invite')+' tapped “Save it”'));
+ if((DB.leave||[]).length)c.append(el('div','ctx','Where new visitors left today without starting: '+DB.leave.map(x=>(N[x.screen]||x.screen)+' ('+x.n+')').join(', ')));
+ main.append(c);mineCard()}
+function draw(){main.replaceChildren();dashboard();tripsCard();moreCard();const n=ROWS.filter(r=>r.status==='new').length;
+ const ch=el('div','chips');[['new','New ('+n+')'],['all','All ('+ROWS.length+')'],['bug','Problems'],['idea','Ideas'],['question','Questions']].forEach(([k,t])=>{const b=btn('chip',t,()=>{FILTER=k;draw()});b.setAttribute('aria-pressed',String(FILTER===k));ch.append(b)});
+ const top=el('div','row');top.append(ch,btn('lnk','Refresh',async()=>{await load();draw()}));main.append(top);
+ const list=ROWS.filter(r=>FILTER==='all'?true:FILTER==='new'?r.status==='new':r.kind===FILTER);
+ if(!list.length){main.append(el('div','empty',FILTER==='new'?'No new feedback. All caught up.':'Nothing here yet.'));return}
+ list.forEach(r=>{const c=el('div','card'+(r.status==='new'?' new':''));const h=el('div','row');h.append(el('span','pill '+r.kind,KIND[r.kind]||r.kind),el('span','when',when(r.created_at)));c.append(h,el('div','msg',r.message));
+  if(r.reply_email){const p=el('div','ctx');p.append('Reply to: ');const a=el('a',null,r.reply_email);a.href='mailto:'+encodeURIComponent(r.reply_email)+'?subject='+encodeURIComponent('Your ParkDay Paris feedback');p.append(a);c.append(p)}
+  const x=r.context||{};c.append(el('div','ctx',[x.screen&&('Screen: '+x.screen),x.park&&('Park: '+({dlp:'Disneyland Park',daw:'Adventure World',rest:'Rest day'}[x.park]||x.park)),x.date&&('Date: '+x.date),x.mode&&('Plan: '+x.mode),x.entry&&('Started with: '+x.entry),x.signedIn!=null&&(x.signedIn?'Signed in':'Guest'),x.ua&&(/iPhone|iPad/.test(x.ua)?'iPhone/iPad':/Android/.test(x.ua)?'Android':'Computer'),x.ver&&('Version '+x.ver)].filter(Boolean).join(' · ')));
+  const s=el('div','row');[['new','New'],['read','Read'],['done','Done']].forEach(([k,t])=>{const b=btn('st',t,async()=>{const {error}=await sb.from('feedback').update({status:k}).eq('id',r.id);if(!error){r.status=k;draw()}});b.setAttribute('aria-pressed',String(r.status===k));s.append(b)});c.append(s);main.append(c)})}
+async function start(){const {data}=await sb.auth.getSession();const u=data.session&&data.session.user;if(!u){signIn();return}
+ if(location.hash.includes('access_token'))history.replaceState(null,'',location.pathname);
+ who.textContent='Signed in as '+u.email;
+ if((u.email||'').toLowerCase()!==OWNER){main.replaceChildren(el('div','empty','This page is only for the app owner.'),btn('lnk','Sign out',async()=>{await sb.auth.signOut();signIn()}));return}
+ try{await load();draw()}catch(e){main.replaceChildren(el('div','empty','Couldn’t load feedback. Check your connection and tap Refresh.'),btn('lnk','Refresh',start))}}
+if(!sb){main.append(el('div','empty','Couldn’t reach the sign-in service. Check your connection and reload.'));return}
+start();
+})();
+</script>
+</body>
+</html>
